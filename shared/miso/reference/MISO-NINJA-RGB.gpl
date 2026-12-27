@@ -1,0 +1,46 @@
+GIMP Palette
+Name: Miso Ninja Reference
+Columns: 6
+# Representative RGB from miso-ninja-front.png; see CSV for alpha and coordinates.
+253 244 251  H01 Sáng phản quang
+252 218 237  H02 Hồng phấn chính
+247 184 220  H03 Bóng hồng nhạt
+208 120 180  H04 Bóng hồng sâu
+ 44   5  34  H05 Viền mũ tím đen
+251  88 162  E01 Hồng sáng
+250  65 142  E02 Hồng đậm
+238  51 129  E03 Hồng sâu tai trong
+252 128 191  F01 Cánh sáng
+252 102 172  F02 Cánh hồng chính
+241  53 132  F03 Bóng cánh
+253 243 142  F04 Nhụy vàng sáng
+252 208  68  F05 Nhụy vàng chính
+236 146  24  F06 Viền nhụy vàng sẫm
+106  24  77  V01 Kính mận chủ đạo
+166  36 107  V02 Khung hồng tím
+ 44   0  31  V03 Khung bóng sâu
+248  90 166  V04 Phản quang hồng
+253 247 229  V05 Mắt kem sáng
+252 157 146  S01 Coral sáng
+252  93 105  S02 Coral chính
+185  36  69  S03 Bóng đỏ coral
+183  30  64  S04 Bóng sâu khăn
+252  89 166  T01 Hồng sáng
+251  80 158  T02 Hồng chủ đạo
+222  38 114  T03 Bóng hồng đậm
+252  87 166  T04 Hồng vạt sáng
+252 115 184  T05 Mép vạt hồng sáng
+244 119 175  P01 Hồng tím sáng
+243 114 172  P02 Hồng tím chính
+201  79 143  P03 Bóng quần
+178  43 121  B01 Magenta sáng
+129  21  88  B02 Magenta chính
+ 45   0  31  B03 Viền đai tối
+176  33 112  B04 Băng tay sáng
+252 124 195  G01 Phản quang hồng
+158  27  99  G02 Magenta chính
+136  21  91  G03 Bóng giày
+135  24  90  G04 Đế giày
+253 207 179  K01 Da sáng
+250 167 128  K02 Da bóng ấm
+225 102  84  K03 Nếp ngón

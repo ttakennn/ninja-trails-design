@@ -1,0 +1,38 @@
+﻿group,code,label,hex,r,g,b,x,y,alpha,spread
+Mũ trắng / tai,H01,Trắng chủ đạo,#F7F6FB,247,246,251,590,278,253,6
+Mũ trắng / tai,H02,Bóng xanh băng nhạt,#D1DDF9,209,221,249,696,310,253,3
+Mũ trắng / tai,H03,Bóng xanh trung,#B0C8F9,176,200,249,354,459,253,6
+Mũ trắng / tai,H04,Bóng xanh sâu,#9FBEF8,159,190,248,388,555,253,6
+Mũ trắng / tai,H05,Viền mũ xanh đen,#0D1725,13,23,37,324,438,252,3
+Sao vàng trên tai,S01,Vàng lõi sao,#FDE902,253,233,2,438,164,253,4
+Sao vàng trên tai,S02,Viền vàng cam,#F79C02,247,156,2,402,224,253,32
+Sao vàng trên tai,S03,Viền nâu đỏ,#730E01,115,14,1,414,149,253,30
+Kính cam / mắt,V01,Cam nền kính,#FD7D00,253,125,0,639,449,253,6
+Kính cam / mắt,V02,Cam bóng sâu,#FC6001,252,96,1,474,468,253,3
+Kính cam / mắt,V03,Vàng cam khung,#FD9E03,253,158,3,628,369,253,3
+Kính cam / mắt,V04,Nâu đỏ khung trong,#9D2000,157,32,0,462,477,253,60
+Kính cam / mắt,V05,Mắt vàng trắng,#FCFAE1,252,250,225,554,455,253,2
+Kính cam / mắt,V06,Quầng vàng quanh mắt,#FCEE04,252,238,4,520,446,253,11
+Kính cam / mắt,V07,Phản sáng kính,#FDE5D2,253,229,210,499,392,253,23
+Kính cam / mắt,V08,Viền kính gần đen,#000008,0,0,8,427,414,253,1
+Khăn vàng / cam,F01,Vàng sáng,#FDEA02,253,234,2,227,541,253,4
+Khăn vàng / cam,F02,Vàng chủ đạo,#FDC002,253,192,2,220,571,253,4
+Khăn vàng / cam,F03,Cam nếp vải,#FD8201,253,130,1,406,660,253,5
+Khăn vàng / cam,F04,Cam nâu bóng sâu,#D34C01,211,76,1,400,635,253,15
+Võ phục cyan,C01,Cyan áo chính,#00C7FD,0,199,253,508,700,253,3
+Võ phục cyan,C02,Cyan sáng quần,#01C9FF,1,201,255,510,1055,253,7
+Võ phục cyan,C03,Lam trung gian,#0085D1,0,133,209,635,709,253,28
+Võ phục cyan,C04,Lam bóng sâu,#05508F,5,80,143,472,748,253,149
+Võ phục cyan,C05,Lam viền nếp gấp,#002552,0,37,82,566,738,253,21
+Đai / băng tay / dây,B01,Xanh tím đai chính,#3F4BC2,63,75,194,525,845,253,5
+Đai / băng tay / dây,B02,Xanh tím sáng,#4A58DA,74,88,218,551,842,253,17
+Đai / băng tay / dây,B03,Bóng nút đai,#30368C,48,54,140,639,882,253,16
+Đai / băng tay / dây,B04,Dây đai rủ,#414BC1,65,75,193,574,1011,253,3
+Đai / băng tay / dây,B05,Băng tay xanh tím,#404DC4,64,77,196,389,849,253,11
+Da tay,K01,Da sáng chủ đạo,#FCCEA8,252,206,168,390,941,253,3
+Da tay,K02,Da bóng ấm,#FAB68E,250,182,142,408,1002,253,21
+Da tay,K03,Nét kẽ ngón,#972F24,151,47,36,366,995,253,213
+Giày / dây quấn,G01,Xanh tím giày,#3C4FBD,60,79,189,507,1237,253,5
+Giày / dây quấn,G02,Xanh tím dây chéo,#4551C8,69,81,200,512,1184,253,13
+Giày / dây quấn,G03,Bóng xanh tím sâu,#242C7B,36,44,123,534,1248,253,20
+Giày / dây quấn,G04,Viền đế gần đen,#02010D,2,1,13,557,1258,252,5

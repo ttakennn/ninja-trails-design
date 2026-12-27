@@ -1,0 +1,75 @@
+{
+  "name": "Địa Chấn Đuôi Sóc",
+  "cell": [
+    384,
+    384
+  ],
+  "body": {
+    "file": "../soc-nau-30f.png",
+    "art_source": [
+      "existing",
+      "code"
+    ],
+    "originals": [
+      "../../../enemies/squirrel-idle.png",
+      "../../../enemies/squirrel-run.png",
+      "../../../enemies/squirrel-attack.png",
+      "../../../enemies/squirrel-hurt.png"
+    ],
+    "columns": 6,
+    "rows": 5,
+    "facing": "right",
+    "pivot": [
+      192,
+      310
+    ],
+    "jumpBaked": true,
+    "scale": 0.625,
+    "framesZeroBased": {
+      "charge": [
+        0,
+        8
+      ],
+      "jump": [
+        9,
+        14
+      ],
+      "slam": [
+        15,
+        17
+      ],
+      "recover": [
+        18,
+        29
+      ]
+    },
+    "contact": [
+      62,
+      310
+    ]
+  },
+  "fx": {
+    "art_source": "host_image",
+    "route": "image_gen",
+    "model": null,
+    "estimateUsd": null,
+    "source": "fx.png",
+    "columns": 4,
+    "rows": 1,
+    "charge": "../tich-luc.png",
+    "impact": "../nen-dat.png",
+    "wave": "../song-re-cay.png",
+    "waveLoop": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      1
+    ],
+    "waveFps": 16,
+    "mirrorLeft": true,
+    "prompt": "Create a game production FX SPRITE ATLAS, 4 columns by 3 rows of identical square spacing, on a fully TRANSPARENT BACKGROUND landscape 4:3. Exactly 12 distinct isolated hand-painted VFX sprites for a side-scrolling 2D fantasy forest game. No creature, no background, no floor line, no text, no cell borders or gridlines. Precise 4x3 layout: centers at 12.5%, 37.5%, 62.5%, 87.5% horizontally, 16.7%, 50%, 83.3% vertically. Keep each effect entirely within central 78% of its square with transparent blank gutters between effects. All shown in orthographic side view. Style rich polished fantasy cartoon game VFX, clear bold silhouettes and delicate sharp flame-like tips. Bright molten gold light, lemon-white highlights, saturated orange edges, dancing jade-green pine leaves. Faint golden bloom, no dark backing, no rectangular glow.\nTOP ROW: four successive charge-up aura frames, airy open curved wisps of golden energy spiralling upward around a transparent empty space, a few green leaves and four-point stars lifted by the breeze. Start with two gentle short golden wisps, build through four stages to brilliant sweeping light arcs. Not closed circles.\nMIDDLE ROW: 4 successive frames of a grounded magical heavy tail slam explosion, symmetrical, bursting outward and up from one point on the ground, fully readable impact. First a concentrated yellow-white sharp star explosion with angular dust puffs on the sides, second explosive powerful broad gold spiky burst ejecting umber pebbles and jade leaves, third split ocher dust plumes spreading apart with debris and sparkles, last two faint separated dust curls fading and a few leaves descending. Transparent below each.\nBOTTOM ROW: 4 frames of the SAME fast traveling ground shock wave moving to the RIGHT, mid-sized and low, in profile. A single sharp crest like a breaking ocean wave curling RIGHT, made of bright golden twisted tree roots and a vivid green leafy tip, trailing streaks and dirt to the LEFT. Each is a slightly different frame of this looping motion, same size, rightward direction and colors. All sprites fully visible and SEPARATE, no touching at all."
+  },
+  "timing": "../preview.js"
+}

@@ -1,0 +1,19 @@
+# Hoshi character art — repository guidance
+
+Phạm vi: `characters/hoshi/` và mọi task vẽ, chỉnh, kiểm tra art Hoshi. Không áp dụng cho Miso, quái, boss hoặc map.
+
+Trước khi xử lý, đọc `HOSHI-ART-AGENT.md` cùng thư mục. Khi runtime hỗ trợ custom subagent, dùng `hoshi-art`; nếu không, tuân thủ trực tiếp các hướng dẫn.
+
+## Quy tắc bắt buộc
+
+- **Nguồn ảnh duy nhất:** `characters/hoshi/reference/`. Trước mỗi task, thực sự mở `HOSHI-NINJA-IDLE.png`, `hoshi-ninja-master-30deg.png`, `hoshi-sword-v2.png`, đọc `HOSHI-NINJA-REFERENCE.md`, `HOSHI-NINJA-RGB.csv` và `HOSHI-NINJA-IDLE-METRICS.csv` trong thư mục này. Mỗi lần tạo mới hoặc chỉnh sửa bất kỳ animation nào, trước khi thực hiện phải mở và xem trực tiếp đủ `hoshi-ninja-180.png`, `hoshi-ninja-right-90deg.png` và `hoshi-ninja-front.png` để đối chiếu cấu trúc. Khi gọi công cụ tạo/chỉnh ảnh cho animation, bắt buộc truyền cả ba file ảnh này và `hoshi-sword-v2.png` làm reference trong mỗi lần gọi, cùng idle và master 30° chuẩn. Các ảnh này không dùng làm góc xuất. Không tìm, dùng hoặc tự thêm ảnh tham chiếu từ nơi khác (kể cả output cũ, Internet, nhân vật khác). File được giao sửa/review có thể mở như đối tượng xử lý, không thay thế nguồn chuẩn. Nếu thiếu reference bắt buộc, báo thiếu và không tự chọn nguồn thay thế.
+- **Góc xuất bắt buộc:** Hoshi quay phải 30° như `hoshi-ninja-master-30deg.png` và idle chuẩn; giữ camera/góc nhìn này ở tất cả frame/pose/action, kể cả chạy, nhảy, bám tường, dash, hurt và death. Không tự xoay sang 0°/90°/180° hoặc lật sang trái. Chỉ thay đổi quy tắc nếu người dùng trực tiếp cập nhật chuẩn thiết kế.
+- **Kích thước bắt buộc:** từng ảnh/frame/cell chính xác 256 × 256 px, PNG RGBA nền trong suốt; atlas không gutter mặc định có W = số cột × 256, H = số hàng × 256. Tất cả frame dùng cùng hệ tọa độ, tỉ lệ và điểm neo nhất quán. Không tự crop, fit, scale từng frame hoặc kéo méo.
+- **Scale production:** idle chuẩn duy nhất `HOSHI-NINJA-IDLE.png` (5 × 5, 25 frame, 1280 × 1280 px). Ở alpha ≥ 128, bbox đứng của 25 frame rộng 109–113 px (gồm khăn), cao 183–184 px (~71,5–71,9% cell), x0=54–56, x1=165–167, y0=40–41, y1=224 (cận phải/dưới không bao gồm). Dùng khối đầu/thân và tỉ lệ từ idle để khóa scale, không ép bbox các pose co duỗi, bay, dash hoặc ngã về kích thước idle. Giữ đường tiếp đất y=224 khi đứng trên mặt đất; chuyển động chủ ý được phép thay đổi vị trí. Không suy ra pivot engine chính xác, FPS hoặc timing từ PNG; báo chưa xác minh nếu không được cung cấp.
+- **Nhận dạng:** giữ chibi, mũ trắng hai tai sao, visor cam, khăn vàng hai đuôi, võ phục cyan, đai/băng tay/giày xanh tím. Dùng 37 mẫu RGB như bảng màu đại diện, không ép toàn ảnh thành indexed palette. Không tự thêm vũ khí/phụ kiện hoặc ghi đè reference/output đã duyệt.
+
+## Kiểm tra và bàn giao
+
+Mở output ở kích thước 1x và phóng to. Kiểm tra góc 30°, scale/pose, alpha, kích thước thật, grid, viền, màu, nhận dạng, thứ tự frame, jitter và loop nếu có. Lưu riêng; báo thông số đã kiểm chứng, lỗi và giới hạn. Chỉ gọi approved khi người dùng duyệt. Nếu thiếu công cụ tạo ảnh, chỉ hỗ trợ prompt, kế hoạch hoặc xử lý/review file có sẵn, không báo đã render.
+
+Nếu repository đã có AGENTS.md, tích hợp quy tắc theo phạm vi Hoshi, không ghi đè hướng dẫn khác. Mọi đường dẫn chuẩn tính từ root repo; nếu layout thay đổi, cập nhật nhất quán trước khi dùng, không fallback sang ảnh ngoài reference.

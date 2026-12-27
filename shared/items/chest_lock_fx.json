@@ -1,0 +1,69 @@
+{
+  "cell": [
+    192,
+    192
+  ],
+  "fps": 20,
+  "order": "row-major",
+  "frame_index": 0,
+  "chest_offset": [
+    0,
+    0
+  ],
+  "fx_offset": [
+    0,
+    0
+  ],
+  "lock": {
+    "texture": "chest_lock_192.png",
+    "columns": 8,
+    "enter": [
+      0,
+      7
+    ],
+    "loop": [
+      8,
+      39
+    ],
+    "opacity": 0.9
+  },
+  "unlock": {
+    "texture": "chest_unlock_192.png",
+    "columns": 8,
+    "once": [
+      0,
+      15
+    ]
+  },
+  "art_source": [
+    "host_image",
+    "existing"
+  ],
+  "sources": [
+    "../references/chest-seal-source.png",
+    "shuriken-fx.png"
+  ],
+  "pickup_frames": [
+    52,
+    63
+  ],
+  "palette": "midnight_indigo",
+  "glow": {
+    "mask": "chest_glow_mask_192.png",
+    "styles": [
+      "flower",
+      "mist",
+      "golden",
+      "artichoke",
+      "lantern",
+      "boss",
+      "universal"
+    ],
+    "rows_per_style": 4,
+    "locked": 0.3,
+    "restore_frames": [
+      3,
+      12
+    ]
+  }
+}

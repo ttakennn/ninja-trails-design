@@ -1,0 +1,324 @@
+[gd_scene format=4 uid="uid://c0lnf26t0tmir"]
+
+[ext_resource type="Script" uid="uid://dksor7isp7kst" path="res://map/dalat_sunny/map_final/station_front/station_front.gd" id="1"]
+[ext_resource type="TileSet" uid="uid://oakamhre814x" path="res://map/dalat_sunny/map_final/station_front/station_front_tiles.tres" id="2"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/pine_connector05/art/station-overview-01.1-01.5.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/watercolor_v1/forecourt01/bench.png" id="4"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/watercolor_v1/forecourt01/brown-luggage.png" id="5"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/watercolor_v1/forecourt01/parcel.png" id="6"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/watercolor_v1/station_front/canopy-complete.png" id="7"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/watercolor_v1/forecourt01/green-luggage.png" id="8"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/watercolor_v1/waiting02/luggage-trolley.png" id="13"]
+[ext_resource type="PackedScene" path="res://map/dalat_sunny/map_final/rail_yard03/rail_yard.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://map/dalat_sunny/map_final/rail_scaffold04/rail_scaffold.tscn" id="18"]
+[ext_resource type="PackedScene" path="res://map/dalat_sunny/map_final/pine_connector05/pine_connector.tscn" id="19"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/apiary01/art/trailing-vine.png" id="paving_vine"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/pine_hill02/art/pine-hill-refer-soil.png" id="station_soil"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/pine_hill02/art/pine-cliff-refer-edge.png" id="station_soil_edge"]
+
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/watercolor_v1/rail_yard03/abutment-courses.png" id="abutment"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/watercolor_v1/rail_yard03/abutment-foot.png" id="foot"]
+
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/watercolor_v1/forecourt01/platform-lamp.png" id="platform-lamp"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/watercolor_v1/forecourt01/daisy-planter.png" id="daisy-planter"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/watercolor_v1/forecourt01/timetable.png" id="timetable"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/watercolor_v1/forecourt01/potted-flowers.png" id="potted-flowers"]
+
+[node name="DalatStationFront" type="Node2D" unique_id=1836091848]
+texture_filter = 2
+script = ExtResource("1")
+
+[node name="StationPanorama" type="Sprite2D" parent="." unique_id=1016544387]
+z_index = -18
+position = Vector2(0, -100)
+scale = Vector2(2, 2)
+texture = ExtResource("3")
+centered = false
+
+[node name="StationTerrain" type="TileMapLayer" parent="." unique_id=193616945]
+z_index = -5
+position = Vector2(0, 480)
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray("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AAAfAAUAAQADAAUAAAAgAAUAAQAEAAUAAAAhAAUAAQAFAAUAAAAiAAUAAQAGAAUAAAAjAAUAAQAHAAUAAAAkAAUAAQAIAAUAAAAlAAUAAQAJAAUAAAAmAAUAAQAKAAUAAAAnAAUAAQALAAUAAAAoAAUAAQAMAAUAAAApAAUAAQANAAUAAAAqAAUAAQAOAAUAAAArAAUAAQAPAAUAAAAsAAUAAQAQAAUAAAAtAAUAAQARAAUAAAAuAAUAAQASAAUAAAAvAAUAAQATAAUAAAAwAAUAAQAUAAUAAAAxAAUAAQAVAAUAAAAyAAUAAQAWAAUAAAAzAAUAAQAXAAUAAAA0AAUAAQAYAAUAAAA1AAUAAQAZAAUAAAAAAAYAAAAAAAYAAAABAAYAAAABAAYAAAACAAYAAAACAAYAAAADAAYAAAADAAYAAAAEAAYAAAAEAAYAAAAFAAYAAAAFAAYAAAAGAAYAAAAGAAYAAAAHAAYAAAAHAAYAAAAIAAYAAAAIAAYAAAAJAAYAAAAJAAYAAAAKAAYAAAAKAAYAAAALAAYAAAALAAYAAAAMAAYAAAAMAAYAAAANAAYAAAANAAYAAAAOAAYAAAAOAAYAAAAPAAYAAAAPAAYAAAAQAAYAAAAQAAYAAAARAAYAAAARAAYAAAASAAYAAAASAAYAAAATAAYAAAATAAYAAAAUAAYAAAAUAAYAAAAVAAYAAAAVAAYAAAAWAAYAAAAWAAYAAAAXAAYAAAAXAAYAAAAYAAYAAAAYAAYAAAAZAAYAAAAZAAYAAAAaAAYAAAAaAAYAAAAbAAYAAAAbAAYAAAAcAAYAAQAAAAYAAAAdAAYAAQABAAYAAAAeAAYAAQACAAYAAAAfAAYAAQADAAYAAAAgAAYAAQAEAAYAAAAhAAYAAQAFAAYAAAAiAAYAAQAGAAYAAAAjAAYAAQAHAAYAAAAkAAYAAQAIAAYAAAAlAAYAAQAJAAYAAAAmAAYAAQAKAAYAAAAnAAYAAQALAAYAAAAoAAYAAQAMAAYAAAApAAYAAQANAAYAAAAqAAYAAQAOAAYAAAArAAYAAQAPAAYAAAAsAAYAAQAQAAYAAAAtAAYAAQARAAYAAAAuAAYAAQASAAYAAAAvAAYAAQATAAYAAAAwAAYAAQAUAAYAAAAxAAYAAQAVAAYAAAAyAAYAAQAWAAYAAAAzAAYAAQAXAAYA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AAAoAAkAAQAMAAkAAAApAAkAAQANAAkAAAAqAAkAAQAOAAkAAAArAAkAAQAPAAkAAAAsAAkAAQAQAAkAAAAtAAkAAQARAAkAAAAuAAkAAQASAAkAAAAvAAkAAQATAAkAAAAwAAkAAQAUAAkAAAAxAAkAAQAVAAkAAAAyAAkAAQAWAAkAAAAzAAkAAQAXAAkAAAA0AAkAAQAYAAkAAAA1AAkAAQAZAAkAAAAAAAoAAAAAAAoAAAABAAoAAAABAAoAAAACAAoAAAACAAoAAAADAAoAAAADAAoAAAAEAAoAAAAEAAoAAAAFAAoAAAAFAAoAAAAGAAoAAAAGAAoAAAAHAAoAAAAHAAoAAAAIAAoAAAAIAAoAAAAJAAoAAAAJAAoAAAAKAAoAAAAKAAoAAAALAAoAAAALAAoAAAAMAAoAAAAMAAoAAAANAAoAAAANAAoAAAAOAAoAAAAOAAoAAAAPAAoAAAAPAAoAAAAQAAoAAAAQAAoAAAARAAoAAAARAAoAAAASAAoAAAASAAoAAAATAAoAAAATAAoAAAAUAAoAAAAUAAoAAAAVAAoAAAAVAAoAAAAWAAoAAAAWAAoAAAAXAAoAAAAXAAoAAAAYAAoAAAAYAAoAAAAZAAoAAAAZAAoAAAAaAAoAAAAaAAoAAAAbAAoAAAAbAAoAAAAcAAoAAQAAAAoAAAAdAAoAAQABAAoAAAAeAAoAAQACAAoAAAAfAAoAAQADAAoAAAAgAAoAAQAEAAoAAAAhAAoAAQAFAAoAAAAiAAoAAQAGAAoAAAAjAAoAAQAHAAoAAAAkAAoAAQAIAAoAAAAlAAoAAQAJAAoAAAAmAAoAAQAKAAoAAAAnAAoAAQALAAoAAAAoAAoAAQAMAAoAAAApAAoAAQANAAoAAAAqAAoAAQAOAAoAAAArAAoAAQAPAAoAAAAsAAoAAQAQAAoAAAAtAAoAAQARAAoAAAAuAAoAAQASAAoAAAAvAAoAAQATAAoAAAAwAAoAAQAUAAoAAAAxAAoAAQAVAAoAAAAyAAoAAQAWAAoAAAAzAAoAAQAXAAoAAAA0AAoAAQAYAAoAAAA1AAoAAQAZAAoAAAALAAAAAAALAAAAAAA=")
+tile_set = ExtResource("2")
+collision_enabled = false
+
+[node name="StationSoil" type="Polygon2D" parent="."]
+texture_repeat = 2
+z_index = -5
+texture = ExtResource("station_soil")
+polygon = PackedVector2Array(0, 502.5, 2153, 502.5, 2153, 640, 2162, 640, 2162, 920, 0, 920)
+
+[node name="StationSoilEdge" type="Polygon2D" parent="."]
+z_index = -5
+position = Vector2(2160, 502.5)
+texture = ExtResource("station_soil_edge")
+polygon = PackedVector2Array(20, 0, -36, 0, -64, 0, 20, 138, -36, 138, -64, 138, 20, 172, -36, 172, -64, 172)
+uv = PackedVector2Array(300, 350, 580, 350, 720, 350, 300, 1040, 580, 1040, 720, 1040, 300, 1210, 580, 1210, 720, 1210)
+vertex_colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0)
+polygons = [PackedInt32Array(0, 1, 4, 3), PackedInt32Array(1, 2, 5, 4), PackedInt32Array(3, 4, 7, 6), PackedInt32Array(4, 5, 8, 7)]
+
+[node name="Abutment" type="Sprite2D" parent="."]
+z_index = -4
+position = Vector2(2110, 480)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("abutment")
+centered = false
+
+[node name="AbutmentFoot" type="Sprite2D" parent="."]
+modulate = Color(0.85, 0.82, 0.76, 1)
+z_index = -3
+position = Vector2(2134, 612)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("foot")
+centered = false
+
+[node name="StationGround" type="StaticBody2D" parent="." unique_id=802197650]
+collision_mask = 0
+
+[node name="FloorPolygon" type="CollisionPolygon2D" parent="StationGround" unique_id=2098117578]
+polygon = PackedVector2Array(0, 480, 2160, 480, 2160, 900, 0, 900)
+
+[node name="CompleteCanopy" type="Sprite2D" parent="." unique_id=1869723192]
+z_index = -4
+position = Vector2(1041, 176)
+scale = Vector2(0.3172185, 0.3762255)
+texture = ExtResource("7")
+centered = false
+
+[node name="ForecourtProps" type="Node2D" parent="." unique_id=1309831060]
+
+[node name="PlatformLamp" type="Sprite2D" parent="ForecourtProps"]
+z_index = -3
+position = Vector2(1526, 244)
+scale = Vector2(0.51, 0.51)
+texture = ExtResource("platform-lamp")
+centered = false
+
+[node name="DaisyPlanter" type="Sprite2D" parent="ForecourtProps"]
+z_index = -3
+position = Vector2(746, 413)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("daisy-planter")
+centered = false
+
+[node name="DaisyPlanterRight" type="Sprite2D" parent="ForecourtProps"]
+z_index = -3
+flip_h = true
+position = Vector2(857, 413)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("daisy-planter")
+centered = false
+
+[node name="Timetable" type="Sprite2D" parent="ForecourtProps"]
+z_index = -3
+position = Vector2(1607, 337)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("timetable")
+centered = false
+
+[node name="SmallPottedFlowers" type="Sprite2D" parent="ForecourtProps"]
+z_index = -3
+texture_filter = 4
+position = Vector2(1718, 426)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("potted-flowers")
+centered = false
+flip_h = true
+
+[node name="PottedFlowers" type="Sprite2D" parent="ForecourtProps"]
+z_index = -3
+texture_filter = 4
+position = Vector2(1754, 407)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("potted-flowers")
+centered = false
+
+[node name="Bench" type="Sprite2D" parent="ForecourtProps" unique_id=1714776238]
+z_index = -3
+position = Vector2(310, 400)
+scale = Vector2(0.31, 0.28)
+texture = ExtResource("4")
+centered = false
+
+[node name="BrownLuggage" type="Sprite2D" parent="ForecourtProps" unique_id=1000878427]
+z_index = -3
+position = Vector2(527, 414)
+scale = Vector2(0.364, 0.36)
+texture = ExtResource("5")
+centered = false
+
+[node name="Parcel" type="Sprite2D" parent="ForecourtProps" unique_id=112774667]
+z_index = -2
+position = Vector2(585, 440)
+scale = Vector2(0.29, 0.28)
+texture = ExtResource("6")
+centered = false
+
+[node name="GreenLuggage" type="Sprite2D" parent="ForecourtProps" unique_id=1077556528]
+z_index = -3
+position = Vector2(618, 407)
+scale = Vector2(0.39, 0.38)
+texture = ExtResource("8")
+centered = false
+
+[node name="WaitingProps" type="Node2D" parent="." unique_id=1411615887]
+
+[node name="LuggageTrolley" type="Sprite2D" parent="WaitingProps" unique_id=381589785]
+z_index = -3
+position = Vector2(1977, 395)
+scale = Vector2(0.385, 0.385)
+texture = ExtResource("13")
+flip_h = true
+centered = false
+
+[node name="TrolleyDeck" type="StaticBody2D" parent="WaitingProps"]
+collision_mask = 0
+
+[node name="Plank" type="CollisionPolygon2D" parent="WaitingProps/TrolleyDeck"]
+polygon = PackedVector2Array(1979, 431, 2121, 431, 2121, 480, 1979, 480)
+
+[node name="CanopyRoof" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="RoofSurface" type="CollisionPolygon2D" parent="CanopyRoof"]
+polygon = PackedVector2Array(1047, 244, 1203, 179, 1372, 179, 1512, 242, 1512, 251, 1047, 251)
+one_way_collision = true
+one_way_collision_margin = 6.0
+
+
+[node name="PavingVines" type="Node2D" parent="."]
+
+[node name="Vine1" type="Sprite2D" parent="PavingVines"]
+modulate = Color(0.87, 0.90, 0.76, 0.96)
+z_index = -2
+position = Vector2(182, 499)
+scale = Vector2(0.19, 0.188)
+texture = ExtResource("paving_vine")
+centered = false
+
+[node name="Vine2" type="Sprite2D" parent="PavingVines"]
+modulate = Color(0.87, 0.90, 0.76, 0.96)
+z_index = -2
+position = Vector2(472, 496)
+scale = Vector2(0.259, 0.292)
+texture = ExtResource("paving_vine")
+centered = false
+flip_h = true
+
+[node name="Vine3" type="Sprite2D" parent="PavingVines"]
+modulate = Color(0.87, 0.90, 0.76, 0.96)
+z_index = -2
+position = Vector2(571, 499)
+scale = Vector2(0.153, 0.156)
+texture = ExtResource("paving_vine")
+centered = false
+
+[node name="Vine4" type="Sprite2D" parent="PavingVines"]
+modulate = Color(0.87, 0.90, 0.76, 0.96)
+z_index = -2
+position = Vector2(826, 499)
+scale = Vector2(0.196, 0.212)
+texture = ExtResource("paving_vine")
+centered = false
+flip_h = true
+
+[node name="Vine5" type="Sprite2D" parent="PavingVines"]
+modulate = Color(0.87, 0.90, 0.76, 0.96)
+z_index = -2
+position = Vector2(1081, 498)
+scale = Vector2(0.272, 0.328)
+texture = ExtResource("paving_vine")
+centered = false
+
+[node name="Vine6" type="Sprite2D" parent="PavingVines"]
+modulate = Color(0.87, 0.90, 0.76, 0.96)
+z_index = -2
+position = Vector2(1374, 497)
+scale = Vector2(0.171, 0.181)
+texture = ExtResource("paving_vine")
+centered = false
+flip_h = true
+
+[node name="Vine7" type="Sprite2D" parent="PavingVines"]
+modulate = Color(0.87, 0.90, 0.76, 0.96)
+z_index = -2
+position = Vector2(1578, 499)
+scale = Vector2(0.239, 0.238)
+texture = ExtResource("paving_vine")
+centered = false
+flip_h = true
+
+[node name="Vine8" type="Sprite2D" parent="PavingVines"]
+modulate = Color(0.87, 0.90, 0.76, 0.96)
+z_index = -2
+position = Vector2(1859, 498)
+scale = Vector2(0.205, 0.26)
+texture = ExtResource("paving_vine")
+centered = false
+
+[node name="Vine9" type="Sprite2D" parent="PavingVines"]
+modulate = Color(0.87, 0.90, 0.76, 0.96)
+z_index = -2
+position = Vector2(2045, 497)
+scale = Vector2(0.173, 0.193)
+texture = ExtResource("paving_vine")
+centered = false
+flip_h = true
+
+[node name="Vine10" type="Sprite2D" parent="PavingVines"]
+modulate = Color(0.87, 0.90, 0.76, 0.96)
+z_index = -2
+position = Vector2(2163, 497)
+scale = Vector2(0.245, 0.254)
+texture = ExtResource("paving_vine")
+centered = false
+flip_h = true
+
+[node name="Vine11" type="Sprite2D" parent="PavingVines"]
+modulate = Color(0.87, 0.90, 0.76, 0.96)
+z_index = -2
+position = Vector2(3270, 497)
+scale = Vector2(0.225, 0.265)
+texture = ExtResource("paving_vine")
+centered = false
+
+[node name="Markers" type="Node2D" parent="." unique_id=2026500142]
+
+[node name="Entrance" type="Marker2D" parent="Markers" unique_id=2001271225]
+position = Vector2(200, 480)
+
+[node name="SectionJoin" type="Marker2D" parent="Markers" unique_id=2025464763]
+position = Vector2(1120, 480)
+
+[node name="TutorialBox" type="Marker2D" parent="Markers" unique_id=914810180]
+position = Vector2(1270, 480)
+
+[node name="FirstSlime" type="Marker2D" parent="Markers" unique_id=1905224035]
+position = Vector2(1720, 480)
+
+[node name="WoodenBox" type="Marker2D" parent="Markers" unique_id=848468831]
+position = Vector2(1850, 480)
+
+[node name="CoachApproachSlime" type="Marker2D" parent="Markers" unique_id=975215724]
+position = Vector2(2090, 480)
+
+[node name="RailYard" type="Marker2D" parent="Markers" unique_id=405100413]
+position = Vector2(2080, 480)
+
+[node name="EndOfStationGround" type="Marker2D" parent="Markers" unique_id=289826713]
+position = Vector2(2160, 480)
+
+[node name="RailYard" parent="." instance=ExtResource("17")]
+position = Vector2(2160, 0)
+
+[node name="Panorama" parent="RailYard" index="3"]
+visible = false
+
+[node name="RailScaffold" parent="." instance=ExtResource("18")]
+position = Vector2(3480, 0)
+
+[node name="PineConnector" parent="." instance=ExtResource("19")]
+position = Vector2(4120, 0)
+
+[editable path="RailYard"]

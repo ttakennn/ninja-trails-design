@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/apiary01/art/honey-cave-v2/interior.png" id="backdrop"]
+
+[node name="HoneyStoreroom" type="Node2D"]
+texture_filter = 2
+
+[node name="CaveBackdrop" type="Sprite2D" parent="."]
+z_index = -24
+position = Vector2(0, -84)
+scale = Vector2(0.9208103, 1.15)
+texture = ExtResource("backdrop")
+centered = false

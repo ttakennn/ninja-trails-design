@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ga Đà Lạt · Bản đồ độ khó | Ninja Trails</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="4" width="20" height="20" rx="5"/><path d="M6 15h20M16 4v11M11 24l-4 5m14-5 4 5M10 27h12"/><circle cx="11" cy="19.5" r="1"/><circle cx="21" cy="19.5" r="1"/></svg></div><div><div class="eyebrow">Ninja Trails &nbsp; / &nbsp; Đà Lạt ban ngày</div><h1>Ga Đà Lạt <span>Zone 01</span></h1></div><div class="headerNote"><b>Bản đồ độ khó</b><br>5.200 × 900 px &nbsp; · &nbsp; Phương án B</div></header>
+<section class="rules">
+<div class="line"><h2>Quy tắc chung</h2><span>6–8 thùng xu &nbsp; · &nbsp; 1 rương chung</span></div>
+<div class="scroll"><table><thead><tr><th>Độ khó</th><th>Rương</th><th>Thùng</th><th>Mỗi thùng</th><th>Rơi bình</th><th>Slime</th><th>HP / sát thương</th><th>Báo đòn</th><th>Xu / slime</th><th>Dâu pha lê</th><th>Tổng xu¹</th></tr></thead><tbody id="rules"></tbody></table></div>
+<div class="notes"><div><b>Vật phẩm</b> Thùng chặn chạy và lướt, có thể đứng lên hoặc phá sau 2 đòn để nhận xu và có cơ hội rơi bình. Chạm bình hồi 30% HP tối đa. Khi đầy máu, bình vẫn nằm trên đất. Đến gần rương trên cành thông để mở. <b>Xe đẩy C1</b> Chặn chạy và lướt ở cả ba độ khó. Nhảy lên ván để đứng hoặc vượt qua.</div><div><b>Slime Dâu</b> So với Dễ, cú nhảy xa hơn khoảng 12% ở TB và 22% ở Khó trên nền phẳng. Ở Khó, Slime chủ động đánh từ xa hơn và nghỉ ngắn hơn. Con đầu tiên bị hạ trong lượt chơi luôn rơi dâu. Các con sau có 30% cơ hội. Dâu pha lê được tính riêng.</div><div><b>¹ Tổng xu</b> Tính khi mở rương, phá hết thùng và hạ hết slime. Mỗi thùng và rương cho một lượng xu ngẫu nhiên trong khoảng tương ứng.</div></div>
+</section>
+<details class="rules" style="margin-top:12px;padding:12px 18px">
+<summary style="cursor:pointer;color:var(--teal)">Xem hoạt ảnh thùng, bình máu và 7 mẫu rương</summary>
+<p>Chọn từng mẫu để xem hiệu ứng. Dùng phím 1 / 2 / 3 để đổi màu hiệu ứng bình theo độ khó. Bấm Bình máu để xem Hoshi hồi phục. Mẫu thứ 7 là rương chung trên cành thông của Zone 01. Bấm rương chung hoặc thùng gỗ để xem số xu mẫu theo độ khó.</p>
+<div id="kit-preview" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+</details>
+<div class="tools"><h2>Bản đồ Zone 01</h2><div class="seg" id="levels" aria-label="Độ khó"></div><div id="filters"><button id="foes" aria-pressed="true">Slime</button><button id="items" aria-pressed="true">Vật phẩm</button><button id="pins" aria-pressed="true">Nhãn</button></div></div>
+<div id="loading" role="status">Đang tải cảnh sân ga…</div>
+<div class="overview"><canvas id="map" width="5200" height="980" aria-label="Toàn cảnh từ sân ga đến đồi thông"></canvas><div id="frame"></div></div>
+<div class="stops" id="stops"></div>
+<div class="detail">
+<div class="view"><canvas id="camera" width="1280" height="720" tabindex="0" aria-label="Khung chi tiết, kéo hoặc dùng phím mũi tên để di chuyển"></canvas>
+<div class="caption"><span id="position"></span><span>1280 × 720 &nbsp; · &nbsp; Kéo hoặc dùng ← ↑ ↓ →</span></div></div>
+<aside><div class="line"><h2>Vị trí</h2><span id="counter"></span></div><div class="list" id="list"></div><div id="hint" aria-live="polite"></div></aside>
+</div>
+<footer><span>Chọn điểm trên toàn cảnh hoặc chọn một dòng để định vị. Phím 1 / 2 / 3 đổi độ khó.</span><span>Godot Debug &nbsp;·&nbsp; F6 → Zone 01 → Độ khó</span></footer>
+</main>
+<script src="assets/zone.js"></script>
+<script src="map.js"></script>
+<script src="box-preview.js"></script>
+</body></html>

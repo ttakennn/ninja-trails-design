@@ -1,0 +1,80 @@
+{
+  "id": "rolling_log",
+  "zone": "z02",
+  "order": "row-major",
+  "format": "RGBA",
+  "log": {
+    "image": "rolling-log-24f.png",
+    "columns": 6,
+    "rows": 4,
+    "frame_count": 24,
+    "cell_px": [
+      168,
+      56
+    ],
+    "anchor_px": [
+      84,
+      54
+    ],
+    "display_px": [
+      84,
+      28
+    ],
+    "direction": "left",
+    "loop": true,
+    "travel_px_per_cycle": 81.68140899333463
+  },
+  "dash_break": {
+    "image": "rolling-log-break-12f.png",
+    "columns": 4,
+    "rows": 3,
+    "frame_count": 12,
+    "cell_px": [416, 248],
+    "anchor_px": [208, 218],
+    "display_px": [208, 124],
+    "loop": false,
+    "lifetime_ms": 500,
+    "damage": 0,
+    "contact": ["body", "dash_slash"],
+    "dash_speed": 700,
+    "dash_cooldown_ms": 600
+  },
+  "dust": {
+    "image": "rolling-dust-6f.png",
+    "columns": 3,
+    "rows": 2,
+    "frame_count": 6,
+    "cell_px": [
+      128,
+      128
+    ],
+    "anchor_px": [
+      51,
+      100
+    ],
+    "loop": false,
+    "lifetime_ms": 340,
+    "emit_interval_ms": 28
+  },
+  "preview": {
+    "file": "rolling-log.html",
+    "warning_ms": 0,
+    "release_rules": "z02.traps.rolling_log.waves",
+    "trigger_x": 214,
+    "despawn_center_x": -42,
+    "tail_ms": 520,
+    "surface": "pine_slope",
+    "source": "../tilemap/layout.js",
+    "reference": "rolling-log-24.png"
+  },
+  "art_source": {
+    "end_grain": "existing",
+    "bark": "host_image",
+    "dust": "host_image",
+    "dash_break": ["host_image", "code"],
+    "hoshi_dash": "existing",
+    "route": "image_gen",
+    "model": null,
+    "estimateUsd": null
+  }
+}

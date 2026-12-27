@@ -1,0 +1,153 @@
+{
+  "art_source": [
+    "existing",
+    "host_image"
+  ],
+  "source": "../hoshi-sword-pose/sky-comob-sprite-sheet-transparent.png",
+  "source_1based": [
+    12,
+    27
+  ],
+  "columns": 4,
+  "rows": 4,
+  "order": "row-major",
+  "duration_ms": 800,
+  "loop": false,
+  "frame_ms": 50,
+  "frames": [
+    {
+      "index": 0,
+      "source": 12,
+      "start_ms": 0,
+      "gravity": false
+    },
+    {
+      "index": 1,
+      "source": 13,
+      "start_ms": 50,
+      "gravity": false
+    },
+    {
+      "index": 2,
+      "source": 14,
+      "start_ms": 100,
+      "gravity": false
+    },
+    {
+      "index": 3,
+      "source": 15,
+      "start_ms": 150,
+      "gravity": false
+    },
+    {
+      "index": 4,
+      "source": 16,
+      "start_ms": 200,
+      "gravity": false
+    },
+    {
+      "index": 5,
+      "source": 17,
+      "start_ms": 250,
+      "gravity": false
+    },
+    {
+      "index": 6,
+      "source": 18,
+      "start_ms": 300,
+      "gravity": false
+    },
+    {
+      "index": 7,
+      "source": 19,
+      "start_ms": 350,
+      "gravity": false
+    },
+    {
+      "index": 8,
+      "source": 20,
+      "start_ms": 400,
+      "gravity": false
+    },
+    {
+      "index": 9,
+      "source": 21,
+      "start_ms": 450,
+      "gravity": false
+    },
+    {
+      "index": 10,
+      "source": 22,
+      "start_ms": 500,
+      "gravity": false
+    },
+    {
+      "index": 11,
+      "source": 23,
+      "start_ms": 550,
+      "gravity": false
+    },
+    {
+      "index": 12,
+      "source": 24,
+      "start_ms": 600,
+      "gravity": true
+    },
+    {
+      "index": 13,
+      "source": 25,
+      "start_ms": 650,
+      "gravity": true
+    },
+    {
+      "index": 14,
+      "source": 26,
+      "start_ms": 700,
+      "gravity": true
+    },
+    {
+      "index": 15,
+      "source": 27,
+      "start_ms": 750,
+      "gravity": true
+    }
+  ],
+  "on_enter": {
+    "velocity_y": 0
+  },
+  "gravity_resume_ms": 600,
+  "gravity_px_s2": 2500,
+  "preview": {
+    "jump_px_s": -850,
+    "attack_after_takeoff_ms": 340,
+    "game_body_height": 80,
+    "animation_body_height": 184,
+    "jump_fps": 12,
+    "fall_fps": 20,
+    "land_ticks_24fps": [
+      2,
+      4
+    ]
+  },
+  "atlas": "sky-combo-v2.png",
+  "fx_reference_only": "sky-fx-v2.png",
+  "fx_included_in_atlas": true,
+  "frame_px": [
+    512,
+    512
+  ],
+  "tile_px": [
+    256,
+    256
+  ],
+  "tiles_per_frame": [
+    2,
+    2
+  ],
+  "root_px": [
+    256,
+    416
+  ],
+  "frame_rate": 20,
+  "version": 2
+}

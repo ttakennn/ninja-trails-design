@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sóc Nâu Boss · Kho dưới rễ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c1518;color:#f2f6f4;font:14px/1.45 "Segoe UI",sans-serif;color-scheme:dark}
+main{max-width:1120px;margin:5vh auto;padding:0 16px}
+header,nav,footer,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,footer,.bar{justify-content:space-between}
+header{margin-bottom:18px}
+h1{font-size:26px;margin:3px 0}
+small{color:#f6c66a;font-weight:700;letter-spacing:1.4px}
+.panel{background:#142125;border:1px solid #354448;border-radius:14px;overflow:hidden}
+button,a{border:1px solid #405355;background:#192b30;border-radius:8px;padding:8px 13px;font:inherit;font-weight:600;text-decoration:none;color:#edf3f1;cursor:pointer}
+button:not(:disabled):hover,a:hover{border-color:#89e5c5}
+a[aria-current=page],#finish{background:#89e5c5;color:#10251f}
+#open{background:#ffc965;color:#33200e}
+button:disabled{opacity:.47;cursor:default}
+.bar,footer{padding:12px 16px}
+#stats{color:#d9e8e7;font-size:13px}
+#result{color:#ffda8a;font-weight:600}
+#phase{color:#89e5c5}
+#moves{padding:12px 16px 0}
+#moves button[aria-pressed=true]{color:#201605;background:#ffcf79;border-color:#ffcf79}
+#moves label{cursor:pointer;color:#ffda8a}
+#timeline{display:flex;align-items:center;gap:12px;padding:10px 16px 0}
+#timeline[hidden],#moves label[hidden],#nova[hidden]{display:none}
+#nova{color:#89e5c5}
+input{accent-color:#89e5c5}
+#seek{flex:1;min-width:40px;cursor:pointer}
+#counter{font-variant-numeric:tabular-nums;color:#ffda8a}
+#slow[aria-pressed=true]{border-color:#89e5c5;color:#89e5c5}
+#stats{flex:1 1 340px}
+canvas{display:block;width:100%;height:auto}
+p{color:#b1c6ca;margin:12px 2px}
+.embed main{margin:0;padding:0;max-width:none}
+.embed header,.embed p{display:none}
+@media(max-width:680px){body,#stats{font-size:12px}.bar,footer{padding:9px}button,a{padding:7px}}
+</style>
+<main>
+ <header>
+  <div><small>ZONE 02 · KHO DƯỚI RỄ</small><h1>Sóc Nâu Boss</h1></div>
+  <nav><a href="#medium">Trung bình</a><a href="#hard">Khó</a></nav>
+ </header>
+ <div class="panel">
+  <nav id="moves" aria-label="Đòn đánh">
+   <button id="quake" disabled>Địa Chấn Đuôi Sóc</button>
+   <button id="throw" disabled>Ném hạt thông</button>
+   <button id="nova" disabled>Chiêu cuối Hoshi</button>
+   <label hidden><input type="checkbox" id="low" checked> Boss dưới 50% HP</label>
+  </nav>
+  <div class="bar"><span id="stats"></span><strong id="phase">Đang tải…</strong></div>
+  <canvas width="2048" height="680" aria-label="Sóc Nâu Boss nện đuôi tạo sóng địa chấn hoặc nhảy ném hạt thông về phía Hoshi. Rương Vàng xuất hiện nơi Sóc gục."></canvas>
+  <div id="timeline">
+   <span id="counter">01 / 30</span>
+   <input type="range" id="seek" min="0" step="0.005" value="0" aria-label="Tua chiêu Địa Chấn Đuôi Sóc" disabled>
+   <button id="slow" aria-pressed="false" disabled>0,5×</button>
+  </div>
+  <footer>
+   <nav>
+    <button id="pause" disabled>Tạm dừng</button>
+    <button id="finish" disabled>Mô phỏng hạ Boss</button>
+    <button id="open" disabled>Mở Rương Vàng</button>
+    <button id="reset" disabled>Chơi lại</button>
+   </nav>
+   <output id="result" aria-live="polite"></output>
+  </footer>
+ </div>
+ <p>Khi Hoshi đứng trên sàn cách Boss dưới 120 px, Boss dừng lại tích lực. Nhảy qua sóng hoặc lướt để né. Ở mức Khó, khi Boss còn dưới 50% HP, đợt sóng thứ hai xuất hiện sau 0,85 giây. Bản xem trước lặp chiêu để dễ so sánh, bỏ qua thời gian hồi chiêu.</p>
+ <p>Chọn “Chiêu cuối Hoshi” để xem từ đầu đòn Địa Chấn. Hoshi miễn sát thương khi tung chiêu. Boss vẫn mất HP và tung hết đòn trước khi gục. Bạn cũng có thể bấm “Mô phỏng hạ Boss” ở bất kỳ khung nào để thử đòn kết liễu và mở Rương Vàng.</p>
+</main>
+<script>
+if(self!==top)document.body.className='embed'
+const registry={'dalat/sunny/02-doi-thong':{}}
+</script>
+<script src="../tilemap/layout.js"></script>
+<script src="../../../../../../ui/chest-fx.js"></script>
+<script src="../../../../../../shared/hoshi/star-nova.js"></script>
+<script src="dia-chan-duoi-soc/motion.js"></script>
+<script src="dia-chan-duoi-soc/preview.js"></script>
+<script>
+const room=registry['dalat/sunny/02-doi-thong'].areas.find(a=>a.id==='z02_root_room')
+const chest=room.chests.find(p=>p.style==='golden')
+const boss=room.enemies.find(p=>chest.requires_defeats.includes(p.id))
+const $=id=>document.getElementById(id),ctx=document.querySelector('canvas').getContext('2d')
+const art={},shared='../../../../../../shared/items/'
+const files={
+ ...Object.fromEntries(Object.entries(quake.files).map(([key,file])=>[key,'dia-chan-duoi-soc/'+file])),
+ ultimate:'dia-chan-duoi-soc/hoshi-ultimate.png',nova:'dia-chan-duoi-soc/star-nova.png',
+ bg:'../'+room.props[0].texture,hero:shared+'hoshi-idle.png',cone:'../enemies/pinecone.png',
+ idle:'../enemies/squirrel-idle.png',run:'../enemies/squirrel-run.png',
+ attack:'../enemies/squirrel-attack.png',death:'../enemies/squirrel-death.png',
+ ...Object.fromEntries(chestFX.files.map(file=>[file,shared+file+'.png'])),
+ golden_idle_192:shared+'golden_idle_192.png',chests_v4_6x8f_192:shared+'chests_v4_6x8f_192.png',
+ coin:shared+'coin-star.png',normal:'../drops/pinecone-128.png',prize:'../drops/golden-pinecone-128.png'
+}
+const [home,floor]=boss.feet,hero=1460,size=98*boss.scale
+const levels=['easy','medium','hard']
+let level,t,paused,fallen,opened,reward,previous,animation
+let quaking=true,slow=false,nova=false,lethal=Infinity
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+function reset(){
+ const key=location.hash.slice(1)
+ level=levels.indexOf(room.levels.includes(key)?key:room.levels[0])
+ document.querySelectorAll('header a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+levels[level]?'page':'false'))
+ t=0;fallen=opened=lethal=Infinity;paused=reduced
+ nova=false
+ $('nova').hidden=!quaking
+ $('nova').disabled=false
+ $('quake').disabled=$('throw').disabled=$('seek').disabled=$('low').disabled=$('slow').disabled=false
+ $('quake').setAttribute('aria-pressed',quaking)
+ $('throw').setAttribute('aria-pressed',!quaking)
+ $('low').parentElement.hidden=level!==2
+ $('timeline').hidden=!quaking
+ if(quaking)showQuakeStats()
+ else $('stats').textContent=boss.hp[level]+' HP · Di chuyển '+boss.speed[level]+' · Chạy '+boss.run[level]+' px/s · Tốc độ đánh ×'+boss.attack_rate[level].toLocaleString('vi-VN')
+ $('result').textContent=chest.coins[level].join('–')+' xu · '+chest.pinecones.join('–')+' Thông thường · '+chest.golden_pinecone_chance[level]+'% Thông Vàng'
+ $('finish').disabled=$('reset').disabled=$('pause').disabled=false
+ $('open').disabled=true
+ play()
+}
+function showQuakeStats(){
+ const {rule,echo,duration}=quakeTiming()
+ $('seek').max=duration-.005
+ $('stats').textContent=boss.hp[level]+' HP · '+(echo?'2 đợt':'1 đợt')+' · '+rule.damage+' sát thương/đợt · '+rule.range+' px mỗi bên · '+rule.speed+' px/s · Tích lực '+rule.charge.toLocaleString('vi-VN')+' s · Hồi chiêu '+rule.cooldown+' s'
+}
+function play(){
+ cancelAnimationFrame(animation)
+ $('pause').textContent=paused?'Phát tiếp':'Tạm dừng'
+ previous=performance.now()
+ tick(previous)
+}
+function tick(now){
+ t+=Math.min(.06,(now-previous)/1000)*(quaking&&slow&&t<fallen ? .5 : 1);previous=now
+ draw()
+ if(!paused)animation=requestAnimationFrame(tick)
+}
+$('quake').onclick=()=>{quaking=true;reset()}
+$('throw').onclick=()=>{quaking=false;reset()}
+$('low').onchange=reset
+$('slow').onclick=()=>{
+ slow=!slow
+ $('slow').setAttribute('aria-pressed',slow)
+}
+$('seek').oninput=()=>{
+ paused=true;t=Number($('seek').value);play()
+}
+$('pause').onclick=()=>{paused=!paused;play()}
+$('reset').onclick=reset
+$('nova').onclick=()=>finish(true)
+$('finish').onclick=()=>finish(false)
+function finish(useNova){
+ nova=useNova
+ if(quaking){
+  const {rule,hit,duration}=quakeTiming()
+  // Anchor the counterattack to the current cast, even after several preview loops.
+  t=nova?0:t%duration
+  lethal=nova?26/30:t
+  fallen=Math.max(lethal,hit+quake.impact+rule.recover)
+  showQuakeStats()
+ }else fallen=t
+ $('finish').disabled=$('nova').disabled=true
+ $('quake').disabled=$('throw').disabled=$('seek').disabled=$('low').disabled=$('slow').disabled=true
+ paused=false;play()
+}
+$('open').onclick=()=>{
+ if(t<fallen+.7||opened!==Infinity)return
+ opened=t
+ $('open').disabled=true
+ const roll=([min,max])=>min+Math.floor(Math.random()*(max-min+1))
+ reward={coins:roll(chest.coins[level]),normal:roll(chest.pinecones),gold:Math.random()*100<chest.golden_pinecone_chance[level]}
+ $('result').textContent='Đang mở rương…'
+ paused=false;play()
+}
+function frame(image,f,cols,cell,x,y,w,h=w){
+ ctx.drawImage(image,f%cols*cell,Math.floor(f/cols)*cell,cell,cell,x,y,w,h)
+}
+function shadow(x,w){
+ ctx.fillStyle='#2e140f7a'
+ ctx.beginPath();ctx.ellipse(x,floor,w,6,0,0,2*Math.PI);ctx.fill()
+}
+function flash(x,y,r){
+ ctx.fillStyle='#fff2a2'
+ ctx.beginPath()
+ for(let i=0;i<8;i++){
+  const a=i*Math.PI/4,d=i%2?r*.25:r
+  ctx.lineTo(x+Math.cos(a)*d,y+Math.sin(a)*d)
+ }
+ ctx.closePath();ctx.fill()
+}
+function drawCrown(){
+ const y=-size*.91+2*Math.sin(t*6)
+ ctx.beginPath();ctx.moveTo(-15,y);ctx.lineTo(-19,y-16);ctx.lineTo(-8,y-9)
+ ctx.lineTo(0,y-22);ctx.lineTo(8,y-9);ctx.lineTo(19,y-16);ctx.lineTo(15,y);ctx.closePath()
+ ctx.fillStyle='#ffca45';ctx.fill();ctx.strokeStyle='#60340b';ctx.lineWidth=2;ctx.stroke()
+ flash(0,y-9,5)
+}
+function drawChest(x){
+ if(t<fallen+.7)return
+ const y=floor,age=t-opened
+ shadow(x,45)
+ if(age<0){
+  ctx.drawImage(chestFX.idle(art,'golden',t*1000,800),x-66,y-106,132,132)
+  $('open').disabled=false
+  return
+ }
+ ctx.drawImage(chestFX.opening(art,'golden',age*1000),x-66,y-106,132,132)
+ if(age<.38)return
+ const lift=Math.min(1,(age-.38)*2.4),top=y-98-43*lift
+ const gains=[[art.coin,reward.coins],[art.normal,reward.normal]]
+ if(reward.gold)gains.push([art.prize,1])
+ ctx.save();ctx.font='bold 21px Segoe UI';ctx.textAlign='left';ctx.lineWidth=4;ctx.strokeStyle='#381b0d';ctx.fillStyle='#ffe289'
+ gains.forEach(([img,n],i)=>{
+  const at=x+(i-(gains.length-1)/2)*83
+  ctx.drawImage(img,at-38,top-16,32,32)
+  ctx.strokeText('+'+n,at-4,top+7);ctx.fillText('+'+n,at-4,top+7)
+ })
+ ctx.restore()
+ for(let i=0;i<8;i++)flash(x+Math.cos(i*2.4)*63,top+Math.sin(i*2.4)*30,3+2*Math.sin(t*5+i))
+ $('result').textContent='+'+reward.coins+' xu  ·  +'+reward.normal+' Thông thường'+(reward.gold?'  ·  +1 Thông Vàng':'  ·  Không rơi Thông Vàng')
+}
+function draw(){
+ if(quaking){drawQuake();return}
+ ctx.setTransform(2,0,0,2,-2760,-520)
+ ctx.imageSmoothingQuality='high'
+ ctx.drawImage(art.bg,0,0)
+ shadow(hero,30)
+ frame(art.hero,Math.floor(t*10)%24,5,256,hero-44,floor-87,92,98)
+ const span=boss.patrol,run=span/boss.run[level],back=span/boss.speed[level]
+ const swing=10/(13*boss.attack_rate[level]),wind=.56,cycle=wind+run+2*swing+(back+.65)*(level===2&&$('low').checked ? .75 : 1)
+ const clock=Math.min(t,fallen)%cycle,action=clock-wind-run,death=t-fallen
+ const start=home-span
+ let x=home,h=0,clip='idle',f=Math.floor(t*9)%8,dir=-1,phase='Lấy đà'
+ if(clock>=wind&&action<0){
+  x=home-(clock-wind)*boss.run[level]
+  clip='run';f=Math.floor(clock*boss.run[level]/11)%8;phase='Chạy áp sát'
+ }else if(action>=0&&action<2*swing){
+  x=start;clip='attack';f=Math.floor(action/swing*10)%10
+  const jump=Math.max(0,action/swing-1)
+  h=4*78*jump*(1-jump)
+  phase=jump?'Bật nhảy · Ném lần hai':'Ném lần một'
+ }else if(action>=2*swing){
+  const retreat=action-2*swing
+  x=Math.min(home,start+retreat*boss.speed[level])
+  if(retreat<back){
+   dir=1;clip='run';f=Math.floor(retreat*boss.speed[level]/11)%8;phase='Lùi về'
+  }else phase='Hồi sức'
+ }
+ drawChest(x)
+ if(death>=0){
+  h=Math.max(0,h-900*death*death)
+  clip='death';f=Math.min(7,Math.floor(death*12))
+  phase=opened<=t?'Đã mở rương':death>=.7?'Đã hạ Boss':'Boss gục xuống'
+ }
+ if($('phase').textContent!==phase)$('phase').textContent=phase
+ if(death<.7){
+  shadow(x,44-h*.17)
+  ctx.save()
+  ctx.translate(x,floor-h)
+  ctx.scale(dir,1)
+  if(death>=0)ctx.globalAlpha=Math.min(1,(.7-death)*5)
+  if(clip==='run'||clip==='attack'){
+   for(let i=0;i<7;i++)flash(-42-i*7,-8-(i*13+t*45)%36,1.5+i%3)
+  }
+  ctx.shadowColor='#ffb328';ctx.shadowBlur=clip==='attack'?24:10
+  frame(art[clip],f,clip==='attack'?5:4,196,-size/2,-size*170/196,size)
+  if(death<0){
+   drawCrown()
+  }
+  ctx.restore()
+ }
+ // Sample each shot at its release height. Only Hoshi and the lifetime end its flight.
+ for(const shot of [0,1]){
+  const age=action+Math.max(0,death)-(shot+.5)*swing
+  if(age<0||age>=2.7||age<death)continue
+  const source=start-33,sy=floor-48-shot*78,dist=source-hero-30
+  const travel=age*320
+  if(travel>=dist){
+   const impact=(travel-dist)/320
+   if(impact<.14)flash(hero+27,floor-40,22*(1-impact/.14))
+   continue
+  }
+  const px=source-travel,py=sy+(floor-40-sy)*travel/dist
+  ctx.save();ctx.translate(px,py);ctx.scale(-1,1)
+  ctx.shadowColor='#ffbd39';ctx.shadowBlur=12
+  frame(art.cone,Math.floor(age*12)%8,4,196,-77,-77,154)
+  ctx.restore()
+ }
+}
+Promise.all(Object.entries(files).map(async([key,src])=>{
+ const img=art[key]=new Image()
+ img.src=src
+ await img.decode()
+})).then(()=>{
+ window.addEventListener('hashchange',reset)
+ reset()
+}).catch(()=>{$('phase').textContent='Không tải được ảnh. Hãy giữ nguyên cấu trúc thư mục của atlas.'})
+</script>
+</html>

@@ -1,0 +1,20 @@
+registry["dalat/sunny/09-quang-truong-lam-vien"].assets = {
+  "tilemap/plaza.tscn": "res://map/dalat_sunny/map_final/plaza09/plaza.tscn",
+  "scenery/festival-west.png": "res://map/dalat_sunny/map_final/plaza09/art/festival-west.png",
+  "scenery/festival-east.png": "res://map/dalat_sunny/map_final/plaza09/art/festival-east.png",
+  "tileset/garden-atlas.png": "res://map/dalat_sunny/map_final/strawberry08/art/garden-atlas.png",
+  "tileset/strawberry_platforms.tres": "res://map/dalat_sunny/map_final/plaza09/strawberry_platforms.tres",
+  "tileset/strawberry-platform-atlas-40.png": "res://map/dalat_sunny/map_final/plaza09/art/strawberry-platform-atlas-40.png",
+  "tileset/pine-hill-refer-soil.png": "res://map/dalat_sunny/shared/terrain/pine-hill-refer-soil.png",
+  "tileset/pine-hill-refer-grass.png": "res://map/dalat_sunny/shared/terrain/pine-hill-refer-grass.png",
+  "tileset/pine-hill-refer-shoulder.png": "res://map/dalat_sunny/shared/terrain/pine-hill-refer-shoulder.png",
+  "background/z09.png": "Atlas 1:1 · Quảng trường Lâm Viên · Y từ -150 đến 666",
+  "gates/gate-portcullis.png": "res://map/dalat_sunny/sunny_route/art/map-design/zone-09-quang-truong-lam-vien/sprites/gate-portcullis.png",
+  "items/west-heal-crate.png": "res://map/dalat_sunny/map_final/plaza09/art/west-heal-crate.png",
+  "items/crate-cracked-24.png": "res://map/dalat_sunny/sunny_route/art/map-design/zone-08-vuon-dau/sprites/crate-cracked-24.png",
+  "items/crate-broken-24.png": "res://map/dalat_sunny/sunny_route/art/map-design/zone-08-vuon-dau/sprites/crate-broken-24.png",
+  "items/east-heal-crate.png": "res://map/dalat_sunny/map_final/plaza09/art/east-heal-crate.png",
+  "bosses/strawberry-king.png": "res://map/dalat_sunny/map_final/plaza09/art/strawberry-king.png",
+  "drops/strawberry-crown-fragment-128.png": "res://assets/maps/dalat_sunny/rewards/strawberry-crown-fragment-128.png",
+  "drops/crown.png": "res://assets/maps/dalat_sunny/rewards/crown.png"
+}

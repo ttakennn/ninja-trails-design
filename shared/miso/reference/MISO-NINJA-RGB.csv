@@ -1,0 +1,43 @@
+﻿group,id,role,hex,r,g,b,alpha,x,y,source
+Mũ hồng / tai ngoài,H01,Sáng phản quang,#FDF4FB,253,244,251,253,630,320,miso-ninja-front.png
+Mũ hồng / tai ngoài,H02,Hồng phấn chính,#FCDAED,252,218,237,254,575,360,miso-ninja-front.png
+Mũ hồng / tai ngoài,H03,Bóng hồng nhạt,#F7B8DC,247,184,220,254,670,408,miso-ninja-front.png
+Mũ hồng / tai ngoài,H04,Bóng hồng sâu,#D078B4,208,120,180,253,367,628,miso-ninja-front.png
+Mũ hồng / tai ngoài,H05,Viền mũ tím đen,#2C0522,44,5,34,253,287,504,miso-ninja-front.png
+Tai trong,E01,Hồng sáng,#FB58A2,251,88,162,253,447,143,miso-ninja-front.png
+Tai trong,E02,Hồng đậm,#FA418E,250,65,142,253,455,191,miso-ninja-front.png
+Tai trong,E03,Hồng sâu tai trong,#EE3381,238,51,129,253,393,169,miso-ninja-front.png
+Hoa năm cánh,F01,Cánh sáng,#FC80BF,252,128,191,253,421,231,miso-ninja-front.png
+Hoa năm cánh,F02,Cánh hồng chính,#FC66AC,252,102,172,253,485,294,miso-ninja-front.png
+Hoa năm cánh,F03,Bóng cánh,#F13584,241,53,132,253,475,376,miso-ninja-front.png
+Hoa năm cánh,F04,Nhụy vàng sáng,#FDF38E,253,243,142,253,413,295,miso-ninja-front.png
+Hoa năm cánh,F05,Nhụy vàng chính,#FCD044,252,208,68,253,419,319,miso-ninja-front.png
+Hoa năm cánh,F06,Viền nhụy vàng sẫm,#EC9218,236,146,24,253,405,333,miso-ninja-front.png
+Visor / mắt,V01,Kính mận chủ đạo,#6A184D,106,24,77,253,641,548,miso-ninja-front.png
+Visor / mắt,V02,Khung hồng tím,#A6246B,166,36,107,253,635,453,miso-ninja-front.png
+Visor / mắt,V03,Khung bóng sâu,#2C001F,44,0,31,253,641,622,miso-ninja-front.png
+Visor / mắt,V04,Phản quang hồng,#F85AA6,248,90,166,253,488,497,miso-ninja-front.png
+Visor / mắt,V05,Mắt kem sáng,#FDF7E5,253,247,229,254,560,540,miso-ninja-front.png
+Khăn coral,S01,Coral sáng,#FC9D92,252,157,146,253,290,670,miso-ninja-front.png
+Khăn coral,S02,Coral chính,#FC5D69,252,93,105,253,335,730,miso-ninja-front.png
+Khăn coral,S03,Bóng đỏ coral,#B92445,185,36,69,253,270,714,miso-ninja-front.png
+Khăn coral,S04,Bóng sâu khăn,#B71E40,183,30,64,253,415,758,miso-ninja-front.png
+Áo / vạt cánh hoa,T01,Hồng sáng,#FC59A6,252,89,166,253,420,833,miso-ninja-front.png
+Áo / vạt cánh hoa,T02,Hồng chủ đạo,#FB509E,251,80,158,253,558,815,miso-ninja-front.png
+Áo / vạt cánh hoa,T03,Bóng hồng đậm,#DE2672,222,38,114,253,536,850,miso-ninja-front.png
+Áo / vạt cánh hoa,T04,Hồng vạt sáng,#FC57A6,252,87,166,253,535,1012,miso-ninja-front.png
+Áo / vạt cánh hoa,T05,Mép vạt hồng sáng,#FC73B8,252,115,184,253,506,1060,miso-ninja-front.png
+Quần,P01,Hồng tím sáng,#F477AF,244,119,175,253,488,1130,miso-ninja-front.png
+Quần,P02,Hồng tím chính,#F372AC,243,114,172,253,722,1108,miso-ninja-front.png
+Quần,P03,Bóng quần,#C94F8F,201,79,143,253,682,1143,miso-ninja-front.png
+Đai / băng tay,B01,Magenta sáng,#B22B79,178,43,121,253,580,901,miso-ninja-front.png
+Đai / băng tay,B02,Magenta chính,#811558,129,21,88,252,570,921,miso-ninja-front.png
+Đai / băng tay,B03,Viền đai tối,#2D001F,45,0,31,253,550,936,miso-ninja-front.png
+Đai / băng tay,B04,Băng tay sáng,#B02170,176,33,112,253,408,871,miso-ninja-front.png
+Giày,G01,Phản quang hồng,#FC7CC3,252,124,195,253,434,1219,miso-ninja-front.png
+Giày,G02,Magenta chính,#9E1B63,158,27,99,253,439,1242,miso-ninja-front.png
+Giày,G03,Bóng giày,#88155B,136,21,91,253,391,1246,miso-ninja-front.png
+Giày,G04,Đế giày,#87185A,135,24,90,253,449,1267,miso-ninja-front.png
+Da tay,K01,Da sáng,#FDCFB3,253,207,179,253,387,950,miso-ninja-front.png
+Da tay,K02,Da bóng ấm,#FAA780,250,167,128,253,401,1000,miso-ninja-front.png
+Da tay,K03,Nếp ngón,#E16654,225,102,84,253,383,985,miso-ninja-front.png

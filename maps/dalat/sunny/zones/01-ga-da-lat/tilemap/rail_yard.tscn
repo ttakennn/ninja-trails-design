@@ -1,0 +1,185 @@
+[gd_scene load_steps=13 format=4]
+
+[ext_resource type="TileSet" path="res://map/dalat_sunny/map_final/rail_yard03/rail_yard_tiles.tres" id="1"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/pine_connector05/art/station-panorama-east.png" id="2"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/watercolor_v1/rail_yard03/arch-back-wall.png" id="3"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/watercolor_v1/rail_yard03/timber-overhang.png" id="4"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/watercolor_v1/rail_yard03/arch.png" id="5"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/watercolor_v1/rail_yard03/track.png" id="7"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/watercolor_v1/rail_yard03/passenger-coach.png" id="9"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/watercolor_v1/rail_yard03/freight-wagon.png" id="10"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/watercolor_v1/shared/terrain/laterite-fill.png" id="slope_soil"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/watercolor_v1/shared/terrain/grass-lip.png" id="slope_grass"]
+
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/watercolor_v1/forecourt01/dalat-station-facade.png" id="facade"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/watercolor_v1/forecourt01/dalat-station-shore.png" id="shore"]
+
+[node name="DalatRailYard" type="Node2D"]
+texture_filter = 2
+
+[node name="ContinueToYard" type="Marker2D" parent="."]
+position = Vector2(0, 480)
+
+[node name="ContinueToScaffold" type="Marker2D" parent="."]
+position = Vector2(1320, 595)
+
+[node name="LowerPassage" type="TileMapLayer" parent="."]
+z_index = -5
+position = Vector2(0, 600)
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray("AAAAAAEAAAAAAAEAAAABAAEAAAABAAEAAAACAAEAAAACAAEAAAADAAEAAAADAAEAAAAEAAEAAAAEAAEAAAAFAAEAAAAFAAEAAAAGAAEAAAAGAAEAAAAHAAEAAAAHAAEAAAAIAAEAAAAIAAEAAAAJAAEAAAAJAAEAAAAKAAEAAAAKAAEAAAALAAEAAAALAAEAAAAMAAEAAAAMAAEAAAAQAAEAAAAQAAEAAAARAAEAAAARAAEAAAASAAEAAAASAAEAAAATAAEAAAATAAEAAAAUAAEAAAAUAAEAAAAVAAEAAAAVAAEAAAAWAAEAAAAWAAEAAAAXAAEAAAAXAAEAAAAYAAEAAAAYAAEAAAAZAAEAAAAZAAEAAAAaAAEAAAAaAAEAAAAbAAEAAAAbAAEAAAAcAAEAAAAcAAEAAAAdAAEAAAAdAAEAAAAAAAIAAAAAAAIAAAABAAIAAAABAAIAAAACAAIAAAACAAIAAAADAAIAAAADAAIAAAAEAAIAAAAEAAIAAAAFAAIAAAAFAAIAAAAGAAIAAAAGAAIAAAAHAAIAAAAHAAIAAAAIAAIAAAAIAAIAAAAJAAIAAAAJAAIAAAAKAAIAAAAKAAIAAAALAAIAAAALAAIAAAAMAAIAAAAMAAIAAAANAAIAAAAKAAIAAAAOAAIAAAALAAIAAAAPAAIAAAAMAAIAAAAQAAIAAAAQAAIAAAARAAIAAAARAAIAAAASAAIAAAASAAIAAAATAAIAAAATAAIAAAAUAAIAAAAUAAIAAAAVAAIAAAAVAAIAAAAWAAIAAAAWAAIAAAAXAAIAAAAXAAIAAAAYAAIAAAAYAAIAAAAZAAIAAAAZAAIAAAAaAAIAAAAaAAIAAAAbAAIAAAAbAAIAAAAcAAIAAAAcAAIAAAAdAAIAAAAdAAIAAAAeAAIAAAAeAAIAAAAfAAIAAAAfAAIAAAAgAAIAAAAgAAIAAAAAAAMAAAAAAAMAAAABAAMAAAABAAMAAAACAAMAAAACAAMAAAADAAMAAAADAAMAAAAEAAMAAAAEAAMAAAAFAAMAAAAFAAMAAAAGAAMAAAAGAAMAAAAHAAMAAAAHAAMAAAAIAAMAAAAIAAMAAAAJAAMAAAAJAAMAAAAKAAMAAAAKAAMAAAALAAMAAAALAAMAAAAMAAMAAAAMAAMAAAANAAMAAAANAAMAAAAOAAMAAAAOAAMAAAAPAAMAAAAPAAMAAAAQAAMAAAAQAAMAAAARAAMAAAARAAMAAAASAAMAAAASAAMAAAATAAMAAAATAAMAAAAUAAMAAAAUAAMAAAAVAAMAAAAVAAMAAAAWAAMAAAAWAAMAAAAXAAMAAAAXAAMAAAAYAAMAAAAYAAMAAAAZAAMAAAAZAAMAAAAaAAMAAAAaAAMAAAAbAAMAAAAbAAMAAAAcAAMAAAAcAAMAAAAdAAMAAAAdAAMAAAAeAAMAAAAeAAMAAAAfAAMAAAAfAAMAAAAgAAMAAAAgAAMAAAAAAAQAAAAAAAQAAAABAAQAAAABAAQAAAACAAQAAAACAAQAAAADAAQAAAADAAQAAAAEAAQAAAAEAAQAAAAFAAQAAAAFAAQAAAAGAAQAAAAGAAQAAAAHAAQAAAAHAAQAAAAIAAQAAAAIAAQAAAAJAAQAAAAJAAQAAAAKAAQAAAAKAAQAAAALAAQAAAALAAQAAAAMAAQAAAAMAAQAAAANAAQAAAANAAQAAAAOAAQAAAAOAAQAAAAPAAQAAAAPAAQAAAAQAAQAAAAQAAQAAAARAAQAAAARAAQAAAASAAQAAAASAAQAAAATAAQAAAATAAQAAAAUAAQAAAAUAAQAAAAVAAQAAAAVAAQAAAAWAAQAAAAWAAQAAAAXAAQAAAAXAAQAAAAYAAQAAAAYAAQAAAAZAAQAAAAZAAQAAAAaAAQAAAAaAAQAAAAbAAQAAAAbAAQAAAAcAAQAAAAcAAQAAAAdAAQAAAAdAAQAAAAeAAQAAAAeAAQAAAAfAAQAAAAfAAQAAAAgAAQAAAAgAAQAAAAAAAUAAAAAAAUAAAABAAUAAAABAAUAAAACAAUAAAACAAUAAAADAAUAAAADAAUAAAAEAAUAAAAEAAUAAAAFAAUAAAAFAAUAAAAGAAUAAAAGAAUAAAAHAAUAAAAHAAUAAAAIAAUAAAAIAAUAAAAJAAUAAAAJAAUAAAAKAAUAAAAKAAUAAAALAAUAAAALAAUAAAAMAAUAAAAMAAUAAAANAAUAAAANAAUAAAAOAAUAAAAOAAUAAAAPAAUAAAAPAAUAAAAQAAUAAAAQAAUAAAARAAUAAAARAAUAAAASAAUAAAASAAUAAAATAAUAAAATAAUAAAAUAAUAAAAUAAUAAAAVAAUAAAAVAAUAAAAWAAUAAAAWAAUAAAAXAAUAAAAXAAUAAAAYAAUAAAAYAAUAAAAZAAUAAAAZAAUAAAAaAAUAAAAaAAUAAAAbAAUAAAAbAAUAAAAcAAUAAAAcAAUAAAAdAAUAAAAdAAUAAAAeAAUAAAAeAAUAAAAfAAUAAAAfAAUAAAAgAAUAAAAgAAUAAAAAAAYAAAAAAAYAAAABAAYAAAABAAYAAAACAAYAAAACAAYAAAADAAYAAAADAAYAAAAEAAYAAAAEAAYAAAAFAAYAAAAFAAYAAAAGAAYAAAAGAAYAAAAHAAYAAAAHAAYAAAAIAAYAAAAIAAYAAAAJAAYAAAAJAAYAAAAKAAYAAAAKAAYAAAALAAYAAAALAAYAAAAMAAYAAAAMAAYAAAANAAYAAAANAAYAAAAOAAYAAAAOAAYAAAAPAAYAAAAPAAYAAAAQAAYAAAAQAAYAAAARAAYAAAARAAYAAAASAAYAAAASAAYAAAATAAYAAAATAAYAAAAUAAYAAAAUAAYAAAAVAAYAAAAVAAYAAAAWAAYAAAAWAAYAAAAXAAYAAAAXAAYAAAAYAAYAAAAYAAYAAAAZAAYAAAAZAAYAAAAaAAYAAAAaAAYAAAAbAAYAAAAbAAYAAAAcAAYAAAAcAAYAAAAdAAYAAAAdAAYAAAAeAAYAAAAeAAYAAAAfAAYAAAAfAAYAAAAgAAYAAAAgAAYAAAAAAAcAAAAAAAcAAAABAAcAAAABAAcAAAACAAcAAAACAAcAAAADAAcAAAADAAcAAAAEAAcAAAAEAAcAAAAFAAcAAAAFAAcAAAAGAAcAAAAGAAcAAAAHAAcAAAAHAAcAAAAIAAcAAAAIAAcAAAAJAAcAAAAJAAcAAAAKAAcAAAAKAAcAAAALAAcAAAALAAcAAAAMAAcAAAAMAAcAAAANAAcAAAANAAcAAAAOAAcAAAAOAAcAAAAPAAcAAAAPAAcAAAAQAAcAAAAQAAcAAAARAAcAAAARAAcAAAASAAcAAAASAAcAAAATAAcAAAATAAcAAAAUAAcAAAAUAAcAAAAVAAcAAAAVAAcAAAAWAAcAAAAWAAcAAAAXAAcAAAAXAAcAAAAYAAcAAAAYAAcAAAAZAAcAAAAZAAcAAAAaAAcAAAAaAAcAAAAbAAcAAAAbAAcAAAAcAAcAAAAcAAcAAAAdAAcAAAAdAAcAAAAeAAcAAAAeAAcAAAAfAAcAAAAfAAcAAAAgAAcAAAAgAAcAAAANAAEAAAAKAAEAAAAOAAEAAAALAAEAAAAPAAEAAAAMAAEAAAA=")
+tile_set = ExtResource("1")
+collision_enabled = false
+
+[node name="Panorama" type="Sprite2D" parent="."]
+z_index = -18
+position = Vector2(-545, -100)
+scale = Vector2(1.00000000, 1.00000000)
+texture = ExtResource("2")
+centered = false
+
+[node name="StationFacade" type="Sprite2D" parent="Panorama"]
+position = Vector2(338, 282)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("facade")
+centered = false
+
+[node name="StationShore" type="Sprite2D" parent="Panorama"]
+position = Vector2(233, 578)
+scale = Vector2(1.05, 0.84)
+texture = ExtResource("shore")
+centered = false
+
+[node name="LeftArchInterior" type="Sprite2D" parent="."]
+z_index = -10
+position = Vector2(39.5, 489)
+scale = Vector2(0.49375000, 0.52580645)
+region_enabled = true
+region_rect = Rect2(80, 0, 640, 310)
+texture = ExtResource("3")
+centered = false
+
+[node name="RightArchInterior" type="Sprite2D" parent="."]
+z_index = -10
+position = Vector2(804, 489)
+scale = Vector2(0.48750000, 0.52580645)
+region_enabled = true
+region_rect = Rect2(80, 0, 640, 310)
+texture = ExtResource("3")
+centered = false
+flip_h = true
+
+[node name="LeftTimber" type="Sprite2D" parent="."]
+z_index = -8
+position = Vector2(360, 480)
+scale = Vector2(0.50000000, 0.50769231)
+texture = ExtResource("4")
+centered = false
+
+[node name="RightTimber" type="Sprite2D" parent="."]
+z_index = -8
+position = Vector2(680, 480)
+scale = Vector2(0.50000000, 0.50769231)
+texture = ExtResource("4")
+centered = false
+flip_h = true
+
+[node name="LeftArch" type="Sprite2D" parent="."]
+z_index = -7
+position = Vector2(-10, 480)
+scale = Vector2(0.51250000, 0.50000000)
+texture = ExtResource("5")
+centered = false
+
+[node name="RightArch" type="Sprite2D" parent="."]
+z_index = -7
+position = Vector2(760, 480)
+scale = Vector2(0.50000000, 0.50000000)
+texture = ExtResource("5")
+centered = false
+flip_h = true
+
+[node name="LeftTrackA" type="Sprite2D" parent="."]
+z_index = -4
+position = Vector2(14, 471)
+scale = Vector2(0.34379671, 0.11688312)
+texture = ExtResource("7")
+centered = false
+
+[node name="LeftTrackB" type="Sprite2D" parent="."]
+z_index = -4
+position = Vector2(244, 471)
+scale = Vector2(0.35127055, 0.11688312)
+texture = ExtResource("7")
+centered = false
+
+[node name="RightTrackA" type="Sprite2D" parent="."]
+z_index = -4
+position = Vector2(681, 471)
+scale = Vector2(0.35127055, 0.11688312)
+texture = ExtResource("7")
+centered = false
+flip_h = true
+
+[node name="RightTrackB" type="Sprite2D" parent="."]
+z_index = -4
+position = Vector2(916, 471)
+scale = Vector2(0.34379671, 0.11688312)
+texture = ExtResource("7")
+centered = false
+flip_h = true
+
+[node name="Coach" type="Sprite2D" parent="."]
+z_index = -3
+position = Vector2(-35, 288)
+scale = Vector2(0.50420168, 0.81603774)
+texture = ExtResource("9")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 833, 212)
+region_filter_clip_enabled = true
+
+[node name="CoachUndercarriage" type="Sprite2D" parent="."]
+z_index = -3
+position = Vector2(-35, 461)
+scale = Vector2(0.50420168, 0.38775510)
+texture = ExtResource("9")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 212, 833, 49)
+region_filter_clip_enabled = true
+
+[node name="FreightWagon" type="Sprite2D" parent="."]
+z_index = -3
+position = Vector2(691, 288)
+scale = Vector2(0.65254237, 0.80373832)
+texture = ExtResource("10")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 708, 214)
+region_filter_clip_enabled = true
+
+[node name="FreightWagonUndercarriage" type="Sprite2D" parent="."]
+z_index = -3
+position = Vector2(691, 460)
+scale = Vector2(0.65254237, 0.44444444)
+texture = ExtResource("10")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 214, 708, 45)
+region_filter_clip_enabled = true
+
+[node name="SlopeSoil" type="Polygon2D" parent="."]
+z_index = -5
+texture = ExtResource("slope_soil")
+polygon = PackedVector2Array(1200, 640, 1320, 595, 1320, 680, 1320, 760, 1200, 760, 1200, 680)
+uv = PackedVector2Array(12, 140, 204, 95, 204, 180, 204, 260, 12, 260, 12, 180)
+vertex_colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1)
+polygons = [PackedInt32Array(0, 1, 2, 5), PackedInt32Array(5, 2, 3, 4)]
+
+[node name="SlopeGrass" type="Polygon2D" parent="."]
+z_index = -4
+texture = ExtResource("slope_grass")
+polygon = PackedVector2Array(1200, 640, 1320, 595, 1320, 629, 1200, 674)
+uv = PackedVector2Array(0, 0, 240, 0, 240, 68, 0, 68)
+

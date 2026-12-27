@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/watercolor_v1/shared/terrain/sandstone-cap-80.png" id="sandstone"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/canopy03/art/stone-railing.png" id="railing"]
+
+[node name="ConservatoryPaving" type="Node2D"]
+texture_filter = 2
+
+[node name="SandstoneCap" type="Polygon2D" parent="."]
+z_index = -4
+texture_repeat = 2
+texture = ExtResource("sandstone")
+polygon = PackedVector2Array(0, 0, 980, 0, 980, 40, 0, 40)
+uv = PackedVector2Array(0, 0, 1960, 0, 1960, 80, 0, 80)
+
+[node name="GardenRail" type="Sprite2D" parent="."]
+z_index = -12
+position = Vector2(29, -84)
+scale = Vector2(0.3, 0.38)
+texture = ExtResource("railing")
+centered = false
+
+[node name="ConservatoryRail" type="Sprite2D" parent="."]
+z_index = -12
+position = Vector2(273, -84)
+scale = Vector2(0.3, 0.38)
+texture = ExtResource("railing")
+centered = false

@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gỗ lăn · Đồi thông · Ninja Trails</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#89e5c5;--gold:#f2bf72;--muted:#b3c7ca;--edge:#314548}
+body{margin:0;background:#0c1518;color:#f2f6f4;font:14px/1.45 "Segoe UI",sans-serif}
+main{max-width:1220px;margin:4vh auto;padding:0 18px}
+header,.controls,footer,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:14px 0}
+h1{margin:3px 0;font-size:28px}
+small{font-size:11px;color:var(--gold);letter-spacing:1.5px;font-weight:700}
+.panel{border-radius:16px;border:1px solid var(--edge);background:#142125;overflow:hidden}
+.stage{position:relative}
+canvas{display:block;width:100%;height:auto}
+#phase{position:absolute;top:12px;left:12px;color:#ffe0a3;background:#0c191ede;padding:6px 12px;border-radius:8px;font-weight:600}
+.bar,.controls{padding:12px 16px}
+.bar{border-bottom:1px solid var(--edge);font-variant-numeric:tabular-nums;color:var(--muted)}
+input{accent-color:var(--mint);cursor:pointer}
+input[type=range]{flex:1;min-width:90px}
+button,select{font:inherit;color:inherit;cursor:pointer;background:#203338;border:1px solid var(--edge);border-radius:8px;padding:8px 12px}
+button:hover,select:hover{border-color:var(--mint)}
+#play{background:var(--mint);color:#10251f;font-weight:650;min-width:100px}
+label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.controls span{margin-left:auto;color:var(--muted)}
+footer,header{color:var(--muted)}
+a{color:var(--mint);text-decoration:none}
+a:hover{text-decoration:underline}
+h1{color:white}
+.embedded main{margin:0;padding:0}
+.embedded header,.embedded footer{display:none}
+.embedded .stage canvas{max-height:305px;object-fit:contain;background:#0c1518}
+@media(max-width:660px){
+ main{margin:0 auto;padding:0 8px}
+ .controls,.bar{padding:8px;gap:7px;font-size:12px}
+ button,select{padding:6px 8px}
+ #phase{top:5px;left:5px;padding:3px 7px;font-size:11px}
+ .controls span{display:none}
+}
+#modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 16px}
+#modes a{padding:12px 16px;border:1px solid var(--edge);border-radius:12px;background:#142125;color:var(--muted);font-size:13px}
+#modes a[aria-current=page]{border-color:var(--tone);background:color-mix(in srgb,var(--tone) 9%,#142125)}
+#modes strong,#modes span{display:block}
+#modes strong{color:var(--tone);font-size:16px;margin-bottom:4px}
+.wave{display:flex;justify-content:space-between;align-items:center;gap:4px 12px;flex-wrap:wrap;padding:10px 16px;font-variant-numeric:tabular-nums}
+#sequence{color:var(--muted);font-size:13px}
+#squirrel{position:absolute;bottom:10px;right:10px;color:white;background:#0c191ede;padding:5px 10px;border-radius:8px;font-size:12px}
+#random{color:var(--gold)}
+#action{color:var(--gold);font-weight:650;border-color:#966e42}
+.embedded #modes{display:none}
+@media(max-width:660px){
+ #modes{gap:5px}
+ #modes a{padding:8px;font-size:11px}
+ #modes strong{font-size:14px}
+ .wave{padding:8px;font-size:12px}
+ #sequence,#squirrel{font-size:11px}
+}
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <div><small>ZONE 02 &nbsp; / &nbsp; ĐỒI THÔNG</small><h1>Hoshi · Dash phá gỗ</h1></div>
+  <span>Chạm chân dốc tại X = 214 · Gỗ lăn về phía ga</span>
+ </header>
+ <nav id="modes" aria-label="Độ khó"></nav>
+ <div class="panel">
+  <div class="wave"><strong id="setup"></strong><span id="sequence"></span></div>
+  <div class="stage">
+   <canvas id="scene" width="1920" height="640" aria-label="Hoshi lên dốc và Dash phá gỗ hoặc nhảy né. Khúc gỗ vỡ ngay khi trúng Dash."></canvas>
+   <span id="phase">Đang tải…</span>
+   <span id="squirrel" hidden></span>
+  </div>
+  <div class="bar"><output id="time">0,00 s</output><input type="range" id="scrub" aria-label="Tua hoạt ảnh" min="0" step="1" value="0"><span id="total"></span></div>
+  <div class="controls">
+   <select id="action" aria-label="Cách vượt dốc"><option value="dash">Dash phá gỗ</option><option value="jump">Nhảy né</option></select>
+   <button id="play" disabled>Tạm dừng</button>
+   <button id="restart" disabled>Phát lại</button>
+   <button id="random" disabled>Đợt mới</button>
+   <select id="speed" aria-label="Tốc độ phát"><option value="1">1×</option><option value="0.5">0,5×</option><option value="0.25">0,25×</option></select>
+   <label><input id="dust" type="checkbox" checked>Bụi đất</label>
+   <label><input id="zoom" type="checkbox" checked>Cận cảnh</label>
+   <label><input id="sound" type="checkbox">Âm thanh</label>
+   <span id="frame"></span>
+  </div>
+ </div>
+ <footer>
+  <span>Phát lại giữ nguyên đợt. Chọn Đợt mới để bốc lại số thanh và khoảng thả.</span>
+  <a href="rolling-log-24f.png" target="_blank">Gỗ · 24 khung ↗</a>
+  <a href="rolling-log-break-12f.png" target="_blank">Gỗ vỡ · 12 khung ↗</a>
+  <a href="rolling-dust-6f.png" target="_blank">Bụi · 6 khung ↗</a>
+ </footer>
+</main>
+<script>
+if(window.self!==window.top)document.body.classList.add('embedded')
+const registry={'dalat/sunny/02-doi-thong':{}}
+</script>
+<script src="../tilemap/layout.js"></script>
+<script>
+const el=id=>document.getElementById(id)
+const area=registry['dalat/sunny/02-doi-thong'].areas[0]
+const trap=area.traps.find(row=>row.id==='rolling_log')
+const line=area.surfaces.find(s=>s.id===trap.surface).points
+const [start]=trap.spawn_feet, edge=trap.end_feet[0], trigger=trap.trigger_x[0]
+const runnerSpeed=300, approach=(trigger-48)*1000/runnerSpeed
+const squirrel=area.enemies.find(e=>e.id==='z02:slope_watch')
+const branch=area.surfaces.find(s=>s.id==='practice_bough')
+const seconds=ms=>(ms/1000).toFixed(2).replace('.',',')+' s'
+const modes=Object.keys(trap.waves)
+for(const [i,key] of modes.entries()){
+ const rule=trap.waves[key],link=document.createElement('a')
+ link.href='#'+key
+ link.style.setProperty('--tone',['#89e5c5','#f2bf72','#ffa3a5'][i])
+ link.innerHTML='<strong>'+rule.name+' · '+rule.count.join('–')+' thanh</strong>'+
+  '<span>'+rule.gap_ms.map(n=>seconds(n).slice(0,-2)).join('–')+' s · '+rule.speed_pct+'%</span>'+
+  '<span>'+rule.count[0]+' thanh '+rule.low_chance+'% · '+rule.count[1]+' thanh '+(100-rule.low_chance)+'%</span>'
+ el('modes').append(link)
+}
+let speed,duration,cycle,releases,mode,jumpTimes
+const throws=[]
+const gravity=1800,hops=[],puffs=[]
+function newWave(){
+ mode=modes.includes(location.hash.slice(1))?location.hash.slice(1):'easy'
+ const rule=trap.waves[mode]
+ speed=trap.base_speed*rule.speed_pct/100
+ duration=(start-edge+42)*1000/speed
+ const count=rule.count[Math.random()*100<rule.low_chance?0:1]
+ const [min,max]=rule.gap_ms
+ releases=[0]
+ while(releases.length<count){
+  const gap=min+10*Math.floor(Math.random()*((max-min)/10+1))
+  releases.push(releases.at(-1)+gap)
+ }
+ buildTrail()
+ planCrossings()
+ setCycle()
+ el('setup').style.color=el('modes').children[modes.indexOf(mode)].style.getPropertyValue('--tone')
+ el('setup').textContent=rule.name+' · '+count+' thanh · '+Math.round(speed)+' px/s · '+rule.damage+' sát thương'
+ el('sequence').textContent='Mốc thả sau kích hoạt · '+releases.map(seconds).join('  →  ')
+ Array.from(el('modes').children).forEach((link,i)=>link.setAttribute('aria-current',modes[i]===mode?'page':'false'))
+ el('squirrel').hidden=!squirrel.levels.includes(mode)
+ if(ready)scenery()
+ time=0;last=0;draw();update()
+}
+function setCycle(){
+ const lastBreak=breakTimes.at(-1)
+ cycle=Math.ceil(approach+releases.at(-1)+(Number.isFinite(lastBreak)?lastBreak+1050:duration+520))
+ el('scrub').max=cycle
+ el('total').textContent=seconds(cycle)
+ planThrows()
+}
+const ctx=el('scene').getContext('2d')
+const landscape=document.createElement('canvas')
+landscape.width=2200;landscape.height=880
+const art={}
+const props=area.props.filter(p=>p.rect[0]<landscape.width)
+const log=trap.texture,dust='traps/rolling-dust-6f.png'
+const soil='tileset/pine-hill-refer-soil.png',rim='tileset/pine-hill-refer-shoulder.png',grass='tileset/pine-hill-refer-grass.png'
+const run='traps/source/hoshi-run.png',jump='traps/source/hoshi-jump.png',fall='traps/source/hoshi-fall.png'
+const idle='../../../../../shared/items/hoshi-idle.png'
+const watch='enemies/squirrel-idle.png',attack='enemies/squirrel-attack.png'
+const cone='enemies/pinecone.png'
+const brokenLog='traps/rolling-log-break-12f.png',dashBody='traps/source/hoshi-dash.png',comet='traps/source/hoshi-dash-fx.png'
+const files=new Set([log,dust,brokenLog,dashBody,comet,trap.warning,soil,rim,grass,run,jump,fall,idle,watch,attack,cone,...props.map(p=>p.texture)])
+function ground(x){
+ if(x<=line[0][0])return line[0][1]
+ const i=line.findIndex(p=>p[0]>=x)
+ const [x0,y0]=line[i-1],[x1,y1]=line[i]
+ return y0+(x-x0)*(y1-y0)/(x1-x0)
+}
+function buildTrail(){
+ hops.length=puffs.length=0
+ for(const [x,impulse] of [[1660,124],[1320,105],[840,136],[620,74]]){
+  let takeoff=(start-x)/speed
+  for(const velocity of [impulse,impulse*.28]){
+   const landing=takeoff+2*velocity/gravity
+   if(landing>duration/1000)break
+   hops.push({takeoff,landing,velocity})
+   if(velocity===impulse)puffs.push({ms:landing*1000,impact:true})
+   takeoff=landing
+  }
+ }
+ // The thin wake continues in the air. Only the heavier puffs mark impacts.
+ for(let ms=0;ms<duration;ms+=28)puffs.push({ms,impact:false})
+}
+function lift(ms){
+ const t=ms/1000
+ const hop=hops.find(h=>t>h.takeoff&&t<h.landing)
+ if(!hop)return 0
+ const dt=t-hop.takeoff
+ return hop.velocity*dt-gravity*dt*dt/2
+}
+
+function distanceRolled(x){
+ let lastX=start,lastY=ground(start),distance=0
+ for(let i=line.length-1;i>=0;i--){
+  const [px,py]=line[i]
+  if(px>=start)continue
+  if(px<=x)break
+  distance+=Math.hypot(lastX-px,lastY-py)
+  lastX=px;lastY=py
+ }
+ return distance+Math.hypot(lastX-x,lastY-ground(x))
+}
+function scenery(){
+ const c=landscape.getContext('2d')
+ c.fillStyle='#badcea';c.fillRect(0,0,landscape.width,landscape.height)
+ function drawProp(p){
+  if(p.levels&&!p.levels.includes(mode))return
+  const [x,y,w,h]=p.rect
+  c.save()
+  c.globalAlpha=p.opacity??1
+  if(p.flip){c.translate(2*x+w,0);c.scale(-1,1)}
+  c.drawImage(art[p.texture],x,y,w,h)
+  c.restore()
+ }
+ props.filter(p=>p.z<=-5).forEach(drawProp)
+ c.fillStyle=c.createPattern(art[soil],'repeat')
+ c.beginPath();c.moveTo(0,landscape.height)
+ for(const p of line)c.lineTo(...p)
+ c.lineTo(area.size[0],landscape.height);c.fill()
+ for(let i=1;i<line.length&&line[i-1][0]<landscape.width;i++){
+  const [x,y]=line[i-1],[u,v]=line[i]
+  c.save()
+  c.transform(1,(v-y)/(u-x),0,1,x,y)
+  c.fillStyle=c.createPattern(art[rim],'repeat-x')
+  c.fillRect(0,0,u-x+1,art[rim].height)
+  for(let j=0;j<u-x;j+=80){
+   const width=Math.min(80,u-x-j)
+   c.drawImage(art[grass],170,2,width,80,j,-8,width,80)
+  }
+  c.restore()
+ }
+ props.filter(p=>p.z>-5).forEach(drawProp)
+}
+let time=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,ready=false,inView=true,last=0,request
+// Simple filtered rumble and wooden knocks, enabled by a user gesture.
+let audio,volume
+el('sound').onchange=async()=>{
+ if(!el('sound').checked){if(audio)await audio.suspend();return}
+ if(!audio){
+  audio=new AudioContext()
+  const buffer=audio.createBuffer(1,audio.sampleRate,audio.sampleRate)
+  const samples=buffer.getChannelData(0)
+  let low=0
+  for(let i=0;i<samples.length;i++){
+   const t=i/audio.sampleRate
+   low=.96*low+.04*(Math.random()*2-1)
+   samples[i]=low+.16*Math.sin(2*Math.PI*117*t)*Math.exp(-8*(t*10%1))
+  }
+  const source=audio.createBufferSource()
+  source.buffer=buffer;source.loop=true
+  volume=audio.createGain();volume.gain.value=0
+  source.connect(volume).connect(audio.destination);source.start()
+ }
+ await audio.resume()
+ if(!playing||time>approach+releases.at(-1)+duration){time=0;playing=true;update()}
+}
+function rollSound(active,attackMs){
+ if(!volume||!el('sound').checked)return
+ const gain=active ? .25+.08*active+(attackMs<140 ? .28 : 0) : 0
+ volume.gain.setTargetAtTime(gain,audio.currentTime,.025)
+}
+function drawLog(elapsed,cut=Infinity){
+ if(elapsed<0||elapsed>duration+340||elapsed>=cut+500)return
+ const sample=Math.min(elapsed,cut)
+ const x=start-speed*sample/1000,y=ground(x)
+ if(el('dust').checked){
+  for(const {ms,impact} of puffs){
+   const age=(elapsed-ms)/340
+   if(ms>=cut||age<0||age>=1)continue
+   const origin=start-speed*ms/1000+(impact?8:35)
+   const puff=Math.floor(age*6),size=(impact?63:36+5*(ms/28%3))+16*age
+   const rise=impact?0:lift(ms)+4
+   ctx.globalAlpha=(impact?1:.71)*(1-age*age)
+   ctx.drawImage(art[dust],puff%3*128,Math.floor(puff/3)*128,128,128,
+    origin+age*25-size*.4,ground(origin)-rise-size*.78-age*13,size,size)
+  }
+  ctx.globalAlpha=1
+ }
+ const height=lift(sample),angle=Math.atan2(ground(x+36)-ground(x-36),72)
+ if(elapsed>=cut){
+  const f=Math.min(11,Math.floor((elapsed-cut)*24/1000))
+  ctx.save()
+  ctx.translate(x,y-height);ctx.rotate(angle)
+  ctx.drawImage(art[brokenLog],f%4*416,Math.floor(f/4)*248,416,248,-104,-109,208,124)
+  ctx.restore()
+  return
+ }
+ if(elapsed>=duration)return
+ const frame=Math.floor(distanceRolled(x)*24/(26*Math.PI))%24
+ ctx.save()
+ ctx.translate(x,y);ctx.rotate(angle)
+ const shadow=ctx.createRadialGradient(0,0,0,0,0,42)
+ shadow.addColorStop(0,'#37200ad6');shadow.addColorStop(1,'#37200a00')
+ ctx.save()
+ ctx.globalAlpha=1-height*.09
+ ctx.scale(1-height*.025,.13)
+ ctx.fillStyle=shadow;ctx.fillRect(-42,-42,84,84);ctx.restore()
+ ctx.translate(-height*Math.sin(angle),-height*Math.cos(angle))
+ ctx.drawImage(art[log],frame%6*168,Math.floor(frame/6)*56,168,56,-42,-27,84,28)
+ ctx.restore()
+}
+const dashTimes=[],breakTimes=[]
+const dashGain=age=>{
+ const recovery=Math.max(0,Math.min(.1,age-.3))
+ return 400*(Math.max(0,Math.min(.3,age))+recovery-5*recovery*recovery)
+}
+function runnerX(t){
+ const x=trigger+runnerSpeed*t+dashTimes.reduce((gain,at)=>gain+dashGain(t-at),0)
+ return Math.min(dashTimes.length?1550:1280,x)
+}
+function planCrossings(){
+ dashTimes.length=breakTimes.length=0
+ const dash=el('action').value==='dash'
+ jumpTimes=dash?[]:releases.map(ms=>(start-trigger+speed*ms/1000)/(speed+runnerSpeed)-.29)
+ if(!dash)return
+ for(const ms of releases){
+  // Allow 310 px for the approach, respecting the 1 s cooldown between dashes.
+  const at=(start-trigger+speed*ms/1000-310-dashTimes.length*dashGain(.4))/(speed+runnerSpeed)
+  dashTimes.push(Math.max(at,(dashTimes.at(-1)??-1)+1))
+  let hit=Infinity
+  for(let tick=0;tick<24;tick++){
+   const t=dashTimes.at(-1)+tick/60,age=t*1000-ms
+   if(age<0)continue
+   const x=start-speed*age/1000,hx=runnerX(t)
+   const angle=Math.atan2(ground(x+36)-ground(x-36),72)
+   const c=Math.cos(angle),s=Math.sin(angle),a=Math.abs(s)
+   // Godot tests both Hoshi's body and the forward slash against the rotating log.
+   function touches(cx,cy,w,h){
+    const dx=cx-x-13*s,dy=cy-ground(x)+lift(age)+13*c
+    return Math.abs(dx)<w+39*c+12*a&&Math.abs(dy)<h+39*a+12*c&&
+     Math.abs(c*dx+s*dy)<39+w*c+h*a&&Math.abs(c*dy-s*dx)<12+w*a+h*c
+   }
+   if(touches(hx,ground(hx)-40,26,40)||touches(hx+50,ground(hx)-64,32,32)){
+    hit=age;break
+   }
+  }
+  breakTimes.push(hit)
+ }
+}
+function drawDash(x,y,age,ghost=false){
+ const tick=Math.floor(age*60),f=tick<18?tick:Math.min(19,18+Math.floor((tick-18)/3))
+ const sy=80/356,sx=sy+20/512,anchor=f<18?194:182
+ const left=x-256*sx,top=y-(256+anchor)*sy
+ const fx=f<18?Math.floor(f/3):6+f-18,w=256*2.5554077*sx
+ function slash(row,rows){
+  ctx.drawImage(art[comet],fx%4*256,Math.floor(fx/4)*256+row,256,rows,
+   x-w/2,top+(row*2-37.8)*sy,w,rows*2*sy)
+ }
+ if(!ghost)slash(0,174)
+ ctx.drawImage(art[dashBody],f%5*512,Math.floor(f/5)*512,512,512,left,top,512*sx,512*sy)
+ if(!ghost)slash(174,82)
+}
+function drawTrail(t){
+ ctx.save()
+ ctx.globalCompositeOperation='screen'
+ for(const at of dashTimes){
+  if(t<at||t>at+.8)continue
+  for(let offset=0;offset<.3;offset+=22/700){
+   const age=t-at-offset
+   if(age<=0||age>=.5)continue
+   const x=runnerX(at+offset)
+   ctx.globalAlpha=.46*(1-age/.5)
+   drawDash(x,ground(x),offset,true)
+  }
+ }
+ ctx.restore()
+}
+function runnerPose(elapsed){
+ const x=runnerX(elapsed),floor=ground(x)
+ const dashAt=dashTimes.findLast(t=>t<=elapsed)
+ if(dashAt!==undefined&&elapsed-dashAt<.4)return {x,y:floor,dt:null,dashAge:elapsed-dashAt}
+ const jumpAt=jumpTimes.findLast(t=>t<=elapsed)
+ const dt=elapsed-(jumpAt??0)
+ const feet=ground(trigger+runnerSpeed*(jumpAt??0))-850*dt+1250*dt*dt
+ if(jumpAt===undefined)return {x,y:floor,dt:null}
+ if(branch.levels.includes(mode)&&dt>=.34){
+  const [[left,top],[right]]=branch.points
+  const drop=Math.max(0,(x-right)/runnerSpeed)
+  const landing=top+1250*drop*drop
+  if(x>=left&&feet>=landing&&landing<floor)return {x,y:landing,dt:drop?dt:null}
+ }
+ if(dt>=.34&&feet>=floor)return {x,y:floor,dt:null}
+ return {x,y:feet,dt}
+}
+function drawRunner({x,y,dt,dashAge}){
+ if(dashAge!==undefined)return drawDash(x,y,dashAge)
+ let image=art[run],frame=Math.floor(time/50)%25,cell=256,cols=5
+ if(dt!==null){
+  if(dt<.34){
+   image=art[jump];frame=Math.floor(dt*12);cell=512
+  }else{
+   image=art[fall];frame=Math.floor((dt-.34)*20)%8;cols=4
+  }
+ }else if(x>=(dashTimes.length?1550:1280)){
+  image=art[idle];frame=0
+ }
+ ctx.drawImage(image,frame%cols*cell,Math.floor(frame/cols)*cell,cell,cell,x-44,y-87,92,98)
+}
+function planThrows(){
+ throws.length=0
+ if(el('squirrel').hidden)return
+ const [x,y]=squirrel.feet
+ // Match the range, windup and recovery of the hard-mode acorn attack.
+ for(let at=0;at<(cycle-approach)/1000;at+=1/60){
+  const hero=runnerPose(at)
+  if(Math.abs(hero.x-x)>460||Math.abs(hero.y-40-(y-34))>170)continue
+  const dir=hero.x<x?-1:1,ox=x+dir*59*.43,oy=y-68*.56
+  const release=at+.41,target=runnerPose(release)
+  const flight=Math.max(.25,Math.abs(target.x-ox)/320)
+  const vy=Math.max(-335,Math.min(200,(target.y-40-oy)/flight))
+  let life=0
+  while(life<2.7){
+   const px=ox+dir*320*life,py=oy+vy*life,runner=runnerPose(release+life)
+   if(Math.abs(px-runner.x)<=37&&Math.abs(py-runner.y+40)<=51)break
+   life+=1/60
+  }
+  throws.push({at,dir,release,ox,oy,vy,life})
+  at=release+.28+.58+.12
+ }
+}
+function drawSquirrel(elapsed){
+ if(el('squirrel').hidden)return
+ const [x,y]=squirrel.feet
+ const shot=throws.findLast(s=>s.at<=elapsed)
+ const dt=shot?(elapsed-shot.at)*1000:-1,attacking=dt>=0&&dt<820
+ const frame=attacking?Math.floor(dt/82):Math.floor(time*9/1000)%8,cols=attacking?5:4
+ ctx.save()
+ ctx.translate(x,y);ctx.scale(shot?.dir??-1,1)
+ ctx.drawImage(art[attacking?attack:watch],frame%cols*196,Math.floor(frame/cols)*196,196,196,-49,-85,98,98)
+ ctx.restore()
+ el('squirrel').textContent=!shot?'Sóc Nâu · Chờ Hoshi vào tầm':attacking?'Sóc Nâu · Ném quả thông':'Sóc Nâu · Canh trên cành'
+ for(const s of throws){
+  const age=elapsed-s.release
+  if(age<0||age>=s.life)continue
+  const px=s.ox+s.dir*320*age,py=s.oy+s.vy*age
+  const f=Math.floor(age*12)%8,size=196*.78
+  ctx.save()
+  ctx.translate(px,py);ctx.scale(s.dir,1)
+  ctx.drawImage(art[cone],f%4*196,Math.floor(f/4)*196,196,196,-size/2,-size/2,size,size)
+  ctx.restore()
+ }
+}
+function draw(){
+ if(!ready)return
+ const elapsed=time-approach
+ const hero=runnerPose(elapsed/1000),runner=hero.x
+ const close=el('zoom').checked
+ const width=close?(dashTimes.length?720:990):1920
+ const left=close?Math.max(0,runner-width*.41):0,top=close?ground(runner)-width*.24:105
+ ctx.drawImage(landscape,left,top,width,width/3,0,0,1920,640)
+ ctx.save()
+ ctx.scale(1920/width,1920/width)
+ ctx.translate(-left,-top)
+ const launched=releases.filter(ms=>elapsed>=ms).length
+ const passed=releases.filter((ms,i)=>!Number.isFinite(breakTimes[i])&&elapsed>=ms+duration).length
+ const broken=breakTimes.filter((cut,i)=>elapsed>=releases[i]+cut).length
+ const active=launched-passed-broken
+ const recent=elapsed-releases[launched-1]
+ if(launched&&recent<480){
+  const [wx,wy]=trap.warning_world
+  ctx.drawImage(art[trap.warning],Math.min(wx,left+width-65)-27,close?top+26:wy-88+Math.sin(recent/55)*4,54,54)
+ }
+ drawSquirrel(elapsed/1000)
+ drawTrail(elapsed/1000)
+ for(const [i,ms] of releases.entries())drawLog(elapsed-ms,breakTimes[i])
+ drawRunner(hero)
+ ctx.restore()
+ rollSound(playing&&inView&&!document.hidden?active:0,recent)
+ const finished=passed+broken===releases.length
+ el('phase').textContent=elapsed<0?'Đang đến chân dốc':
+  hero.dashAge!==undefined&&!broken?'Hoshi đang Dash':broken?'Dash · Đã phá '+broken+' / '+releases.length+' · Không mất HP do gỗ':
+  finished?'Đã qua mép Zone 01':
+  'Đã thả '+launched+' / '+releases.length+' · '+active+' đang lăn'
+ el('scrub').value=Math.round(time)
+ el('time').textContent=seconds(time)
+ el('frame').textContent=elapsed<0?'Kích hoạt tại X = '+trigger:finished?'Hết đợt':'Qua mép '+passed+' / '+releases.length
+}
+function tick(now){
+ if(last)time=(time+(now-last)*Number(el('speed').value))%cycle
+ last=now;draw()
+ request=requestAnimationFrame(tick)
+}
+function update(){
+ cancelAnimationFrame(request)
+ rollSound(0,0)
+ last=0
+ el('play').textContent=playing?'Tạm dừng':'Phát tiếp'
+ if(ready&&playing&&inView&&!document.hidden)request=requestAnimationFrame(tick)
+}
+el('action').onchange=()=>{
+ planCrossings();setCycle()
+ time=0;playing=true;draw();update()
+}
+el('play').onclick=()=>{playing=!playing;update()}
+el('restart').onclick=()=>{time=0;playing=true;draw();update()}
+el('random').onclick=()=>{playing=true;newWave()}
+window.addEventListener('hashchange',newWave)
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||e.target.matches('select,input'))return
+ if(['1','2','3'].includes(e.key)&&window.self===window.top)location.hash=modes[Number(e.key)-1]
+})
+el('scrub').oninput=e=>{time=Number(e.target.value);playing=false;draw();update()}
+el('dust').onchange=el('zoom').onchange=draw
+document.addEventListener('visibilitychange',update)
+new IntersectionObserver(([record])=>{inView=record.isIntersecting;update()}).observe(el('scene'))
+newWave()
+Promise.all([...files].map(async file=>{
+ const image=art[file]=new Image()
+ image.src='../'+file
+ try{await image.decode()}catch{throw Error('Thiếu ảnh '+file)}
+})).then(()=>{
+ scenery();ready=true
+ el('play').disabled=el('restart').disabled=el('random').disabled=false
+ draw();update()
+}).catch(e=>el('phase').textContent=e.message)
+</script>
+</body>
+</html>

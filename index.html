@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ninja Trails · Bản đồ phát triển</title>
+<link rel="stylesheet" href="ui/atlas.css">
+<link rel="stylesheet" href="ui/characters.css">
+<link rel="stylesheet" href="ui/bestiary.css">
+</head>
+<body>
+<aside id="sidebar">
+ <a class="brand" href="index.html">
+  <svg viewBox="0 0 48 48" width="42" height="42" fill="none" aria-hidden="true">
+   <rect width="48" height="48" rx="14" fill="#f2bf72"/>
+   <path d="M24 4Q24 16 33 17L44 24Q32 24 31 33L24 44Q24 32 15 31L4 24Q16 24 17 15Z" fill="#152421"/>
+   <circle cx="24" cy="24" r="4" fill="#f2bf72"/>
+  </svg>
+  <span>Ninja Trails<small>MAP ATLAS</small></span>
+ </a>
+ <label class="eyebrow" for="world">Bản đồ</label>
+ <select id="world"></select>
+ <nav id="zones" aria-label="Các Zone"></nav>
+ <div class="library">
+  <div class="eyebrow">Dùng chung</div>
+  <a href="#bestiary"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 2 4l7 3h6l7-3-2 7v5l-8 5-8-5zM7 12l3 2m7-2-3 2"/></svg>Quái/Boss</a>
+  <a href="#resources"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m3 18 5-4 4 3 5-6 4 5"/></svg>Tài nguyên</a>
+  <a href="#shared"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.6" fill="none"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Quy tắc & hoạt ảnh</a>
+  <a href="#characters"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M4 21v-1a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v1M7 7h10M11 10h2"/></svg>Nhân vật</a>
+ </div>
+ <a class="docs" href="README.md" target="_blank">Hướng dẫn cập nhật ↗</a>
+</aside>
+<main>
+ <div id="zoneHeader">
+  <header>
+   <div><div id="crumb" class="eyebrow"></div><h1 id="title"></h1></div>
+   <nav id="heroPicker" aria-label="Chọn nhân vật" hidden></nav>
+   <div class="seg" id="levels" aria-label="Độ khó"></div>
+  </header>
+  <div class="toolbar">
+   <nav id="tabs" aria-label="Nội dung Zone">
+    <button data-view="map">Bản đồ</button><button data-view="game">Gameplay</button><button data-view="assets">Tài nguyên</button>
+   </nav>
+   <div id="areas" class="seg" aria-label="Khu vực"></div>
+  </div>
+ </div>
+ <div id="error" role="alert" hidden></div>
+ <section id="bestiary" hidden></section>
+ <div id="workspace" hidden>
+  <section id="mapView">
+   <div class="line mapline"><span id="size"></span><div id="filters">
+    <button id="foes" aria-pressed="true">Quái</button>
+    <button id="items" aria-pressed="true">Vật phẩm</button>
+    <button id="pins" aria-pressed="true">Nhãn</button>
+    <button id="collision" aria-pressed="false">Va chạm</button>
+   </div></div>
+   <div class="overview"><canvas id="map" aria-label="Toàn cảnh, chạm hoặc kéo để định vị"></canvas><div id="frame"></div></div>
+   <div id="stops"></div>
+   <div id="guardTargets" class="line" hidden></div>
+   <div class="detail">
+    <div class="panel view">
+     <canvas id="camera" width="1280" height="720" tabindex="0" aria-label="Khung chi tiết, kéo hoặc dùng phím mũi tên"></canvas>
+     <div class="line caption"><span id="position"></span><span>Kéo hoặc dùng ← ↑ ↓ →</span></div>
+     <div id="trial" class="line" hidden></div>
+     <div id="hint" aria-live="polite"></div>
+    </div>
+    <div class="panel inspector">
+     <div class="line"><h2>Vị trí</h2><span id="counter"></span></div>
+     <input type="search" id="search" placeholder="Tìm tên, mã hoặc ID…" aria-label="Tìm điểm trên bản đồ">
+     <div id="list"></div>
+    </div>
+   </div>
+   <p id="legend"></p>
+  </section>
+  <section id="gameView" hidden></section>
+  <section id="assetsView" hidden>
+   <div class="line assethead"><h2>Thư viện của Zone</h2><input type="search" id="findAsset" placeholder="Tìm tên tệp…" aria-label="Tìm tài nguyên"></div>
+   <div id="groups"></div>
+   <div id="gallery"></div>
+  </section>
+ </div>
+ <section id="characterView" hidden>
+  <nav id="heroTabs" aria-label="Tài liệu nhân vật"></nav>
+  <div id="skillLayout">
+   <div id="skillIndex" class="panel">
+    <a id="heroReference"><img alt=""><span></span></a>
+    <nav id="skillList" aria-label="Kỹ năng nhân vật"></nav>
+   </div>
+   <div id="skillPreview">
+    <article id="ultimateDemo" class="panel">
+     <div class="novaStage">
+      <canvas width="1280" height="720" aria-label="Hoshi rút kiếm trong cột sáng vàng, sau đó tung Star Nova trong Kho dưới rễ"></canvas>
+      <div class="line">
+       <span id="novaPhase">Đang tải hoạt ảnh…</span>
+       <input type="range" id="novaSeek" min="0" max="1933" step="1" value="900" aria-label="Tua chiêu cuối Hoshi" disabled>
+       <span id="novaTime"></span>
+      </div>
+     </div>
+     <div class="novaInfo">
+      <div class="eyebrow"></div>
+      <h3></h3>
+      <p></p>
+      <div class="novaMarks" aria-label="Tua đến từng mốc">
+       <button data-ms="900" disabled><b>0,90 s</b>Lóe mũi kiếm</button>
+       <button data-ms="1000" disabled></button>
+       <button data-ms disabled></button>
+      </div>
+      <div class="line">
+       <button id="novaPlay" disabled>Bật chiêu cuối</button>
+       <button id="novaRestart" hidden disabled>Từ đầu</button>
+       <button id="novaSlow" aria-pressed="false" aria-label="Xem chậm một nửa tốc độ" disabled>0,5×</button>
+      </div>
+     </div>
+    </article>
+    <article class="panel" id="skillSummary">
+     <div class="line"><h3>Thông số trong game</h3><span id="skillState"></span></div>
+     <dl id="skillStats"></dl>
+     <p id="skillNote"></p>
+    </article>
+    <div class="line"><h2>Atlas liên quan</h2><a id="allSheets">Tất cả atlas →</a></div>
+    <div id="skillSheets" class="sheetGrid"></div>
+   </div>
+  </div>
+  <div id="artBrowser" hidden></div>
+ </section>
+ <section id="shared" hidden>
+  <h2>Quy tắc chung</h2>
+  <div id="ruleDetails"></div>
+ </section>
+ <section id="chestDemo" hidden>
+  <div class="line">
+   <h2>Phong ấn & mở khóa rương</h2>
+   <div class="seg"><button id="playChests">Phát cả 7</button><button id="lockChests">Khóa lại</button></div>
+  </div>
+  <p>Hạ nhóm canh rồi chờ xích phép tan để mở rương thường. Rương Boss chỉ xuất hiện sau khi hạ Boss và có thể mở ngay.</p>
+  <div id="chestPreview" class="cards"></div>
+  <div class="links">
+   <a href="shared/references/chest-lock-unlock.gif" target="_blank">Xem GIF 7 rương ↗</a>
+   <a href="shared/items/chest_lock_192.png" target="_blank">Atlas phong ấn ↗</a>
+   <a href="shared/items/chest_unlock_192.png" target="_blank">Atlas phá ấn ↗</a>
+  </div>
+ </section>
+ <section id="samples" hidden>
+  <div class="line"><h2 id="sampleTitle"></h2><a href="#shared" id="allSamples">Xem thư viện chung ↗</a></div>
+  <p id="sampleNote"></p>
+  <div id="kit-preview" class="cards"></div>
+  <div id="sequences" class="cards"></div>
+ </section>
+ <footer><span id="source"></span><span id="levelHint">Phím 1 / 2 / 3 đổi độ khó</span></footer>
+</main>
+<dialog id="sheetDialog" aria-labelledby="sheetName">
+ <div class="line"><strong id="sheetName"></strong><form method="dialog"><button aria-label="Đóng">Đóng ×</button></form></div>
+ <p id="sheetSize"></p>
+ <div class="sheetPair">
+  <div>
+   <div id="sheetTracks" class="seg"></div>
+   <canvas id="sheetCanvas" width="512" height="360" aria-label="Khung atlas đang chọn"></canvas>
+   <div class="line"><button id="sheetPlay">Phát</button><input type="range" id="sheetSeek" aria-label="Khung hình" min="0" value="0"><span id="sheetNumber"></span></div>
+  </div>
+  <a id="sheetOriginal" target="_blank"><img id="sheetImage" alt="Toàn bộ atlas">Mở ảnh gốc ↗</a>
+ </div>
+ <p id="sheetPath"></p>
+</dialog>
+<dialog id="lightbox">
+ <div class="line"><strong id="filename"></strong><button id="close" aria-label="Đóng">Đóng ×</button></div>
+ <img id="full" alt=""><p id="origin"></p><a id="original" target="_blank">Mở ảnh gốc ↗</a>
+</dialog>
+<script src="catalog.js"></script>
+<script src="maps/dalat/sunny/zones/03-trai-mat/bosses/gau-mat-rung/motion.js"></script>
+<script src="ui/chest-fx.js"></script>
+<script src="ui/items.js"></script>
+<script src="ui/sunny.js"></script>
+<script src="ui/map.js"></script>
+<script src="shared/hoshi/star-nova.js"></script>
+<script src="shared/miso/bloom-sanctuary.js"></script>
+<script src="ui/ultimate.js"></script>
+<script src="shared/characters.js"></script>
+<script src="shared/character-art.js"></script>
+<script src="ui/character-art.js"></script>
+<script src="ui/characters.js"></script>
+<script src="maps/dalat/sunny/zones/02-doi-thong/bosses/dia-chan-duoi-soc/motion.js"></script>
+<script src="ui/bestiary.js"></script>
+<script src="ui/atlas.js"></script>
+</body>
+</html>
