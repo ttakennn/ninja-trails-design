@@ -40,7 +40,7 @@
     "existing"
   ],
   "sources": [
-    "../references/chest-seal-source.png",
+    "../../references/ban-do-game/shared/references/chest-seal-source.png",
     "shuriken-fx.png"
   ],
   "pickup_frames": [

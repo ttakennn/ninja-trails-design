@@ -40,7 +40,7 @@ registry["dalat/sunny/09-quang-truong-lam-vien"].areas = [
         ],
         "boss": true,
         "profile": "boss",
-        "texture": "bosses/strawberry-king.png"
+        "texture": "bosses/boss-vua-da-lat-idle_v1.png"
       }
     ],
     "finish": [4190,560],
@@ -48,56 +48,29 @@ registry["dalat/sunny/09-quang-truong-lam-vien"].areas = [
     "moving": [],
     "objects": [
       {
-        "feet": [946,560],
+        "feet": [610,560],
         "hits": 2,
-        "id": "west_heal_basket",
+        "id": "z09:supplies",
         "kind": "box",
-        "purpose": "heal",
+        "purpose": "supplies",
         "rect": [
-          889,
-          473,
-          114,
-          89
+          550,
+          456,
+          120,
+          107
         ],
         "textures": [
-          "items/west-heal-crate.png",
           "items/crate-cracked-24.png",
           "items/crate-broken-24.png"
         ],
         "type": "strawberry_crate",
         "hit_rect": [
-          889,
-          473,
-          114,
-          89
+          550,
+          456,
+          120,
+          107
         ],
-        "label": "Thùng hồi máu"
-      },
-      {
-        "feet": [3375,560],
-        "hits": 2,
-        "id": "east_heal_basket",
-        "kind": "box",
-        "purpose": "heal",
-        "rect": [
-          3317,
-          476,
-          116,
-          89
-        ],
-        "textures": [
-          "items/east-heal-crate.png",
-          "items/crate-cracked-24.png",
-          "items/crate-broken-24.png"
-        ],
-        "type": "strawberry_crate",
-        "hit_rect": [
-          3317,
-          476,
-          116,
-          89
-        ],
-        "label": "Thùng hồi máu"
+        "label": "Thùng tiếp tế"
       }
     ],
     "parallax": [],
@@ -152,10 +125,10 @@ registry["dalat/sunny/09-quang-truong-lam-vien"].areas = [
         "id": "west_arena_gate",
         "feet": [805,560],
         "rect": [
-          751,
-          420,
-          108,
-          140
+          709,
+          128,
+          192,
+          448
         ],
         "hit_rect": [
           786,
@@ -163,7 +136,31 @@ registry["dalat/sunny/09-quang-truong-lam-vien"].areas = [
           38,
           1020
         ],
-        "texture": "gates/gate-portcullis.png",
+        "texture": "gates/plaza-mist-48.png",
+        "trigger": [
+          1240,
+          -150,
+          70,
+          710
+        ]
+      },
+      {
+        "kind": "gate",
+        "id": "east_arena_gate",
+        "feet": [3515,560],
+        "rect": [
+          3419,
+          128,
+          192,
+          448
+        ],
+        "hit_rect": [
+          3496,
+          -460,
+          38,
+          1020
+        ],
+        "texture": "gates/plaza-mist-48.png",
         "trigger": [
           1240,
           -150,

@@ -1,17 +1,13 @@
 const sunnyBosses={
- golem:{name:'Golem Cẩm Tú Cầu',hp:[450,648,810],damage:[13,16,19],height:238,zone:'05-nha-kinh-phap',file:'bosses/golem-review-pose-28.png',
-  note:'Nện đất khi ở gần và ném đá từ xa. Trong Nhà kính Pháp, có thể dụ Golem ném đá vào vòm gạch.',loot:'1 Lõi Đá Hoa'},
- water_stag:{name:'Hươu Linh Thác',hp:[540,765,1020],damage:[13,17,21],zone:'06-thac-datanla',file:'bosses/stag.png',
-  note:'Lao tới và tạo sóng nước. Từ Trung bình, Hươu gọi mưa khi mục tiêu ở xa hoặc trên không. Ở Khó, Hươu tăng tốc khi còn tối đa 30% HP.',loot:'Mở đường sang Rừng sâu'},
- red_golem:{name:'Golem Hoa Đỏ',hp:[564,972,1458],damage:[13,17,21],height:238,zone:'06-thac-datanla',file:'bosses/red-golem-review-pose-28.png',
-  note:'Ném đá và nhảy nện đất trong hang ngầm. Hạ Golem để mở lối tắt B sang Vườn dâu.',loot:'1 Lõi Đá Hoa lần đầu'},
- forest_bee:{name:'Ong Mật · Boss',hp:[354,462,582],damage:[11,14,17],zone:'07-rung-sau',file:'enemies/bee-fly.png',
-  note:'Canh đường qua rừng từ Trung bình. Ong lao đốt khi nhân vật ở gần trên mặt đất, bắn mật khi ở xa.',loot:'1 Bình Mật Ong'},
- golden_king:{name:'Vua Dâu Hoàng Kim',hp:[1650,1950,2280],damage:[13,17,21],height:193,zone:'08-vuon-dau',file:'bosses/golden-slime-review-pose-28.png',
-  note:'Canh hầm bí mật ở mức Khó. Vua nhảy nện đất khi nhân vật ở gần và phun hạt khi nhân vật ở xa hoặc trên không.',loot:'3 Mảnh Vương Miện Dâu lần đầu'},
- boss:{name:'Vua Dâu Đà Lạt',hp:[1500,2070,2700],damage:[13,17,21],height:193,zone:'09-quang-truong-lam-vien',file:'bosses/strawberry-king.png',
-  note:'Triệu hồi hai Bé Dâu khi còn trên 75% HP và nhảy nện đất. Từ Trung bình có thêm phun hạt. Ở Khó, khi còn tối đa 25% HP, Vua vừa phun hạt vừa nện đất.',loot:'Mảnh Vương Miện Dâu và cơ hội nhận vương miện'}
+ golem:{name:'Golem Cẩm Tú Cầu',hp:[450,648,810],damage:[13,16,19],height:141,zone:'05-nha-kinh-phap',file:'bosses/Golem-cam-tu-cau.png',
+  note:'Golem canh phòng bí mật Zone 05. Rương Vàng của Golem có chìa mở hầm Zone 08.',crystalChance:[0,4,6]},
+ red_golem:{name:'Golem Trà My Đỏ',hp:[564,972,1458],damage:[13,17,21],fragmentChance:[2,4,6],zone:'06-thac-datanla',file:'bosses/camellia-idle.png',
+  note:'Gai lan tới chỗ nhân vật đứng lúc báo đòn. Từ Trung bình, Golem ném 3–5 nụ, mỗi nụ nhắm lại và phóng cách nhau 450 ms. Ở Khó, Golem còn húc vai tới vị trí đã khóa. Mỗi đòn báo trước 300 ms. Hạ Boss để mở lối tắt B sang Vườn dâu.'},
+ boss:{name:'Vua Dâu Đà Lạt',hp:[1500,2070,2700],damage:[13,17,21],height:193,zone:'09-quang-truong-lam-vien',file:kingFx.file(0),
+  coins:[[150,200],[210,260],[300,400]],fragmentChance:[10,12,15],crownChance:[2,4,6],
+  note:'Vương miện sáng khi gọi Bé Dâu. Nhảy qua sóng lúc Vua chạm đất. Mỗi hạt dâu nhắm lại vị trí nhân vật khi phóng. Các lần phóng cách nhau 0,4 giây.'}
 }
+const golemDrops=registry['dalat/sunny/'+sunnyBosses.golem.zone].path+'drops/'
 function prepareSunny(zone){
  for(const a of zone.areas){
   const details=zone.info.areas[a.id]
@@ -29,10 +25,24 @@ function prepareSunny(zone){
  }
 }
 function sunnyReward(p,i){
+ if(p.coin_range)return (p.openedAt?p.gains[0][1]:p.coin_range.join('–'))+' xu'
  if(p.style==='universal'&&!p.routeReward)return chestCoins[i].join('–')+' xu'
- if(p.id==='boss')return [60,100,160][i]+' xu cơ bản · '+(i+1)+' mảnh · '+[5,10,15][i]+'% nhận vương miện'
+ if(p.id==='boss'){
+  if(p.openedAt)return p.gains.map(([,n,name])=>'+'+n+' '+name).join(' · ')
+  const king=sunnyBosses.boss
+  return king.coins[i].join('–')+' xu · '+king.fragmentChance[i]+'% nhận 1 mảnh · '+king.crownChance[i]+'% nhận 1 vương miện'
+ }
  const boss=sunnyBosses[p.profile]
- const repeat=p.secret||p.profile==='red_golem'
+ const repeat=p.secret
+ if(p.profile==='red_golem'){
+  if(p.openedAt)return p.gains.map(([,n,name])=>'+'+n+' '+name).join(' · ')
+  return (10+8*i)+' xu và 1 Lõi Đá Hoa lần đầu · '+(28+8*i)+' xu lần sau · '+boss.fragmentChance[i]+'% nhận thêm 1 Mảnh Trà My Đỏ mỗi lần mở'
+ }
+ if(p.profile==='golem'){
+  if(p.openedAt)return p.gains.map(([,n,name])=>'+'+n+' '+name).join(' · ')
+  const extra=p.run_key==='hydrangea-key'?' · 1 Chìa Khóa Cẩm Tú (100%) · Từ lần sau thêm 18 xu':''
+  return (10+8*i)+' xu · '+boss.crystalChance[i]+'% nhận 1 Cẩm Tú Pha Lê mỗi lần mở'+extra
+ }
  return (10+8*i)+' xu'+(boss?' · '+boss.loot:'')+(repeat?' · Đã nhận bí mật từ trước thì nhận '+(28+8*i)+' xu':'')
 }
 function sunnyGameplay(z,roster){

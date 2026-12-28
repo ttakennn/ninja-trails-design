@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/shared/terrain/pine-cliff-refer-edge.png" id="pine_cliff_refer_edge"]
+
+[node name="CliffEdge" type="Polygon2D"]
+texture_repeat = 2
+texture = ExtResource("pine_cliff_refer_edge")
+antialiased = true
+polygon = PackedVector2Array(-17, -5, 63, -5, 108, -5, -17, 350, 63, 350, 108, 350)
+uv = PackedVector2Array(300, 135, 650, 135, 847, 135, 300, 1690, 650, 1690, 847, 1690)
+vertex_colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+polygons = [PackedInt32Array(0, 1, 4, 3), PackedInt32Array(1, 2, 5, 4)]

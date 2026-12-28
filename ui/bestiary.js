@@ -11,17 +11,17 @@ const bestiary=(()=>{
  const profiles={
   slime:{name:'Bé Dâu',kind:'slime',base:station.path+'enemies/',note:'Slime Dâu nhảy ngang về phía nhân vật. Ở Ga Đà Lạt, mỗi lần trúng đòn Bé Dâu lùi 1 px.',
    clips:[['Đứng chờ','slime-idle',4,8,8],['Nhảy tấn công','slime-jump',4,8,12],['Trúng đòn','slime-hurt',3,6,13],['Gục ngã','slime-death',4,8,13]],
-   loot:[['Trái Dâu',station.path+'drops/strawberry.png'],['Dâu Pha Lê',station.path+'drops/crystal-strawberry-128.png']]},
+   loot:[['Trái Dâu',station.path+'drops/strawberry.png']]},
   squirrel:{name:'Sóc Nâu',kind:'squirrel',base:hill.path+'enemies/',clips:squirrel,
    note:'Sóc ném hạt thông từ xa. Ở Đồi thông, hạt bay xuyên vật cản. Sóc trên cành đầu dốc chỉ xuất hiện ở mức Khó.',
-   loot:[['Thông thường',hill.path+'drops/pinecone-128.png'],['Thông Vàng',hill.path+'drops/golden-pinecone-128.png']]},
+   loot:[['Thông thường',hill.path+'drops/pinecone-128.png']]},
   bee:{name:'Ong Mật',kind:'bee',base:farm.path+'enemies/',note:'Ong thường ở trại mật và trên tán thông. Ở mức Dễ, ong lao đốt. Từ Trung bình, ong luân phiên lao đốt và bắn mật.',
    clips:[['Bay','bee-fly',4,8,13,256],['Lao đốt','bee-dash',4,8,13,256],['Bắn mật','bee-attack',3,6,12,256],['Đạn mật','honey',4,4,12,256],['Trúng đòn','bee-hurt',4,4,12,256],['Gục ngã','bee-death',3,6,12,256]],
    loot:[['Bình Mật Ong',farm.path+'drops/honey-jar.png']]},
   hydrangea:{name:'Hoa Cẩm Tú Cầu',kind:'hydrangea',base:'shared/enemies/',
    note:'Hoa đứng tại chỗ và bắn về phía nhân vật trong tầm 460 px. Ở Zone 04, Hoa canh bờ phải hố đầu từ Trung bình và đỉnh dốc hoa ở mức Khó.',
    clips:[['Đứng chờ','hydrangea-idle',4,8,8],['Bắn hoa','hydrangea-attack',4,8,12],['Đạn hoa','flower',4,8,12,128,64],['Trúng đòn','hydrangea-hurt',3,6,13],['Gục ngã','hydrangea-death',5,10,14]],
-   loot:[['Bông Cẩm Tú Cầu',garden.path+'drops/hydrangea-128.png'],['Cẩm Tú Pha Lê',garden.path+'drops/crystal-hydrangea-128.png']]},
+   loot:[['Bông Cẩm Tú Cầu',garden.path+'drops/hydrangea-128.png']]},
   bear:{name:'Gấu Mật Rừng',kind:'bear',boss:true,base:honeyBear.path,clips:honeyBear.clips,
    loot:[['Xu Sao','shared/items/coin-star.png'],['Mật Ong Hổ Phách','shared/items/amber-honey-128.png']],
    note:'Dễ báo trước cú vung. Từ Trung bình, Gấu vung hũ khi ở gần, gọi hai ong khi đối thủ nhảy hoặc ở xa và xen kẽ nện hũ. Mỗi giọt mật nhắm vị trí nhân vật lúc rơi. Mức Khó đón hướng di chuyển và nghỉ 0,45 giây giữa các chiêu khi dưới 50% HP.'},
@@ -29,18 +29,31 @@ const bestiary=(()=>{
    note:'Canh Kho dưới rễ ở Zone 02. Sóc ném hai hạt liên tiếp và ưu tiên Địa Chấn khi mục tiêu ở gần trên sàn. Mức Khó đón hướng di chuyển. Khi còn dưới 50% HP ở mức Khó, Boss nghỉ ngắn hơn 25% sau cặp ném và tạo thêm một đợt sóng sau 0,85 giây.',
    clips:[...squirrel,['Địa Chấn Đuôi Sóc','soc-nau-30f',6,30,0,384],['Tích lực','tich-luc',4,4,12,384],['Nện đất','nen-dat',4,4,12,384],['Sóng rễ cây','song-re-cay',4,4,12,384]]}
  }
- profiles.guardian.loot=profiles.squirrel.loot
+ profiles.guardian.loot=[...profiles.squirrel.loot,['Thông Vàng',hill.path+'drops/golden-pinecone-128.png']]
  for(const [id,boss] of Object.entries(sunnyBosses)){
-  const bee=id==='forest_bee'
   const key=boss.file.split('/').at(-1).replace('.png','')
-  profiles[id]={...boss,kind:bee?'bee':id,boss:true,routeBoss:id,still:!bee,
-   base:registry['dalat/sunny/'+boss.zone].path+(bee?'enemies/':'bosses/'),
-   clips:bee?[['Bay',key,4,8,13,256]]:[['Tư thế trong game',key,1,1,1]]}
+  profiles[id]={...boss,kind:id,boss:true,routeBoss:id,still:true,
+   base:registry['dalat/sunny/'+boss.zone].path+'bosses/',
+   clips:[['Tư thế trong game',key,1,1,1]]}
+ }
+ profiles.boss.still=false
+ profiles.boss.clips=kingFx.clips
+ profiles.red_golem.still=false
+ profiles.red_golem.clips=camelliaFx.clips
+ profiles.golem.still=false
+ profiles.golem.clips=golemFx.clips
+ const golemNotes={
+  'Golem-idle_v1':'Mắt hổ phách sáng nhẹ theo nhịp thở. Phấn hoa tím lượn sát cụm hoa trên vai rồi tan.',
+  'Golem-walk_v1':'Mỗi bước chân nặng làm bật vài hạt đất và lá rêu. Giữ bụi thấp dưới mắt cá để thấy rõ hai chân.',
+  'Golem-attack_v1':'Từ F14, hai sóng tím lan sát sàn đến khi ra khỏi camera. Nhảy khi sóng đến gần. Mỗi cú đập chỉ gây sát thương một lần.',
+  'Golem-attack_v2':'Đá rời tay ở F20 và xoay theo đường bay. Khi chạm đất, đá tách thành ba mảnh và một quầng bụi nhỏ.',
+  'Golem-attack_v3':'Tại F16, một cung sáng vàng ngắn ôm sát nắm đấm, kèm vài cánh tím bật về phía trước. Đây là động tác xem thử, chưa gây sát thương trong game.'
  }
  const ids=Object.keys(profiles)
  const categories={enemies:'Quái',bosses:'Boss'}
  const category=id=>profiles[id].boss?'bosses':'enemies'
  const cards=ids.map(id=>({kind:category(id),profile:id,file:profiles[id].name,source:'Hồ sơ · '+id}))
+ const isFxClip=clip=>honeyBear.effects.includes(clip)||['tich-luc','nen-dat','song-re-cay','honey','pinecone','flower'].includes(clip[1])
  const sheets=[]
  const reactions={}
  for(const id of ids){
@@ -54,17 +67,20 @@ const bestiary=(()=>{
     reactions[id][action]={path,cols,frames,cell,fps:action==='hurt'?fps*2:fps}
    }
    if(sheets.some(s=>s.path===path))continue
-   const kind=honeyBear.effects.includes(clip)||['tich-luc','nen-dat','song-re-cay','honey','pinecone','flower'].includes(clip[1])?'fx':'atlas'
+   const kind=isFxClip(clip)?'fx':'atlas'
    sheets.push({kind,path,file:clip[1]+'.png',source:p.name+' · '+clip[0],profile:id,clip:clip[1]})
   }
  }
  for(const file of ['hoshi-ultimate.png','star-nova.png'])sheets.push({kind:'fx',path:quakePath+file,file,source:'Hoshi · Chiêu cuối đối đầu Địa Chấn'})
  function source(profile,clip){
+  if(clip[1].startsWith('hydrangea-'))return garden.path+'enemies/'+clip[1]+'.png'
   const base=profile===profiles.guardian&&clip[5]===384?quakePath:clip[1]==='honey'?'shared/enemies/':profile.base
   return base+clip[1]+'.png'
  }
  function portrait(p){
   const clip=p.clips[0]
+  if(p===profiles.red_golem)return '<span class="beastPortrait" style="background-image:url('+source(p,clip)+');background-size:300% auto;mask-image:linear-gradient(black,black),url('+p.base+'camellia-openings.svg);mask-size:100% 100%,400% 1400%;mask-composite:exclude"></span>'
+  if(p===profiles.golem)return '<span class="beastPortrait" style="background-image:url('+p.base+'Golem-cam-tu-cau.png);background-size:contain;background-position:center"></span>'
   if(p.still)return '<span class="beastPortrait" style="background-image:url('+source(p,clip)+');background-size:contain;background-position:center"></span>'
   return '<span class="beastPortrait" style="background-image:url('+source(p,clip)+');background-size:'+clip[2]*100+'% auto"></span>'
  }
@@ -83,7 +99,7 @@ const bestiary=(()=>{
  }
  function rewards(z,p,i){
   const stats=enemies[p.kind],damage=stats?.damage[i]
-  if(p.routeBoss)return {hp:p.hp[i],damage:p.damage[i],coins:p.kind==='boss'?[60,100,160][i]:10+8*i}
+  if(p.routeBoss)return {hp:p.hp[i],damage:p.damage[i],coins:p.kind==='boss'?p.coins[i].join('–'):10+8*i}
   if(z.number==='06'&&p.kind==='bee')return {hp:stats.hp[i],damage,coins:0,normal:'0%',rare:0}
   if(p.boss){
    const room=z.areas.find(a=>a.enemies.some(e=>e.boss&&e.kind===p.kind))
@@ -95,16 +111,13 @@ const bestiary=(()=>{
   }
   const rate=(stats.rate||[55,65,75])[i]
   return {hp:stats.hp[i],damage,coins:(2+i)+'–'+(4+i),
-   firstGuaranteed:!(z===hill&&p.kind==='squirrel'),normal:rate+'%',rare:z===hill||z===farm?0:[2,4,6][i]}
+   firstGuaranteed:!(z===hill&&p.kind==='squirrel'),normal:rate+'%',rare:0}
  }
  function zoneCards(z){
   const roster=[...z.info.enemyTypes,...ids.filter(id=>profiles[id].boss)]
    .map(id=>({id,n:count(z,profiles[id],level)})).filter(item=>item.n)
   function card({id,n}){
    const p=profiles[id],r=rewards(z,p,level)
-   if(p.routeBoss)return '<article class="panel foeCard"><div class="foeIdentity">'+portrait(p)+
-    '<div><div class="foeName"><h3>'+p.name+'</h3><span>× '+n+'</span></div><div class="foeStats"><b>'+r.hp+' HP</b><span>'+r.damage+' sát thương</span></div><p>'+p.note+'</p></div></div>'+
-    '<div class="line"><small>Rương · '+r.coins+' xu cơ bản</small><a href="#bestiary/'+id+'">Xem chi tiết →</a></div></article>'
    const detail={
     slime:'Nhảy ngang '+[206,230,252][level]+' px/s · Báo đòn '+['0,57','0,49','0,41'][level]+' s',
     squirrel:z===hill?'Ném hạt thông xuyên vật cản':'Ném hạt thông từ xa',
@@ -114,15 +127,29 @@ const bestiary=(()=>{
     guardian:'Kho dưới rễ · Địa Chấn gây '+r.quake+' sát thương'
    }[id]
    const normal=id==='bear'?'Lần đầu '+r.coins+' xu · Đã có bí mật '+r.repeat+' xu':(r.firstGuaranteed?'Lần đầu 100% · Sau đó ':'')+r.normal
-   const loot=p.loot.map(([name,img],i)=>{
-    const rate=i?(r.rare?r.rare+'%':'Không rơi'):normal
-    return '<div'+(i&&!r.rare?' class="noDrop"':'')+'><img src="'+img+'" alt=""><span><b>'+name+'</b><small>'+rate+'</small></span></div>'
-   }).join('')
-   return '<article class="panel foeCard '+id+'"><div class="foeIdentity">'+portrait(p)+
+   const chance=rate=>rate?rate+'% mỗi lần mở':'Không rơi'
+   let items
+   if(id==='boss')items=[
+    ['Mảnh Vương Miện Dâu',z.path+kingFx.fragment,chance(p.fragmentChance[level])],
+    ['Vương Miện Vua Dâu',z.path+kingFx.crown,chance(p.crownChance[level])]
+   ]
+   else if(id==='red_golem')items=[
+    ['Lõi Đá Hoa',z.path+'drops/flower-stone-core-128.png','1 lõi lần đầu · Lần sau thêm 18 xu'],
+    ['Mảnh Trà My Đỏ',z.path+camelliaFx.fragment,chance(p.fragmentChance[level])]
+   ]
+   else if(id==='golem')items=[
+    ['Chìa Khóa Cẩm Tú',golemDrops+'hydrangea-key-128.png','100% mỗi lần mở'],
+    ['Cẩm Tú Pha Lê',golemDrops+'crystal-hydrangea-128.png',chance(p.crystalChance[level])]
+   ]
+   else items=p.loot.map(([name,img],i)=>[name,img,i?(r.rare?r.rare+'%':'Không rơi'):normal])
+   const loot=items.map(([name,img,rate])=>
+    '<div'+(rate==='Không rơi'?' class="noDrop"':'')+'><img src="'+img+'" alt=""><span><b>'+name+'</b><small>'+rate+'</small></span></div>'
+   ).join('')
+   return '<article class="panel foeCard '+id+(p.routeBoss?' routeBoss':'')+'"><div class="foeIdentity">'+portrait(p)+
     '<div><div class="foeName"><h3>'+p.name+'</h3><span>× '+n+'</span></div>'+
-    '<div class="foeStats"><b>'+r.hp+' HP</b><span>'+r.damage+(id==='bear'?' sát thương vung':p.boss?' sát thương ném':' sát thương')+'</span>'+
-    '<span><img src="shared/items/coin-star.png" alt="">'+r.coins+' xu</span></div><p>'+detail+'</p></div></div>'+
-    '<div class="foeLoot">'+loot+'</div><div class="line"><small>'+(p.boss?'Thưởng qua Rương Vàng':'Rơi trực tiếp')+'</small>'+
+    '<div class="foeStats"><b>'+r.hp+' HP</b><span>'+r.damage+(id==='bear'?' sát thương vung':id==='guardian'?' sát thương ném':' sát thương')+'</span>'+
+    '<span><img src="shared/items/coin-star.png" alt="">'+r.coins+' xu</span></div><p>'+(p.routeBoss?p.note:detail)+'</p></div></div>'+
+    '<div class="foeLoot">'+loot+'</div><div class="line"><small>'+(id==='boss'?'Thưởng qua Rương Boss':p.boss?'Thưởng qua Rương Vàng':'Rơi trực tiếp')+'</small>'+
     '<a href="#bestiary/'+id+'" aria-label="Xem chi tiết '+p.name+'">Xem chi tiết <span aria-hidden="true">→</span></a></div></article>'
   }
   const hasBoss=roster.some(({id})=>profiles[id].boss)
@@ -141,7 +168,8 @@ const bestiary=(()=>{
     if(!at.length)return [name,'—','—','—','—']
     return [name,at.join(' · '),p.hp[i],p.damage[i],sunnyReward({id:p.routeBoss,profile:p.routeBoss},i)]
    })
-   return '<section class="beastLoot"><h2>Thông số và rương sau trận</h2>'+table(['Mức','Zone','HP','Sát thương','Phần thưởng'],rows)+'</section>'
+   return '<section class="beastLoot"><h2>Thông số và rương sau trận</h2>'+table(['Mức','Zone','HP','Sát thương','Phần thưởng'],rows)+
+    (p===profiles.golem?'<p>Riêng Zone 05, mỗi lần mở còn nhận 1 Chìa Khóa Cẩm Tú (100%). Từ lần mở thứ hai của hồ sơ, rương thêm 18 xu. Tỉ lệ pha lê giữ nguyên ở mọi lần mở.</p>':'')+'</section>'
   }
   const [common,rare]=p.loot
   const label=([name,img])=>'<img src="'+img+'" alt="">'+name
@@ -165,7 +193,7 @@ const bestiary=(()=>{
   return '<section class="beastLoot"><div class="line"><h2>'+(p.boss?'Thưởng từ Rương Vàng':'Vật phẩm rơi trực tiếp')+'</h2><small>Xu đảm bảo · Tỉ lệ tính cho mỗi lần nhận</small></div>'+
    table(['Độ khó','Zone','HP',p.boss?'Ném / Địa Chấn':'Sát thương','Xu',label(common),rare?label(rare):'Vật phẩm hiếm'],rows)+
    '<p>'+(p.boss?'Boss không rơi xu hoặc vật phẩm trực tiếp. Mở Rương Vàng ngay nơi Sóc gục để nhận xu và 1–3 Thông thường. Cơ hội nhận thêm 1 Thông Vàng được tính riêng.':
-   'Mũi tên thể hiện lần hạ đầu tiên của loài trong lượt chơi → các lần sau. Mỗi lượt rơi thành công cho 1 vật phẩm. Quái thường ở Zone 03 không rơi vật phẩm hiếm.'+
+   'Mũi tên thể hiện lần hạ đầu tiên của loài trong lượt chơi → các lần sau. Mỗi lượt rơi thành công cho 1 vật phẩm. Quái thường không rơi vật phẩm hiếm ở bất kỳ Zone nào.'+
    (p.kind==='squirrel'?' Tại Zone 02, lần đầu hạ Sóc cũng dùng tỉ lệ theo độ khó.':''))+'</p></section>'
  }
 
@@ -253,7 +281,13 @@ const bestiary=(()=>{
    bar.remove();cues.remove()
    canvas.parentElement.classList.remove('withQuake')
   }
-  return {draw,remove}
+  function fxAtlas(ms){
+   if(mode!==2)return ''
+   const age=ms/1000-hit
+   const effect=age<0?'aura':age<.48?'burst':'wave'
+   return quakePath+quake.files[effect]
+  }
+  return {draw,remove,fxAtlas}
  }
 
  let timer
@@ -283,16 +317,20 @@ const bestiary=(()=>{
     return '<span title="'+name+' · '+n+'" class="'+(i===level?'current':'')+'">'+(n||'—')+'</span>'
    }).join('')+'</div>')
   ])
-  const bear=id==='bear'
+  const bear=id==='bear',camellia=id==='red_golem',king=id==='boss',purpleGolem=id==='golem'
+  const routeSkills=p.routeBoss?p.clips.slice(2,5):[]
   const scene=bear?'<a class="beastFight" href="'+honeyBear.path+'Gau_Mat_Rung_Animation_Design.pdf" target="_blank">Tài liệu gốc V1 · Trước khi sửa 3 chiêu ↗</a>'+
    '<a href="#'+farm.id+'/hang-mat">Thử hạ Gấu và mở Rương Vàng →</a>':
+   camellia?'<label id="camelliaRange">Khoảng cách tới Hoshi <select><option value="165">165 px</option><option value="320" selected>320 px</option><option value="500">500 px</option></select></label><p id="camelliaNote"></p><a href="'+p.base+'camellia-fx.png" target="_blank">Bộ hình FX ↗</a> · <a href="#dalat/sunny/06-thac-datanla/z06_cave">Thử mở Rương Vàng →</a>':
+   id==='boss'?'<a href="#dalat/sunny/09-quang-truong-lam-vien">Thử mở Rương Boss →</a>':
    id==='guardian'?'<a class="beastFight" href="'+hill.path+guard.preview+'#'+keys[Math.max(1,level)]+'" target="_blank">Xem Địa Chấn và thử mở Rương Vàng ↗</a>':''
   root.innerHTML='<nav class="beastRoster" aria-label="Hồ sơ quái và Boss">'+roster+'</nav>'+
    '<div class="beastDetail"><div class="panel beastPlayer"><div class="line"><h3 id="beastTitle"></h3><a id="beastFile" target="_blank">Atlas gốc ↗</a></div>'+
    '<canvas width="640" height="320" aria-label="Hoạt ảnh '+p.name+'"></canvas>'+
    '<div class="beastControls"><button id="beastPlay" disabled>Phát</button><input type="range" min="1" id="beastSeek" aria-label="Tua hoạt ảnh" disabled><output id="beastStep"></output></div></div>'+
-   '<article class="panel"><span class="eyebrow">'+(p.routeBoss?'Boss':bear?'Boss · Hang mật bí ẩn':p.boss?'Boss · Kho dưới rễ':'Quái thường')+'</span><h2>'+p.name+'</h2><p>'+p.note+'</p>'+
+   '<article class="panel"><span class="eyebrow">'+(p.routeBoss?'Boss · '+registry['dalat/sunny/'+p.zone].title:bear?'Boss · Hang mật bí ẩn':p.boss?'Boss · Kho dưới rễ':'Quái thường')+'</span><h2>'+p.name+'</h2><p>'+p.note+'</p>'+
    '<div class="beastClips" aria-label="Chọn hoạt ảnh"></div>'+scene+
+   (id==='golem'?'<p id="golemNote"></p><small>'+(level?'':'Mức Dễ không có phòng bí mật. Đang xem nhịp Trung bình. ')+'<a href="'+p.base+'Golem-fx.png" target="_blank">Bộ hình FX ↗</a></small>':'')+
    (id==='guardian'&&!level?'<p>Không xuất hiện ở Dễ. Hoạt ảnh đang dùng nhịp Trung bình.</p>':'')+
    (p.boss?'':'<p><small>Phát lặp từng atlas tại chỗ. Nhịp di chuyển và ra đòn trong màn chơi có thể thay đổi.</small></p>')+'</article></div>'+
    drops(p)+'<section class="beastLoot"><div class="line"><h2>Số lượng theo khu vực</h2><small>Đang chọn · '+difficulties[level]+'</small></div>'+
@@ -313,15 +351,42 @@ const bestiary=(()=>{
    return
   }
   let active,art,review,frame,frameMs,clock=0,speed=1,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches
-  let layer=0,layerBar,cues
-  if(bear){
+  const atlasLink=$('beastFile')
+  let layer=0,layerBar,cues,modeButtons=[],selectedEffect=null
+  function setLayer(next){
+   layer=next
+   modeButtons.forEach((item,i)=>press(item,i===layer))
+   effectButtons.forEach((item,i)=>press(item,layer===2&&selectedEffect?.index===i))
+  }
+  function updateAtlasLink(){
+   let path=source(p,active),label=isFxClip(active)?'Atlas FX ↗':'Atlas gốc ↗'
+   const quakeAtlas=review?.fxAtlas?.(clock)
+   if(quakeAtlas){
+    path=quakeAtlas
+    label='Atlas FX ↗'
+   }else if(layer===2&&layerBar&&!layerBar.hidden){
+    label='Atlas FX ↗'
+    if(selectedEffect)path=selectedEffect.src
+    else if(camellia||purpleGolem)path=registry['dalat/sunny/'+p.zone].path+(camellia?camelliaFx.sheet:golemFx.sheet)
+    else if(bear){
+     const [,,call]=honeyBear.skills
+     path=active===call?honeyBear.files(active).fly:p.base+active[7]+'.png'
+    }else if(active===routeSkills[1]||active===routeSkills[2])path=p.base+kingFx.magic
+    else{
+     path=p.base+'king-fx.js'
+     label='Mã FX ↗'
+    }
+   }
+   if(atlasLink.getAttribute('href')!==path)atlasLink.href=path
+   if(atlasLink.textContent!==label)atlasLink.textContent=label
+  }
+  if(bear||p.routeBoss){
    layerBar=document.createElement('div')
    layerBar.className='quakeBar'
    layerBar.innerHTML='<div class="seg" role="group" aria-label="Lớp hiển thị"></div>'
-   const modes=['Combo + FX','Nhân vật','Chỉ FX'].map((name,i)=>{
+   modeButtons=['Combo + FX','Nhân vật','Chỉ FX'].map((name,i)=>{
     const b=button(name,()=>{
-     layer=i
-     modes.forEach((item,j)=>press(item,i===j))
+     setLayer(i)
      paint()
     })
     press(b,i===0);layerBar.firstChild.append(b)
@@ -331,6 +396,7 @@ const bestiary=(()=>{
    canvas.before(layerBar);canvas.after(cues)
   }
   function paint(){
+   updateAtlasLink()
    if(play.disabled)return
    if(review){
     clock=Math.min(clock,+seek.max)
@@ -370,6 +436,78 @@ const bestiary=(()=>{
    if(review)clock=value
    else{frame=value-1;clock=frame*frameMs}
    paint()
+  }
+  function timeline(times,length,release){
+   seek.min=0;seek.max=Math.round(length);seek.value=0
+   cues.replaceChildren()
+   cues.hidden=!times.length
+   for(const [name,at] of times){
+    const b=button(name,()=>scrub(at))
+    const label=document.createElement('small')
+    label.textContent=(at/1000).toLocaleString('vi-VN',{maximumFractionDigits:3})+' s'
+    if(at===release)b.className='bearCue'
+    press(b,false);b.append(label);cues.append(b)
+   }
+   return ms=>{
+    const selected=times.findLastIndex(([,at])=>at<=ms)
+    Array.from(cues.children).forEach((b,i)=>press(b,i===selected))
+   }
+  }
+  function kingReview(clip){
+   const index=p.clips.indexOf(clip),wind=kingFx.wind[level]
+   let times=[]
+   if(clip===routeSkills[0]){
+    times=[['Tích lực',0],['Triệu hồi',wind]]
+    if(level===2)times.push(['Gọi thêm 2 Bé Dâu',wind+120])
+   }else if(clip===routeSkills[1]){
+    times=[['Báo đòn',0],['Tiếp đất',wind],['Sóng lan',wind+175]]
+    if(level===2)times.push(['Sóng thứ hai',wind+350])
+   }else if(clip===routeSkills[2]){
+    times=[['Ngắm bắn',0],...Array.from({length:level+1},(_,i)=>['Phóng hạt '+(i+1),wind+i*kingFx.seedGap])]
+   }
+   const setCue=timeline(times,kingFx.duration(index,level),wind)
+   return {release:wind,draw(images,ms){
+    ctx.clearRect(0,0,640,320);ctx.save()
+    const waveTravel=Math.max(0,Math.min(1550,ms-wind))
+    const scale=index===2 ? .57 : index===3 ? Math.min(.63,302/(122+waveTravel*.48)) : index===4 ? .75:1.18
+    ctx.translate(index===4?488:320,270);ctx.scale(scale,scale)
+    const f=kingFx.draw(ctx,images.body,images.idle,images.small,index,ms,level,images.effects,images.magic,layer)
+    ctx.restore();seek.value=ms;step.textContent=(f+1)+' / '+clip[3]+' · '+Math.round(ms)+' ms'
+    setCue(ms)
+   }}
+  }
+  function golemReview(key){
+   const t=camellia?camelliaFx.timing(active,level,+$('camelliaRange').querySelector('select').value):golemFx.timing(key,level)
+   if(camellia){
+    const note=[t.spikes+' cụm gai lan tới chỗ Hoshi đứng khi báo đòn.',t.count+' nụ · Phóng cách nhau 450 ms. Mỗi nụ khóa lại vị trí Hoshi.','Lao tới vị trí đã khóa, để lại bóng mờ dọc đường.'][t.skill]
+    $('camelliaNote').textContent=t.skill<0?(active===p.clips[0]?'Phấn vàng và cánh trà my lượn quanh tán hoa.':'Bụi đá và cánh hoa bật lên theo bước chân.'):difficulties[t.i]+' · Báo đòn '+t.windup+' ms · '+note
+   }
+   canvas.parentElement.classList.add('withQuake')
+   const setCue=timeline(t.cues,t.length,t.windup)
+   return {release:t.windup,draw(images,ms){
+    ctx.clearRect(0,0,640,320)
+    ctx.save()
+    ctx.fillStyle='#89e5c54a';ctx.fillRect(0,252,640,1)
+    if(camellia){
+     ctx.translate(t.skill<0?320:128,252)
+     const scale=t.skill<0?1.15:t.distance>400 ? .8 : 1
+     ctx.scale(scale,scale)
+     const f=camelliaFx.draw(ctx,images.body,images.fx,images.idle,ms,t,layer,images.hero)
+     ctx.restore()
+     seek.value=ms
+     step.textContent=(f+1)+' / '+active[3]+' · '+Math.round(ms)+' ms'
+     setCue(ms)
+     return
+    }
+    ctx.translate(key===golemFx.rock?158:320,252)
+    ctx.scale(1.12,1.12)
+    const f=golemFx.draw(ctx,images.body,images.fx,images.idle,key,Math.min(ms,t.length-.001),t,level,layer)
+    ctx.restore()
+    seek.value=ms
+    const count=t.frames||25
+    step.textContent=!t.release||ms<t.windup+(count-t.release)*40?(f+1)+' / '+count:'+'+Math.round(ms-t.windup)+' ms'
+    setCue(ms)
+   }}
   }
   function bearReview(clip){
    const [swing,slam,call]=honeyBear.skills
@@ -419,11 +557,12 @@ const bestiary=(()=>{
    }
    return {draw}
   }
-  function select(clip){
+  function select(clip,effect=null){
    cancelAnimationFrame(timer)
    review?.remove?.()
    active=clip
    const [name,key,,n,fps]=clip
+   if(purpleGolem)$('golemNote').textContent=golemNotes[key]
    root.dataset.clip=key
    frame=clock=0
    if(!playing&&honeyBear.effects.includes(clip)){
@@ -434,6 +573,22 @@ const bestiary=(()=>{
    seek.min=key==='soc-nau-30f'?0:1
    seek.max=n;seek.value=seek.min
    review=key==='soc-nau-30f'?quakeReview(canvas,guard,seek,step,scrub,paint):null
+   if(king){
+    const index=p.clips.indexOf(clip),showFx=index!==5
+    layerBar.hidden=!showFx
+    canvas.parentElement.classList.toggle('withQuake',showFx)
+    review=kingReview(clip)
+    if(!showFx)cues.hidden=true
+   }
+   if(purpleGolem)review=golemReview(key)
+   if(camellia){
+    const showFx=p.clips.indexOf(clip)<5
+    $('camelliaRange').hidden=clip!==camelliaFx.attacks[0]&&clip!==camelliaFx.attacks[2]
+    layerBar.hidden=cues.hidden=!showFx
+    canvas.parentElement.classList.toggle('withQuake',showFx)
+    $('camelliaNote').textContent=''
+    if(showFx)review=golemReview(key)
+   }
    if(bear){
     layerBar.hidden=cues.hidden=!clip[7]
     canvas.parentElement.classList.toggle('withQuake',!!clip[7])
@@ -444,30 +599,50 @@ const bestiary=(()=>{
     const rate=key.endsWith('-hurt')&&!p.boss?2:key==='squirrel-attack'&&p.boss?guard.attack_rate[Math.max(1,level)]:1
     frameMs=1000/(fps*rate)
    }
+   selectedEffect=effect
+   setLayer(effect?2:layer)
+   if(effect){
+    playing=false
+    clock=Math.min(+seek.max,(review.release||0)+effect.offset)
+   }
    clipButtons.forEach((b,i)=>press(b,p.clips[i]===clip))
    $('beastTitle').textContent=name+' · '+n+' khung'
    const src=source(p,clip)
-   $('beastFile').href=src
+   updateAtlasLink()
    step.textContent='…'
    ctx.clearRect(0,0,640,320)
    const images={}
    art=images
-   const files=bear&&review?honeyBear.files(clip):review?quake.files:{body:src}
+   const files=id==='boss'?{body:src,idle:source(p,p.clips[0]),small:kingFx.slime(),effects:p.base+kingFx.effects,magic:p.base+kingFx.magic}:camellia?{body:src,mask:p.base+'camellia-openings.svg'}:id==='golem'?{body:src,fx:p.base+'Golem-fx.png',idle:source(p,p.clips[0])}:
+    bear&&review?honeyBear.files(clip):review?quake.files:{body:src}
+   if(camellia&&review){
+    files.fx=p.base+'camellia-fx.png'
+    if(camelliaFx.attacks.includes(clip)){
+     files.idle=source(p,p.clips[0])
+     files.hero=characterArt.hoshi.sprites[clip===camelliaFx.attacks[1]?'run':'idle'].src
+    }
+   }
    let pending=Object.keys(files).length
    for(const [part,file] of Object.entries(files)){
     const img=new Image()
     images[part]=img
     img.onload=()=>{
      if(--pending||art!==images||!canvas.isConnected)return
+     if(camellia){
+      images.body=camelliaFx.cut(images.body,images.mask,clip)
+      if(images.idle)images.idle=camelliaFx.cut(images.idle,images.mask,p.clips[0])
+      delete images.mask
+     }
      play.disabled=seek.disabled=false
      paint();playback(playing)
     }
     img.onerror=()=>{if(art===images&&canvas.isConnected)showError('Không đọc được '+img.src)}
-    img.src=review&&!bear?quakePath+file:file
+    img.src=review&&!bear&&!camellia&&id!=='golem'&&id!=='boss'?quakePath+file:file
    }
   }
-  const clipButtons=p.clips.map(clip=>button(clip[0],()=>select(clip)))
-  if(p.boss&&!p.routeBoss){
+  if(camellia)$('camelliaRange').querySelector('select').onchange=()=>select(active,selectedEffect)
+  const clipButtons=p.clips.map(clip=>button(clip[0],()=>select(clip))),effectButtons=[]
+  if(p.boss){
    const slow=button('0,5×',()=>{
     speed=speed===1 ? .5 : 1
     press(slow,speed===.5)
@@ -476,14 +651,21 @@ const bestiary=(()=>{
    slow.title='Phát chậm một nửa tốc độ'
    press(slow,false)
    play.after(slow)
+  }
+  if(p.boss){
+   const skillHints=king?[
+    [1,2,4][level]+' Bé Dâu',
+    (level===2?2:1)+' đợt sóng',
+    (level+1)+' hạt · '+kingFx.seedSpeed[level]+' px/s'
+   ]:camellia?['Báo đòn 300 ms','3–5 nụ · 0,45 giây','Mức Khó']:['F14 · Sóng hai phía','F20 · Đá rời tay','F16 · Hiệu ứng đấm']
    buttons.classList.add('guardianClips')
    buttons.innerHTML='<b>Chiêu thức</b><div class="quakeSkill"></div><b>FX tách riêng</b><div class="quakeSheets"></div><b>Hoạt ảnh cơ bản</b><div class="beastClips"></div>'
    for(const [i,clip] of p.clips.entries()){
-    if(bear?clip[7]:i===6){
-     const hint=bear?['6 khung · F04','3 giọt · '+(honeyBear.gap[level]/1000).toLocaleString('vi-VN')+' s','2 Ong Mật · '+(level?'Lao và bắn':'Lao đốt')][honeyBear.skills.indexOf(clip)]:'30 khung · 3 FX'
+    if(bear?clip[7]:p.routeBoss?routeSkills.includes(clip):i===6){
+     const hint=bear?['6 khung · F04','3 giọt · '+(honeyBear.gap[level]/1000).toLocaleString('vi-VN')+' s','2 Ong Mật · '+(level?'Lao và bắn':'Lao đốt')][honeyBear.skills.indexOf(clip)]:p.routeBoss?skillHints[routeSkills.indexOf(clip)]:'30 khung · 3 FX'
      clipButtons[i].insertAdjacentHTML('beforeend','<small>'+hint+'</small>')
      buttons.querySelector('.quakeSkill').append(clipButtons[i])
-    }else if(bear?honeyBear.effects.includes(clip):i>6){
+    }else if(bear?honeyBear.effects.includes(clip):!p.routeBoss&&i>6){
      const icon=document.createElement('span')
      icon.style.backgroundImage='url('+source(p,clip)+')'
      if(bear){
@@ -495,10 +677,50 @@ const bestiary=(()=>{
      buttons.querySelector('.quakeSheets').append(clipButtons[i])
     }else buttons.querySelector('.beastClips').append(clipButtons[i])
    }
+   if(p.routeBoss){
+    const effects=king?[
+     {name:'Sóng xung kích',skill:1,offset:200,file:kingFx.magic,rect:[320,0,320,160]},
+     {name:'Hạt dâu ma thuật',skill:2,offset:300,file:kingFx.magic,rect:[320,160,320,160]},
+     {name:'Hạt dâu vỡ',skill:2,offset:850,file:kingFx.effects,rect:[384,192,192,192]}
+    ]:camellia?[
+     {name:'Gai Xích Hoa',skill:0,offset:100,cell:0},
+     {name:'Nụ Trà My',skill:1,offset:350,cell:1},
+     {name:'Va chạm Húc Vai',skill:2,offset:170,cell:2}
+    ]:[
+     {name:'Sóng tím',skill:0,offset:175,rect:golemFx.regions.wave},
+     {name:'Đá ném',skill:1,offset:350,rect:golemFx.regions.rock},
+     {name:'Vệt đấm',skill:2,offset:80,rect:golemFx.regions.arc}
+    ]
+    const sheet=camellia?camelliaFx.sheet:golemFx.sheet
+    const thumbnails=new Map()
+    for(const [index,effect] of effects.entries()){
+     const src=effect.file?p.base+effect.file:registry['dalat/sunny/'+p.zone].path+sheet
+     const b=button(effect.name,()=>select(routeSkills[effect.skill],{index,offset:effect.offset,src}))
+     const icon=document.createElement('canvas')
+     icon.width=icon.height=60
+     icon.setAttribute('aria-hidden','true')
+     if(!thumbnails.has(src)){
+      const img=new Image()
+      img.src=src
+      thumbnails.set(src,img)
+     }
+     const img=thumbnails.get(src)
+     function drawIcon(){
+      const w=img.naturalWidth/2,h=img.naturalHeight/2
+      const [x,y,width,height]=effect.rect||[effect.cell%2*w,Math.floor(effect.cell/2)*h,w,h]
+      const scale=58/Math.max(width,height)
+      icon.getContext('2d').drawImage(img,x,y,width,height,(60-width*scale)/2,(60-height*scale)/2,width*scale,height*scale)
+     }
+     if(img.complete&&img.naturalWidth)drawIcon()
+     else img.addEventListener('load',drawIcon,{once:true})
+     b.prepend(icon);press(b,false);effectButtons.push(b)
+     buttons.querySelector('.quakeSheets').append(b)
+    }
+   }
   }else buttons.append(...clipButtons)
   play.onclick=()=>playback(!playing)
   seek.oninput=()=>scrub(+seek.value)
-  select(p.clips.find(c=>c[1]===(keepClip||clipName))||(bear?honeyBear.skills[0]:p.clips[id==='guardian'?6:0]))
+  select(p.clips.find(c=>c[1]===(keepClip||clipName))||(bear?honeyBear.skills[0]:routeSkills[0]||p.clips[id==='guardian'?6:0]))
  }
- return {zones,categories,cards,sheets,link,show,close,zoneCards,reactions}
+ return {zones,categories,cards,sheets,link,show,close,zoneCards,reactions,hydrangeaBase:garden.path+'enemies/'}
 })()

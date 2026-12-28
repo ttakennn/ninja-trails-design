@@ -1,0 +1,29 @@
+[gd_resource type="TileSet" format=3 uid="uid://c0ey4vw43ylfy"]
+
+[ext_resource type="Texture2D" uid="uid://dk0qgbegwgpv5" path="res://maps/orchard_village/tiles/items/terrain/village2_floating_island.png" id="1_g4fr2"]
+[ext_resource type="Texture2D" uid="uid://cmx5pycvnv70p" path="res://maps/orchard_village/tiles/items/wood/village_wood_plank_collection.png" id="2_q6o3r"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nmrft"]
+texture = ExtResource("1_g4fr2")
+texture_region_size = Vector2i(84, 54)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(-32, -17)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10, -8, 74, -8, 74, 0, -10, 0)
+0:0/0/physics_layer_0/polygon_0/one_way = true
+0:0/0/physics_layer_0/polygon_0/one_way_margin = 6.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_87moc"]
+texture = ExtResource("2_q6o3r")
+texture_region_size = Vector2i(100, 20)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(-40, 0)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10, -8, 90, -8, 90, 0, -10, 0)
+0:0/0/physics_layer_0/polygon_0/one_way = true
+0:0/0/physics_layer_0/polygon_0/one_way_margin = 6.0
+
+[resource]
+resource_name = "Zone 2 One Way Islands and Wood"
+tile_size = Vector2i(20, 20)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_nmrft")
+sources/1 = SubResource("TileSetAtlasSource_87moc")

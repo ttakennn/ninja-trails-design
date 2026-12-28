@@ -1,0 +1,67 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://vraqculuc0o5"]
+
+[ext_resource type="Texture2D" uid="uid://ctpjn6jqgulee" path="res://characters/miso/sprites/dash/dash-hit-box-animation.png" id="hit"]
+
+[sub_resource type="AtlasTexture" id="hit_0"]
+atlas = ExtResource("hit")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="hit_1"]
+atlas = ExtResource("hit")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="hit_2"]
+atlas = ExtResource("hit")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="hit_3"]
+atlas = ExtResource("hit")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="hit_4"]
+atlas = ExtResource("hit")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="hit_5"]
+atlas = ExtResource("hit")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="hit_6"]
+atlas = ExtResource("hit")
+region = Rect2(512, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="hit_7"]
+atlas = ExtResource("hit")
+region = Rect2(768, 256, 256, 256)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.35,
+"texture": SubResource("hit_0")
+}, {
+"duration": 0.35,
+"texture": SubResource("hit_1")
+}, {
+"duration": 0.4,
+"texture": SubResource("hit_2")
+}, {
+"duration": 0.55,
+"texture": SubResource("hit_3")
+}, {
+"duration": 0.65,
+"texture": SubResource("hit_4")
+}, {
+"duration": 0.75,
+"texture": SubResource("hit_5")
+}, {
+"duration": 0.8,
+"texture": SubResource("hit_6")
+}, {
+"duration": 0.95,
+"texture": SubResource("hit_7")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 10.0
+}]

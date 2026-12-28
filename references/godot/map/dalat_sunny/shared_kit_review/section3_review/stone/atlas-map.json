@@ -1,0 +1,56 @@
+{
+  "art_source": "existing",
+  "source_tilesize_px": 80,
+  "world_tilesize": 40,
+  "scale": 0.5,
+  "macro_placement": "each fill is a 6x6 block; preserve 36 cells in order; do not randomly scatter individual tiles",
+  "padding": {
+    "region": [
+      80,
+      80
+    ],
+    "margin": [
+      2,
+      2
+    ],
+    "separation": [
+      4,
+      4
+    ]
+  },
+  "walking_top_source_y_approx": 20,
+  "context_previews": "480x640 source; transparent composed stamp, feathered from existing cap, side art and 6x6 macro fill; stamp atlas is identical to preview. Use scale 0.5; collision not included.",
+  "limitations": "Blend seams in large fill and stamp are visible on close inspection; fill repeats every 480 source px; silhouettes and new fill have different scales and the transition is blended, not redrawn. The fixed 6x8 stamp has straight cut bottom and is not an autotile.",
+  "stem_stamp": {
+    "dimensions_px": [
+      480,
+      640
+    ],
+    "grid": [
+      6,
+      8
+    ],
+    "walk_y_source": 20,
+    "origin": "top-left",
+    "placement": "place 48 atlas cells as one ordered block or use PNG as a Sprite2D; do not interchange with existing edges"
+  },
+  "v6": "6x8 stamp; replaces side blends with 160px periodic sections from original art; fewer horizontal bands but repeated column tops; source PNG is not a random tile set",
+  "v5": "6x8 alternative with stretched side strips; visible distortion",
+  "inner_corner_strips": {
+    "files": [
+      "dry-inner-corners-6x2-atlas-80.png",
+      "wet-inner-corners-6x2-atlas-80.png"
+    ],
+    "size_px": [
+      480,
+      160
+    ],
+    "grid": [
+      6,
+      2
+    ],
+    "source_surface_y_approx": 20,
+    "placement": "all 12 cells in original order",
+    "limitations": "Bottom row from the course atlas; both joins blended over 14 pixels. Stone grain can misalign, not interchangeable autotiles; no collision."
+  }
+}

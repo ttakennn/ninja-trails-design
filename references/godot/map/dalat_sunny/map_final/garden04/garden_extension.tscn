@@ -1,0 +1,239 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/apiary01/art/terrace-pine.png" id="pine"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/apiary01/art/hydrangeas.png" id="flowers"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/sunny_route/art/map-design/zone-04-vuon-cam-tu-cau/sprites/hydrangea-back-clump.png" id="foliage"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/shared/scenery/trailing-vine.png" id="vine"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/sunny_route/art/map-design/zone-03-trai-mat/sprites/greenhouse-facade.png" id="conservatory"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/sunny_route/art/map-design/zone-05-nha-kinh-phap/sprites/broken-terracotta-pot.png" id="pot"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/garden04/art/flower-bank-terraces.png" id="bank"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/garden04/art/terraced-court-rock.png" id="court"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/garden04/art/conservatory-planters.png" id="planters"]
+
+[node name="HydrangeaGardenExtension" type="Node2D"]
+texture_filter = 2
+
+[node name="FlowerBank" type="Node2D" parent="."]
+position = Vector2(4580, 0)
+
+[node name="PinesAcrossValley" type="Sprite2D" parent="FlowerBank"]
+z_index = -17
+position = Vector2(6, 214)
+scale = Vector2(0.35, 0.35)
+modulate = Color(0.64, 0.78, 0.83, 0.66)
+texture = ExtResource("pine")
+centered = false
+flip_h = true
+
+[node name="LateriteBank" type="Sprite2D" parent="FlowerBank"]
+z_index = -15
+position = Vector2(115, 315)
+texture = ExtResource("bank")
+centered = false
+
+[node name="BankPine" type="Sprite2D" parent="FlowerBank"]
+z_index = -15
+position = Vector2(514, -66)
+scale = Vector2(0.385, 0.388)
+modulate = Color(0.96, 0.94, 0.9, 1)
+texture = ExtResource("pine")
+centered = false
+
+[node name="BankFlowersWest" type="Sprite2D" parent="FlowerBank"]
+z_index = -12
+position = Vector2(474, 279)
+scale = Vector2(0.17, 0.225)
+texture = ExtResource("foliage")
+centered = false
+
+[node name="BankFlowersEast" type="Sprite2D" parent="FlowerBank"]
+z_index = -12
+position = Vector2(635, 274)
+scale = Vector2(0.22, 0.205)
+texture = ExtResource("flowers")
+centered = false
+flip_h = true
+
+[node name="BankFlowersBelow" type="Sprite2D" parent="FlowerBank"]
+z_index = -13
+position = Vector2(324, 487)
+scale = Vector2(0.24, 0.4)
+texture = ExtResource("foliage")
+centered = false
+
+[node name="BankFlowersAtFoot" type="Sprite2D" parent="FlowerBank"]
+z_index = -13
+position = Vector2(769, 511)
+scale = Vector2(0.31, 0.22)
+texture = ExtResource("flowers")
+centered = false
+flip_h = true
+
+[node name="BankVineWest" type="Sprite2D" parent="FlowerBank"]
+z_index = -2
+position = Vector2(116, 555)
+scale = Vector2(0.34, 0.37)
+modulate = Color(0.86, 0.96, 0.86, 1)
+texture = ExtResource("vine")
+centered = false
+
+[node name="BankVineEast" type="Sprite2D" parent="FlowerBank"]
+z_index = -2
+position = Vector2(618, 554)
+scale = Vector2(0.48, 0.49)
+modulate = Color(0.86, 0.96, 0.86, 1)
+texture = ExtResource("vine")
+centered = false
+flip_h = true
+
+[node name="TerracedCourt" type="Node2D" parent="."]
+position = Vector2(5500, 0)
+
+[node name="CourtValleyPineWest" type="Sprite2D" parent="TerracedCourt"]
+z_index = -17
+position = Vector2(75, 206)
+scale = Vector2(0.36, 0.36)
+modulate = Color(0.66, 0.79, 0.83, 0.62)
+texture = ExtResource("pine")
+centered = false
+
+[node name="CourtValleyPineEast" type="Sprite2D" parent="TerracedCourt"]
+z_index = -17
+position = Vector2(833, 87)
+scale = Vector2(0.44, 0.44)
+modulate = Color(0.67, 0.8, 0.83, 0.62)
+texture = ExtResource("pine")
+centered = false
+flip_h = true
+
+[node name="CourtRockFace" type="Sprite2D" parent="TerracedCourt"]
+z_index = -15
+position = Vector2(80, 270)
+texture = ExtResource("court")
+centered = false
+
+[node name="FlowersAtFirstShelf" type="Sprite2D" parent="TerracedCourt"]
+z_index = -13
+position = Vector2(163, 402)
+scale = Vector2(0.15, 0.21)
+texture = ExtResource("foliage")
+centered = false
+
+[node name="FlowersBehindHighSlime" type="Sprite2D" parent="TerracedCourt"]
+z_index = -13
+position = Vector2(745, 235)
+scale = Vector2(0.22, 0.2)
+texture = ExtResource("flowers")
+centered = false
+
+[node name="LowerCourtFlowersWest" type="Sprite2D" parent="TerracedCourt"]
+z_index = -13
+position = Vector2(35, 505)
+scale = Vector2(0.255, 0.29)
+texture = ExtResource("foliage")
+centered = false
+flip_h = true
+
+[node name="LowerCourtFlowersCenter" type="Sprite2D" parent="TerracedCourt"]
+z_index = -13
+position = Vector2(461, 506)
+scale = Vector2(0.24, 0.29)
+texture = ExtResource("foliage")
+centered = false
+
+[node name="LowerCourtFlowersEast" type="Sprite2D" parent="TerracedCourt"]
+z_index = -13
+position = Vector2(801, 513)
+scale = Vector2(0.27, 0.25)
+texture = ExtResource("foliage")
+centered = false
+flip_h = true
+
+[node name="CourtVineWest" type="Sprite2D" parent="TerracedCourt"]
+z_index = -2
+position = Vector2(292, 555)
+scale = Vector2(0.39, 0.42)
+modulate = Color(0.86, 0.96, 0.86, 1)
+texture = ExtResource("vine")
+centered = false
+flip_h = true
+
+[node name="CourtVineEast" type="Sprite2D" parent="TerracedCourt"]
+z_index = -2
+position = Vector2(954, 553)
+scale = Vector2(0.51, 0.53)
+modulate = Color(0.86, 0.96, 0.86, 1)
+texture = ExtResource("vine")
+centered = false
+
+[node name="ConservatoryForecourt" type="Node2D" parent="."]
+position = Vector2(6620, 0)
+
+[node name="NearConservatory" type="Sprite2D" parent="ConservatoryForecourt"]
+z_index = -17
+position = Vector2(240, 127)
+scale = Vector2(0.47, 0.62)
+modulate = Color(0.88, 0.94, 0.98, 0.92)
+texture = ExtResource("conservatory")
+centered = false
+
+[node name="ConservatoryPine" type="Sprite2D" parent="ConservatoryForecourt"]
+z_index = -16
+position = Vector2(63, 31)
+scale = Vector2(0.43, 0.43)
+modulate = Color(0.86, 0.89, 0.84, 1)
+texture = ExtResource("pine")
+centered = false
+
+[node name="SandstonePlanters" type="Sprite2D" parent="ConservatoryForecourt"]
+z_index = -15
+position = Vector2(136, 334)
+texture = ExtResource("planters")
+centered = false
+
+[node name="FlowersAtFirstPlanter" type="Sprite2D" parent="ConservatoryForecourt"]
+z_index = -13
+position = Vector2(137, 414)
+scale = Vector2(0.205, 0.28)
+texture = ExtResource("foliage")
+centered = false
+
+[node name="FlowersAtUpperPlanter" type="Sprite2D" parent="ConservatoryForecourt"]
+z_index = -13
+position = Vector2(509, 292)
+scale = Vector2(0.28, 0.21)
+texture = ExtResource("flowers")
+centered = false
+flip_h = true
+
+[node name="GardenPot" type="Sprite2D" parent="ConservatoryForecourt"]
+z_index = -11
+position = Vector2(616, 510)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("pot")
+centered = false
+
+[node name="FlowersAtPaving" type="Sprite2D" parent="ConservatoryForecourt"]
+z_index = -12
+position = Vector2(711, 517)
+scale = Vector2(0.254, 0.23)
+texture = ExtResource("foliage")
+centered = false
+flip_h = true
+
+[node name="ForecourtVineWest" type="Sprite2D" parent="ConservatoryForecourt"]
+z_index = -2
+position = Vector2(122, 556)
+scale = Vector2(0.36, 0.36)
+modulate = Color(0.86, 0.96, 0.86, 1)
+texture = ExtResource("vine")
+centered = false
+
+[node name="ForecourtVineEast" type="Sprite2D" parent="ConservatoryForecourt"]
+z_index = -2
+position = Vector2(524, 554)
+scale = Vector2(0.43, 0.46)
+modulate = Color(0.86, 0.96, 0.86, 1)
+texture = ExtResource("vine")
+centered = false
+flip_h = true

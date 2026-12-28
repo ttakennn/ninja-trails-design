@@ -1,0 +1,82 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/apiary01/art/pergola.png" id="join_pergola"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/apiary01/art/terrace-pine.png" id="join_pine"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/apiary01/art/hydrangeas.png" id="join_pastel"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/apiary01/art/white-wildflowers.png" id="join_white_flowers"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/sunny_route/art/map-design/zone-04-vuon-cam-tu-cau/sprites/hydrangea-back-clump.png" id="join_hydrangea_hedge"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/shared/scenery/basalt-columns.png" id="join_basalt"]
+
+[node name="HydrangeaGardenEntry" type="Node2D"]
+texture_filter = 2
+
+[node name="EntrancePine" type="Sprite2D" parent="."]
+z_index = -15
+position = Vector2(-137, 24)
+scale = Vector2(0.617785, 0.540704)
+modulate = Color(0.96, 0.96, 0.93, 1)
+texture = ExtResource("join_pine")
+centered = false
+
+[node name="GardenDecor" type="Node2D" parent="."]
+
+[node name="WestGardenHedge" type="Sprite2D" parent="GardenDecor"]
+z_index = -14
+position = Vector2(-36, 492)
+scale = Vector2(0.348428, 0.382979)
+texture = ExtResource("join_hydrangea_hedge")
+centered = false
+
+[node name="EastGardenHedge" type="Sprite2D" parent="GardenDecor"]
+z_index = -14
+position = Vector2(403, 494)
+scale = Vector2(0.401258, 0.367021)
+texture = ExtResource("join_hydrangea_hedge")
+centered = false
+flip_h = true
+
+[node name="GardenPergola" type="Sprite2D" parent="GardenDecor"]
+z_index = -12
+position = Vector2(104, 337)
+scale = Vector2(0.690998, 0.689231)
+texture = ExtResource("join_pergola")
+centered = false
+
+[node name="LowBorderWest" type="Sprite2D" parent="GardenDecor"]
+z_index = -8
+position = Vector2(63, 531)
+scale = Vector2(0.204955, 0.091603)
+modulate = Color(0.92, 0.91, 0.9, 1)
+texture = ExtResource("join_basalt")
+centered = false
+
+[node name="LowBorderEast" type="Sprite2D" parent="GardenDecor"]
+z_index = -8
+position = Vector2(356, 534)
+scale = Vector2(0.211712, 0.083969)
+modulate = Color(0.92, 0.91, 0.9, 1)
+texture = ExtResource("join_basalt")
+centered = false
+flip_h = true
+
+[node name="WestBlueHydrangeas" type="Sprite2D" parent="GardenDecor"]
+z_index = -6
+position = Vector2(-26, 510)
+scale = Vector2(0.423773, 0.261803)
+texture = ExtResource("join_pastel")
+centered = false
+
+[node name="PergolaHydrangeas" type="Sprite2D" parent="GardenDecor"]
+z_index = -6
+position = Vector2(348, 506)
+scale = Vector2(0.325581, 0.240343)
+texture = ExtResource("join_pastel")
+centered = false
+flip_h = true
+
+[node name="GardenWildflowers" type="Sprite2D" parent="."]
+z_index = -7
+position = Vector2(709, 539)
+scale = Vector2(0.260546, 0.177305)
+texture = ExtResource("join_white_flowers")
+centered = false

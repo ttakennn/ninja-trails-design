@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/shared/terrain/pine-hill-refer-soil.png" id="pine_hill_refer_soil"]
+[ext_resource type="PackedScene" path="res://map/dalat_sunny/map_final/garden04/kit/cliff_edge.tscn" id="cliff_edge"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/sunny_route/art/map-design/tiles-watercolor-v1/shared-assets-v1/plants-v1/fern-200x120-25.png" id="fern"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/shared/scenery/trailing-vine.png" id="trailing_vine"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/shared/terrain/pine-hill-refer-grass.png" id="grass"]
+
+[node name="CliffPillar" type="Node2D"]
+
+[node name="Laterite" type="Polygon2D" parent="."]
+z_index = 0
+texture_repeat = 2
+texture = ExtResource("pine_hill_refer_soil")
+antialiased = true
+polygon = PackedVector2Array(8, 0, 252, 0, 248, 155, 251, 360, 8, 360, 12, 170)
+
+[node name="WestRim" parent="." instance=ExtResource("cliff_edge")]
+
+[node name="EastRim" parent="." instance=ExtResource("cliff_edge")]
+position = Vector2(260, 0)
+polygon = PackedVector2Array(17, -5, -63, -5, -108, -5, 17, 350, -63, 350, -108, 350)
+
+[node name="WestGrass" type="Sprite2D" parent="."]
+position = Vector2(50, -8)
+texture = ExtResource("grass")
+centered = false
+region_enabled = true
+region_rect = Rect2(86, 2, 80, 80)
+
+[node name="EastGrass" type="Sprite2D" parent="."]
+position = Vector2(130, -8)
+texture = ExtResource("grass")
+centered = false
+region_enabled = true
+region_rect = Rect2(170, 2, 80, 80)
+
+[node name="Fern" type="Sprite2D" parent="."]
+position = Vector2(70, 256)
+texture = ExtResource("fern")
+centered = false
+
+[node name="Creeper" type="Sprite2D" parent="."]
+position = Vector2(25, 0)
+texture = ExtResource("trailing_vine")
+centered = false

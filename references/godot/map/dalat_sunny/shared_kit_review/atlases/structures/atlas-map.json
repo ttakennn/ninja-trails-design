@@ -1,0 +1,34 @@
+{
+  "name": "Đà Lạt Sunny - thân thông và cầu gỗ",
+  "art_source": "host_image",
+  "cost_usd": null,
+  "source_cell_px": [80, 80],
+  "world_cell_px": [40, 40],
+  "scale": 0.5,
+  "assets": {
+    "pine_trunk": {
+      "file": "pine-trunk-240x640.png",
+      "source_px": [240, 640],
+      "source_cells": [3, 8],
+      "world_px": [120, 320],
+      "anchor_px_approx": [120, 640],
+      "collision_source_rect_approx": [12, 0, 216, 640],
+      "collision_note": "Rectangle for side contact/wall climbing, fit to the visible trunk; top and bottom extend beyond the image."
+    },
+    "wood_bridge": {
+      "file": "wood-bridge-480x160.png",
+      "source_px": [480, 160],
+      "source_cells": [6, 2],
+      "world_px": [240, 80],
+      "deck_anchor_px_approx": [240, 65],
+      "collision_source_rect_approx": [10, 65, 460, 8],
+      "one_way_suggested": true,
+      "collision_note": "One-way deck surface only; art is one image with rear railing and braces, which can render behind the player."
+    }
+  },
+  "limitations": [
+    "Both assets are large single stamps; no separate modular trunk joints, roots, canopy, bridge piers or rail layers are included.",
+    "Collision and anchor positions are estimates based on the art. They need to be placed and reviewed in Godot.",
+    "Images were visually inspected, but not run in the Godot scene or checked for repeated seams."
+  ]
+}

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1320" viewBox="0 0 1600 1320">
+ <defs>
+  <linearGradient id="bank" x2="0" y2="1">
+   <stop stop-color="#fffef7"/>
+   <stop offset=".1" stop-color="#fff5df"/>
+   <stop offset=".25" stop-color="#e3edff"/>
+   <stop offset=".58" stop-color="#f5f9ff"/>
+   <stop offset="1" stop-color="#d6e5ff"/>
+  </linearGradient>
+  <linearGradient id="crest" x2="0" y2="1">
+   <stop stop-color="#fffef8"/>
+   <stop offset=".48" stop-color="#fff6e7"/>
+   <stop offset="1" stop-color="#eff4ff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="blue" x2="0" y2="1">
+   <stop stop-color="#a9c9f4" stop-opacity=".63"/>
+   <stop offset="1" stop-color="#e9f4ff" stop-opacity="0"/>
+  </linearGradient>
+  <path id="ridge" d="M-20 104Q31 72 87 116C104 19 253-16 299 108Q342 82 390 132C423 83 468 72 511 99C533 8 671-13 696 119Q757 91 786 144C800 106 855 65 926 103C974-12 1158 14 1170 126Q1224 93 1262 123C1284 51 1387 31 1425 90C1491 50 1570 76 1620 142V1340H-20Z"/>
+  <linearGradient id="feather">
+   <stop stop-color="black"/>
+   <stop offset=".22" stop-color="white"/>
+   <stop offset=".73" stop-color="white"/>
+   <stop offset="1" stop-color="black"/>
+  </linearGradient>
+  <mask id="edges"><rect x="-50" y="0" width="600" height="390" fill="url(#feather)"/></mask>
+  <g id="billow" mask="url(#edges)">
+   <path fill="url(#blue)" d="M-50 174C-16 102 51 90 92 127C111 10 266 16 299 122Q358 92 419 151Q502 137 535 208V385H-50Z"/>
+   <path fill="url(#crest)" d="M-47 187Q26 94 106 157C142 17 286 53 293 159Q361 110 424 181Q521 180 551 246V389H-47Z"/>
+   <path fill="none" stroke="#fff" stroke-opacity=".82" stroke-width="6" stroke-linecap="round" d="M124 145C137 75 249 46 269 126C278 163 225 187 213 151Q206 128 231 129M322 153Q366 122 406 173"/>
+  </g>
+ </defs>
+ <use href="#ridge" fill="url(#bank)" stroke="#aecff3" stroke-width="10"/>
+ <use href="#ridge" fill="none" stroke="#fffdf2" stroke-width="8" transform="translate(0 6)"/>
+ <use href="#billow" transform="translate(12 100) scale(.84)"/>
+ <use href="#billow" transform="translate(407 111) scale(1.12)"/>
+ <use href="#billow" transform="translate(1320 100) scale(-.85 .85)"/>
+ <use href="#billow" transform="translate(1320 124) scale(.75)"/>
+ <g opacity=".65">
+  <use href="#billow" transform="translate(-200 385) scale(1.6)"/>
+  <use href="#billow" transform="translate(980 325) scale(-1.18 1.18)"/>
+  <use href="#billow" transform="translate(1070 449) scale(1.5)"/>
+  <use href="#billow" transform="translate(635 710) scale(-1.7 1.7)"/>
+  <use href="#billow" transform="translate(625 784) scale(1.25)"/>
+  <use href="#billow" transform="translate(1800 709) scale(-1.4 1.4)"/>
+ </g>
+</svg>

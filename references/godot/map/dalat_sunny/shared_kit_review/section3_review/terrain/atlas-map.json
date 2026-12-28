@@ -1,0 +1,57 @@
+{
+  "art_source": "existing; original art generated with host_image",
+  "cell_px": [
+    80,
+    80
+  ],
+  "world_scale": 0.5,
+  "nominal_walk_surface_y_px": 20,
+  "padded_region": [
+    80,
+    80
+  ],
+  "padded_margin": [
+    2,
+    2
+  ],
+  "padded_separation": [
+    4,
+    4
+  ],
+  "edges": {
+    "columns": [
+      "cap_left",
+      "cap_right",
+      "side_left",
+      "side_right",
+      "inside_left",
+      "inside_right",
+      "grass_to_soil0"
+    ],
+    "rows": 1
+  },
+  "soil_block": {
+    "columns": 8,
+    "rows": 2,
+    "placement": "ordered 8x2 block, not arbitrary autotile",
+    "perimeter": "feathered to soil_fill_80_0 on all sides"
+  },
+  "gallery": {
+    "file": "ground-refined-gallery-800x240.png",
+    "native_px": [
+      800,
+      240
+    ],
+    "world_size": [
+      400,
+      120
+    ],
+    "walk_surface_y_world": 10,
+    "corner_file": "ground-inside-corners-gallery-160x80.png",
+    "corner_world_size": [
+      80,
+      40
+    ]
+  },
+  "limits": "Sides, corners and fill combination are for a visual gallery; collision and other neighbours are not authored. Preview is not a replacement for Godot review."
+}

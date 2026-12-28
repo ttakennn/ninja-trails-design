@@ -4,7 +4,7 @@ const boxCoins=[[2,3],[3,5],[6,10]], chestCoins=[[8,11],[15,20],[22,30]], chance
 const enemies={
  hydrangea:{title:'Hoa Cẩm Tú Cầu',hp:[38,48,58],damage:[8,10,13],rate:[55,65,75]},
  bee:{title:'Ong Mật',hp:[118,154,194],damage:[11,14,17]},
- slime:{title:'Slime Dâu',hp:[36,48,59],damage:[8,10,12],drop:'Trái Dâu',rare:'Dâu Pha Lê',rate:[30,30,30]},
+ slime:{title:'Slime Dâu',hp:[36,48,59],damage:[8,10,12],drop:'Trái Dâu',rate:[30,30,30]},
  squirrel:{title:'Sóc Nâu',hp:[42,52,64],damage:[8,11,13],drop:'Thông thường',rate:[55,65,75]}
 }
 function enemyText(kind,i){
@@ -13,6 +13,7 @@ function enemyText(kind,i){
  return e.title+' · '+e.hp[i]+' HP · '+e.damage[i]+' sát thương'+(kind==='slime'?' · Nhảy ngang '+[206,230,252][i]+' px/s':'')+' · '+(2+i)+'–'+(4+i)+' xu'
 }
 let level=0
+let hasHydrangeaKey=false
 const allowed=(p,i)=>!p.levels||p.levels.includes(keys[i])
 function guardIds(target,area,i){
  return (target.requires_defeats||[]).filter(id=>area.enemies.some(e=>e.id===id&&allowed(e,i)))
@@ -38,7 +39,7 @@ const viewport=(()=>{
  const overview=$('map'), camera=$('camera'), front=document.createElement('canvas')
  const kinds={
   ...Object.fromEntries(Object.keys(sunnyBosses).map(id=>[id,['B','Boss','#ffb74e']])),
-  key:['K','Mảnh khóa','#ffdb70'],gate:['G','Cổng','#ffad93'],finish:['Đ','Đích','#98e5d3'],
+  gate:['G','Cổng','#ffad93'],finish:['Đ','Đích','#98e5d3'],
   hydrangea:['C','Hoa Cẩm Tú Cầu','#d7baff'],
   bear:['B','Boss','#ffb74e'],
   bee:['O','Ong Mật','#ffcd65'],flag:['F','Cờ hồi sinh','#98e5d3'],
@@ -56,6 +57,7 @@ const viewport=(()=>{
  const enabled=id=>$(id).getAttribute('aria-pressed')==='true'
  const clamp=(n,max)=>Math.max(0,Math.min(n,max))
  const isEnemy=p=>p.boss||Object.hasOwn(enemies,p.type)
+ const artY=p=>p.y+(p.type==='bee'?0:info.groundOffset||0)
  const tile=name=>art['tileset/'+name+'.png']
  function surface(c,points){
   c.beginPath()
@@ -94,6 +96,29 @@ const viewport=(()=>{
   const c=front.getContext('2d')
   c.translate(0,-top)
   if(info.plate)c.drawImage(art[!level&&info.easyPlate||info.plate],0,top)
+  if(info.shade){
+   const shade=c.createLinearGradient(0,0,front.width,0)
+   for(const [at,alpha] of info.shade)shade.addColorStop(at/front.width,'rgba(36,58,71,'+alpha+')')
+   c.fillStyle=shade
+   c.fillRect(0,top,front.width,front.height)
+  }
+  if(area.id==='z06'){
+   // Reveal the painted bank under each cut end of the soil and turf overlay.
+   const strip=document.createElement('canvas')
+   for(const [start,end,edge,side] of [[643,959,739,1],[2380,2535,2439,-1],[5910,6152,6056,-1],[6554,6740,6650,1],[7320,7518,7422,-1]]){
+    const east=start>=4680
+    const original=art[east?'background/extension.png':'background/datanla-watercolor-v2.png']
+    strip.width=end-start;strip.height=424
+    const ctx=strip.getContext('2d')
+    ctx.drawImage(original,start-(east?4680:0),400,strip.width,424,0,0,strip.width,424)
+    const mask=ctx.createLinearGradient(edge-start-side*96,0,edge-start,0)
+    mask.addColorStop(0,'transparent');mask.addColorStop(.25,'rgba(0,0,0,.156)')
+    mask.addColorStop(.75,'rgba(0,0,0,.844)');mask.addColorStop(1,'black')
+    ctx.globalCompositeOperation='destination-in'
+    ctx.fillStyle=mask;ctx.fillRect(0,0,strip.width,424)
+    c.drawImage(strip,start,top+400)
+   }
+  }
   function prop(p){
    if(!allowed(p,level)||p.id==='Panorama')return
    const [a,b,w,h]=p.rect
@@ -106,7 +131,8 @@ const viewport=(()=>{
    }
    c.globalAlpha=p.opacity??1
    if(p.flip){c.translate(2*a+w,0);c.scale(-1,1)}
-   c.drawImage(art[p.texture],a,b,w,h)
+   if(p.atlas_xy)c.drawImage(art[p.texture],...p.atlas_xy,w,h,a,b,w,h)
+   else c.drawImage(art[p.texture],a,b,w,h)
    c.restore()
   }
   area.props.filter(p=>p.z<=-5).forEach(prop)
@@ -114,7 +140,26 @@ const viewport=(()=>{
   area.props.filter(p=>p.z>-5).forEach(prop)
  }
  function rewardFor(p,repeat){
+  if(p.profile==='red_golem'){
+   const gains=[[art.coin,10+8*level+(repeat?18:0),'xu']]
+   if(!repeat)gains.push([art['drops/flower-stone-core-128.png'],1,'Lõi Đá Hoa'])
+   if(Math.random()*100<sunnyBosses.red_golem.fragmentChance[level])gains.push([art[camelliaFx.fragment],1,'Mảnh Trà My Đỏ'])
+   return gains
+  }
+  if(p.profile==='golem'){
+   const gains=[[art.coin,10+8*level+(repeat?18:0),'xu']]
+   if(Math.random()*100<sunnyBosses.golem.crystalChance[level])gains.push([art.crystalHydrangea,1,'Cẩm Tú Pha Lê'])
+   if(p.run_key==='hydrangea-key')gains.push([art.hydrangeaKey,1,'Chìa Khóa Cẩm Tú'])
+   return gains
+  }
   const roll=([min,max])=>min+Math.floor(Math.random()*(max-min+1))
+  if(p.id==='boss'){
+   const king=sunnyBosses.boss,gains=[[art.coin,roll(king.coins[level]),'xu']]
+   if(Math.random()*100<king.fragmentChance[level])gains.push([art[kingFx.fragment],1,'Mảnh Vương Miện Dâu'])
+   if(Math.random()*100<king.crownChance[level])gains.push([art[kingFx.crown],1,'Vương Miện Vua Dâu'])
+   return gains
+  }
+  if(p.coin_range)return [[art.coin,roll(p.coin_range),'xu']]
   const coins=p.pinecones?roll(p.coins[level]):p.amber_honey_chance?p.coins[level]+(repeat?p.repeat_bonus:0):roll(chestCoins[level])
   const gains=[[art.coin,coins,'xu']]
   if(p.pinecones){
@@ -128,7 +173,7 @@ const viewport=(()=>{
   c.save()
   c.font='bold 24px Segoe UI';c.textAlign='left';c.lineWidth=5
   c.strokeStyle='#48240e';c.fillStyle='#ffdf70'
-  const y=p.y-(p.type==='jar'?142:94)-32*Math.min(1,age/750)
+  const y=p.y-(p.type==='jar'||p.purpose==='supplies'?142:94)-32*Math.min(1,age/750)
   p.gains.forEach(([img,n],i)=>{
    const x=p.x+(i-(p.gains.length-1)/2)*88
    if(img===art.jarPotion)c.drawImage(img,0,0,128,128,x-40,y-17,32,32)
@@ -139,7 +184,8 @@ const viewport=(()=>{
  }
  function paintChest(c,p,mini){
   const now=performance.now(),style=p.style||'universal'
-  const a=p.x-57.6,b=p.y-92.4
+  const gardenChest=style==='universal'&&area.id==='z05'
+  const a=p.x-57.6,b=p.y-(gardenChest?88.8:92.4)
   if(p.openedAt){
    const age=mini?700:now-p.openedAt
    if(age>=1280)return
@@ -234,13 +280,13 @@ const viewport=(()=>{
    const frame=Math.floor((after<0?elapsed:after)*fps)
    const scale=foe.type==='bee' ? .36 : foe.type==='hydrangea' ? .49 : foe.type==='slime' ? .48 : .5*(foe.scale||1)
    const size=cell*scale,anchor=foe.type==='bee'?225:foe.type==='hydrangea'?180:170
-   c.drawImage(art[path],frame%cols*cell,Math.floor(frame/cols)*cell,cell,cell,foe.x-size/2,foe.y-anchor*scale,size,size)
+   c.drawImage(art[path],frame%cols*cell,Math.floor(frame/cols)*cell,cell,cell,foe.x-size/2,artY(foe)-anchor*scale,size,size)
   }
  }
  function animate(){
   if(!ready||$('mapView').hidden||$('workspace').hidden){clearInterval(timer);return}
   const fallen=points.find(p=>p.fallenAt!=null)
-  if(fallen&&performance.now()-fallen.fallenAt>=honeyBear.deathMs){
+  if(fallen&&performance.now()-fallen.fallenAt>=(fallen.kind==='red_golem'||fallen.kind==='boss'?1000:honeyBear.deathMs)){
    delete fallen.fallenAt
    defeated.add(fallen.id)
    const chest=points.find(p=>p.requires_defeats?.includes(fallen.id))
@@ -253,6 +299,9 @@ const viewport=(()=>{
    if(open)open.disabled=false
   }
   if(visible.some(p=>(p.type==='chest'&&(!p.openedAt||performance.now()-p.openedAt<1400)||p.type==='bee'||p.type==='bear'||p.type==='jar'&&(p.openedAt||p.demoStart)&&performance.now()-(p.openedAt||p.demoStart)<1950)&&p.x>x-60&&p.x<x+1340&&p.y>top+y-60&&p.y<top+y+810)||
+   area.id==='z05_room'&&visible.some(p=>p.profile==='golem'&&p.boss&&(p.fxKey===golemFx.slam||p.x<x+1400&&p.x>x-120))||
+   area.id==='z06_cave'&&visible.some(p=>p.kind==='red_golem'&&p.x<x+1800&&p.x>x-120)||
+   area.id==='z09'&&visible.some(p=>p.kind==='boss'&&p.x>x-850&&p.x<x+2130||p.x>x-100&&p.x<x+1380&&(p.type==='gate'||p.purpose==='supplies'&&p.openedAt&&performance.now()-p.openedAt<1800))||
    area.id==='z06'&&x<7470&&x+1280>6630||
    area.moving?.some(p=>allowed(p,level)&&p.movement_x[1]>=x-140&&p.movement_x[0]<=x+1420&&p.nominal_feet[1]>top+y-64&&p.nominal_feet[1]<top+y+760))scene(camera,false)
  }
@@ -298,20 +347,27 @@ const viewport=(()=>{
    }else if(t==='bee'){
     const frame=mini?0:Math.floor(time*13)%8
     c.drawImage(art['enemies/bee-fly.png'],frame%4*256,Math.floor(frame/4)*256,256,256,a-46.08,b-81,92.16,92.16)
+   }else if(area.id==='z05_room'&&p.profile==='golem'&&p.boss){
+    golemFx.map(c,art,p,mini,time*1000,level,left)
+   }else if(t==='red_golem'){
+    camelliaFx.map(c,art,p,mini,time*1000,level)
+   }else if(t==='boss'&&p.profile==='boss'){
+    kingFx.map(c,art,p,mini,time*1000,level)
    }else if(p.boss&&p.texture){
-    const img=art[p.texture],h=sunnyBosses[p.profile].height||img.height,w=img.width*h/img.height
-    c.drawImage(img,a-w/2,b-h/2-(t==='water_stag'?114:h/2),w,h)
-   }else if(t==='key'){
-    c.drawImage(art[p.texture],a-24,b-47,48,48)
+    const img=art[p.texture],h=p.art_height||sunnyBosses[p.profile].height||img.height,w=img.width*h/img.height
+    c.drawImage(img,a-w/2,b-h,w,h)
    }else if(t==='gate'){
-    c.drawImage(art[p.texture],...p.rect)
+    if(p.id==='west_arena_gate'||p.id==='east_arena_gate'){
+     const frame=mini?0:Math.floor(time*20)%48
+     c.drawImage(art[p.texture],frame%8*192,Math.floor(frame/8)*448,192,448,...p.rect)
+    }else c.drawImage(art[p.texture],...p.rect)
    }else if(isEnemy(p)){
     const scale=t==='hydrangea' ? .49 : t==='slime' ? .48 : .5*(p.scale||1)
     if(p.boss){
      c.save();c.translate(2*a,0);c.scale(-1,1)
      c.shadowColor='#ffbe36';c.shadowBlur=10
     }
-    c.drawImage(art['enemies/'+t+'-idle.png'],0,0,196,196,a-98*scale,b-(t==='hydrangea'?180:170)*scale,196*scale,196*scale)
+    c.drawImage(art['enemies/'+t+'-idle.png'],0,0,196,196,a-98*scale,artY(p)-(t==='hydrangea'?180:170)*scale,196*scale,196*scale)
     if(p.boss)c.restore()
    }else if(t==='wall'){
     const frame=p.destination?hits:p===wall&&hits?(hits===p.hits?2:1):0
@@ -324,10 +380,14 @@ const viewport=(()=>{
    else if(t==='trap'&&p.hazard_rect)c.drawImage(art[p.texture],...p.hazard_rect)
    else if(t==='trap')c.drawImage(art[p.texture],a-48,b-56,96,57)
    else if(t==='box'){
-    if(p.textures)c.drawImage(art[p.textures[0]],...(p.rect||[a-27,b-58,54,60]))
+    if(p.purpose==='supplies'){
+     c.drawImage(art[p.textures[p.openedAt?1:0]],...p.rect)
+     const age=performance.now()-p.openedAt
+     if(!mini&&p.openedAt&&age<1800)drawGains(c,p,age)
+    }else if(p.textures)c.drawImage(art[p.textures[0]],...(p.rect||[a-27,b-58,54,60]))
     else{
      c.save()
-     c.translate(a,b)
+     c.translate(a,artY(p))
      if(p.flip)c.scale(-1,1)
      c.shadowBlur=3;c.shadowColor='rgba(40,16,5,.40)';c.shadowOffsetY=2
      c.drawImage(art.box,0,0,128,128,-44.8,-85.4,89.6,89.6)
@@ -375,8 +435,8 @@ const viewport=(()=>{
    }
    if(!enabled('pins')||p.openedAt||p.demoStart&&p===selected){p.label=null;continue}
    const w=p.boss?(mini?136:78):mini?100:54,h=mini?68:34
-   const cx=clamp(a-w/2-6,overview.width-w-12)+w/2+6
-   let cy=b-(mini?126:96)-(t==='bear'?135:p.boss?34:0)
+   const cx=clamp(a+(p.pinOffset||0)-w/2-6,overview.width-w-12)+w/2+6
+   let cy=b-(mini?126:96)-(t==='bear'?135:t==='golem'?90:t==='red_golem'?106:t==='boss'?165:p.boss?34:0)
    const conflicts=()=>labels.some(([u,v])=>Math.abs(u-cx)<w+7&&Math.abs(v-cy)<h+6)
    while(conflicts())cy-=h+7
    if(cy<top+h/2+5){
@@ -385,7 +445,7 @@ const viewport=(()=>{
    }
    labels.push([cx,cy]);if(!mini)p.label=[cx,cy]
    c.lineWidth=mini?6:3;c.strokeStyle=color;c.fillStyle='#122523'
-   surface(c,[[a,b-(cy>b?0:t==='bear'?195:t==='jar'?p.solid_rect[3]:54)],[cx,cy]]);c.stroke()
+   surface(c,[[a,b-(cy>b?0:t==='bear'?195:t==='golem'?141:t==='red_golem'?154:t==='boss'?214:t==='jar'?p.solid_rect[3]:54)],[cx,cy]]);c.stroke()
    c.beginPath();c.roundRect(cx-w/2,cy-h/2,w,h,mini?20:10);c.fill();c.stroke()
    c.fillStyle=color;c.textAlign='center';c.textBaseline='middle'
    c.font='bold '+(mini?45:20)+'px Segoe UI, sans-serif';c.fillText(p.code,cx,cy)
@@ -398,18 +458,18 @@ const viewport=(()=>{
    const boss=sunnyBosses[p.profile]
    return boss.name+' · '+boss.hp[level]+' HP · '+boss.damage[level]+' sát thương · '+boss.note
   }
-  if(p.type==='key')return p.name+' · Dùng cùng hai mảnh còn lại để mở hầm bí mật ở Zone 08.'
+  if(p.requires_key||p.opened==='z08:door')return hits?'Đã mở hầm bí mật.':hasHydrangeaKey?'Đã có Chìa Khóa Cẩm Tú · Đánh cửa 1 lần.':'Cần Chìa Khóa Cẩm Tú từ Rương Vàng Golem ở Zone 05 trong lượt này.'
   if(p.type==='gate')return 'Đóng khi vào trận tại X = 1240, mở lại khi Vua Dâu gục.'
   if(p.type==='finish')return 'Mở Rương Boss rồi tương tác tại đây để hoàn thành hành trình.'
+  if(p.purpose==='supplies')return p.openedAt?p.gains.map(([,n,name])=>'+'+n+' '+name).join(' · '):'2 đòn · 1–3 bình máu và 10–15 phi tiêu'
   if(p.purpose==='heal')return p.hits+' đòn · Hồi 30% HP tối đa'
+  if(p.id==='z05:door')return hits===p.hits?'Vòm đã mở. Vào phòng bí mật để đấu Golem.':'Đánh vòm thêm '+(p.hits-hits)+' đòn để mở phòng bí mật.'
   if(p.rock_enemy)return level?'Dụ Golem ném đá vào vòm hoặc hạ Golem rồi đánh vòm '+p.fallback_hits+' lần.':'Đánh vòm '+p.hits+' lần để mở phòng bí mật.'
-  if(p.fragments)return 'Cần mảnh khóa '+p.fragments.join(', ')+' · Đánh cửa '+p.hits+' lần'
   if(p.type==='portal'&&entry.info.gameplay===sunnyGameplay){
    const guard=area.enemies.find(e=>e.id===p.defeated)
    const rule=guard&&!defeated.has(guard.id)?'Cần hạ '+pointName(entry.info,guard):p.used_shortcut?'Cần đi qua lối tắt trước':p.opened?'Cần phá cửa':''
    return (rule?rule+' · ':'')+p.target+' → ('+p.landing.join(', ')+')'
   }
-  if(p.id==='glass_collapse')return 'Kính sập · Báo trước 0,75 giây · 18 sát thương'
   if(p.id==='rolling_log'&&!p.waves)return 'Gỗ lăn · X = '+p.trigger_x.join('–')+' · Báo trước 0,75 giây · '+(level===2?18:12)+' sát thương'
   if(p.openedAt)return p.gains.map(([,n,name])=>'+'+n+' '+name).join(' · ')
   if(p.type==='flag')return 'Đi ngang cờ để lưu điểm. Khi hồi sinh hoặc được đưa về đây, hồi đầy HP và đặt lại 20 phi tiêu.'
@@ -444,7 +504,7 @@ const viewport=(()=>{
   Array.from($('stops').children).forEach((b,i)=>press(b,stops[i]===nearest))
   for(const b of $('list').children)press(b,b.point===selected)
   $('hint').textContent=selected?selected.id+'  ·  '+describe(selected):enabled('collision')?'Xanh ngọc · Sàn đặc     Vàng · Một chiều     Đỏ · '+(info.collisionNote||'Thùng, hũ đặc hoặc vùng đánh cửa'):'Chọn một điểm trên bản đồ hoặc trong danh sách để xem thông số.'
-  if(selected?.type==='portal'&&info.links?.[selected.id]){
+  if(selected?.type==='portal'&&info.links?.[selected.id]&&(selected.opened!=='z08:door'||hits)){
    const destination=info.links[selected.id]
    const index=entry.areas.findIndex(a=>a.id===selected.target)
    $('hint').append('  ',button(selected.name,()=>{
@@ -455,8 +515,8 @@ const viewport=(()=>{
   if(selected&&isEnemy(selected)&&!selected.boss){
    $('hint').append('  ',button('Đánh thử',()=>hitEnemy(selected)))
   }
-  const targets=visible.filter(p=>(p.boss||p.requires_defeats||(p.type==='jar'||p.routeReward)&&p===selected)&&p.x>=x&&p.x<=x+1280&&(!info.upperStops||p.y>=top+y&&p.y<=top+y+720))
-  const target=targets.includes(selected)?selected:targets.sort((a,b)=>Math.abs(a.x-x-640)-Math.abs(b.x-x-640))[0]
+  const targets=visible.filter(p=>(p.boss||p.requires_defeats||p.requires_key||p.purpose==='supplies'||(p.type==='jar'||p.routeReward)&&p===selected)&&p.x>=x&&p.x<=x+1280&&(!info.upperStops||p.y>=top+y&&p.y<=top+y+720))
+  const target=selected?.opened==='z08:door'?wall:targets.includes(selected)?selected:targets.sort((a,b)=>Math.abs(a.x-x-640)-Math.abs(b.x-x-640))[0]
   if(active!==target){active=target;showTrial(target)}
   for(const b of $('guardTargets').querySelectorAll('button'))press(b,b.point===target)
   scene(camera,false)
@@ -483,6 +543,22 @@ const viewport=(()=>{
   const bar=$('trial')
   bar.hidden=!target
   if(!target)return
+  if(target.purpose==='supplies'){
+   bar.replaceChildren(target.name)
+   if(target.openedAt){
+    bar.append(describe(target),button('Thử lại',()=>{target.openedAt=0;target.strikes=0;refresh()}))
+   }else{
+    bar.append(button('Đánh thùng · '+(target.strikes||0)+'/'+target.hits,()=>{
+     target.strikes=(target.strikes||0)+1
+     if(target.strikes===target.hits){
+      target.gains=[[art.jarPotion,1+Math.floor(Math.random()*3),'bình máu'],[art.jarDart,10+Math.floor(Math.random()*6),'phi tiêu']]
+      target.openedAt=performance.now()
+     }
+     selected=target;refresh()
+    }))
+   }
+   return
+  }
   if(target.type==='jar'){
    bar.replaceChildren(target.name)
    if(target.openedAt){
@@ -501,6 +577,28 @@ const viewport=(()=>{
   if(boss)target=points.find(p=>p.type==='chest'&&p.requires_defeats?.includes(boss.id))
   const ids=guardIds(target,area,level)
   bar.replaceChildren(boss?boss.name:target.name)
+  if(boss?.profile==='boss'&&boss.fallenAt==null){
+   for(const index of [2,3,4])bar.append(button(kingFx.clips[index][0],()=>{
+    boss.fxKey=index;boss.fxStart=performance.now();x=boss.x-640;draw()
+   }))
+  }
+  if(boss?.profile==='red_golem'&&boss.fallenAt==null){
+   const range=document.createElement('select')
+   range.setAttribute('aria-label','Khoảng cách đến Hoshi khi giậm đất hoặc húc vai')
+   for(const distance of [165,320,500])range.add(new Option('Hoshi · '+distance+' px',distance))
+   range.value='320';bar.append(range)
+   for(const clip of camelliaFx.attacks.slice(0,level+1)){
+    bar.append(button(clip[0],()=>{
+     boss.fxTiming=camelliaFx.timing(clip,level,+range.value)
+     boss.fxKey=clip[1];boss.fxStart=performance.now();draw()
+    }))
+   }
+  }
+  if(area.id==='z05_room'&&boss?.profile==='golem'){
+   for(const [name,key] of golemFx.clips.slice(2,4)){
+    bar.append(button(name,()=>{boss.fxKey=key;boss.fxStart=performance.now();boss.exited=new Set();draw()}))
+   }
+  }
   if(boss&&boss.kind==='bear'&&boss.fallenAt==null){
    if(level){
     for(const [key,label] of [['near','Áp sát'],['far','Ở xa'],['approach','Chạy tới']]){
@@ -517,7 +615,7 @@ const viewport=(()=>{
    const foe=points.find(p=>p.id===id)
    const bear=foe.kind==='bear'
    const b=button((defeated.has(id)?'✓ ':'Hạ ')+(bear?'':foe.code+' · ')+guardName(foe,entry.info),()=>{
-    if(bear){
+    if(bear||foe.kind==='red_golem'||foe.kind==='boss'){
      foe.fallenAt=performance.now()
      selected=foe;x=foe.x-640;refresh()
      return
@@ -532,6 +630,10 @@ const viewport=(()=>{
     const link=document.createElement('a')
     link.href='#bestiary/bear';link.textContent='Xem chiêu + FX →'
     bar.append(link)
+   }else if(foe.profile==='golem'||foe.profile==='red_golem'||foe.profile==='boss'){
+    const link=document.createElement('a')
+    link.href='#bestiary/'+foe.profile;link.textContent='Xem hoạt ảnh và FX →'
+    bar.append(link)
    }
   }
   if(target.type==='wall'){
@@ -539,15 +641,16 @@ const viewport=(()=>{
     const strike=button('Đánh cửa · '+hits+'/'+target.hits,()=>{
      hits++;selected=target;refresh()
     })
-    strike.disabled=locked(target);bar.append(strike)
+    strike.disabled=locked(target)||!!target.requires_key&&!hasHydrangeaKey;bar.append(strike)
+    if(target.requires_key&&!hasHydrangeaKey)bar.append(button('Lấy chìa ở Zone 05 →',()=>{location.hash='dalat/sunny/05-nha-kinh-phap/z05_room'}))
    }else{
     const portal=area.portals.find(p=>p.opened===target.id)
     const index=entry.areas.findIndex(a=>a.id===portal.target)
-    bar.append(button(target.destination?'Vào hang →':'Vào kho →',()=>$('areas').children[index].click()))
+    bar.append(button(target.requires_key?'Vào hầm bí mật →':target.id==='z05:door'?'Vào phòng bí mật →':target.destination?'Vào hang →':'Vào kho →',()=>$('areas').children[index].click()))
    }
   }else if(!boss){
    let repeat
-   if(target.amber_honey_chance){
+   if(target.amber_honey_chance||target.run_key==='hydrangea-key'||target.profile==='red_golem'){
     const label=document.createElement('label')
     repeat=document.createElement('input');repeat.type='checkbox'
     label.append(repeat,' Đã nhận thưởng bí mật');bar.append(label)
@@ -556,7 +659,8 @@ const viewport=(()=>{
    const open=button('Mở rương',()=>{
     if(locked(target)||performance.now()-target.release<800||target.openedAt)return
     target.repeat=!!repeat?.checked
-    if(!target.routeReward)target.gains=rewardFor(target,target.repeat)
+    if(target.run_key==='hydrangea-key')hasHydrangeaKey=true
+    if(!target.routeReward||target.id==='boss'||target.coin_range||target.profile==='golem'||target.profile==='red_golem')target.gains=rewardFor(target,target.repeat)
     target.openedAt=performance.now();selected=target;refresh()
    })
    open.disabled=locked(target)||!!target.openedAt||performance.now()-target.release<800
@@ -568,9 +672,11 @@ const viewport=(()=>{
     defeated.delete(id)
     reactions.delete(points.find(p=>p.id===id))
    }
+   if(target.run_key==='hydrangea-key')hasHydrangeaKey=false
    if(target.type==='wall')hits=0
    else{target.release=ids.length?Infinity:-Infinity;target.openedAt=0;target.lockedAt=performance.now()}
-   for(const p of points)if(p.kind==='bear'){delete p.fallenAt;p.start=performance.now()}
+   for(const p of points)if(p.kind==='red_golem'||p.kind==='boss'){delete p.fallenAt;delete p.fxKey;delete p.fxTiming;delete p.fxStart}
+  for(const p of points)if(p.kind==='bear'){delete p.fallenAt;p.start=performance.now()}
    selected=boss||points.find(p=>p.boss&&ids.includes(p.id))||target;refresh()
   }))
  }
@@ -585,11 +691,11 @@ const viewport=(()=>{
    counts[prefix]=(counts[prefix]||0)+1
    p.code=prefix+counts[prefix]
   }
-  visible=current.filter(p=>!defeated.has(p.id)&&!((p.style==='golden'||p.style==='boss')&&locked(p))&&!(p.type==='gate'&&defeated.has('z09:dalat_strawberry_king'))&&(isEnemy(p)?enabled('foes'):!['chest','box','jar','key'].includes(p.type)||enabled('items')))
+  visible=current.filter(p=>!defeated.has(p.id)&&!((p.style==='golden'||p.style==='boss')&&locked(p))&&!(p.type==='gate'&&defeated.has('z09:dalat_strawberry_king'))&&(isEnemy(p)?enabled('foes'):!['chest','box','jar'].includes(p.type)||enabled('items')))
   if(!visible.includes(selected))selected=null
   const targets=$('guardTargets')
   targets.replaceChildren(entry.info.gameplay?'Thử tương tác':'Nhóm canh')
-  for(const p of visible.filter(p=>p.type==='jar'||p.boss||p.requires_defeats)){
+  for(const p of visible.filter(p=>p.type==='jar'||p.purpose==='supplies'||p.boss||p.requires_defeats||p.requires_key)){
    const link=button(p.code+' · '+p.name,()=>focus(p))
    link.point=p;targets.append(link)
   }
@@ -652,8 +758,9 @@ const viewport=(()=>{
    }
    points.sort((a,b)=>a.x-b.x)
   }
-  wall=points.find(p=>p.type==='wall'&&p.requires_defeats&&allowed(p,level))
+  wall=points.find(p=>p.type==='wall'&&(p.requires_defeats||p.requires_key)&&allowed(p,level))
   for(const p of points)if(p.type==='jar'){p.openedAt=0;p.demoStart=0}
+  for(const p of points)if(p.purpose==='supplies'){p.openedAt=0;p.strikes=0}
   for(const p of points)if(p.type==='chest'){
    p.lockedAt=performance.now();p.release=guardIds(p,area,level).length?Infinity:-Infinity;p.openedAt=0
   }
@@ -661,29 +768,57 @@ const viewport=(()=>{
    const files={}
    function include(file){if(file)files[file]=entry.path+file}
    include(info.background);include(info.plate);include(info.easyPlate)
-   if(area.id==='z06')for(const file of ['wheel','spray','ledge'])include('scenery/'+file+'.png')
+   if(area.chests.some(p=>p.profile==='golem'))files.crystalHydrangea=golemDrops+'crystal-hydrangea-128.png'
+   if(area.id==='z05_room'){
+    files.hydrangeaKey=golemDrops+'hydrangea-key-128.png'
+    include(golemFx.sheet)
+    for(const key of [golemFx.slam,golemFx.rock])include('bosses/'+key+'.png')
+   }
+   if(area.id==='z06'){
+    include('background/datanla-watercolor-v2.png');include('background/extension.png')
+    for(const file of ['wheel','spray','ledge'])include('scenery/'+file+'.png')
+   }
+   if(area.id==='z09'){
+    files.kingSlime=kingFx.slime()
+    files.kingEffects=entry.path+'bosses/'+kingFx.effects
+    files.kingMagic=entry.path+'bosses/'+kingFx.magic
+    for(const index of [0,2,3,4,6])include(kingFx.file(index))
+    include(kingFx.fragment);include(kingFx.crown)
+   }
+   if(area.id==='z06_cave'){
+    include(camelliaFx.mask)
+    files.camelliaRun=characterArt.hoshi.sprites.run.src
+    files.camelliaIdle=characterArt.hoshi.sprites.idle.src
+    include(camelliaFx.sheet);include(camelliaFx.fragment);include('drops/flower-stone-core-128.png')
+    include('bosses/camellia-death.png')
+    for(const [,key] of camelliaFx.attacks)include('bosses/'+key+'.png')
+   }
    for(const trap of area.traps)if(trap.baked_intact)include(trap.warning)
    for(const log of area.moving||[])include(log.texture)
    for(const p of [...area.parallax,...area.props,...points])include(p.texture||p.textures?.[0])
-   for(const p of area.objects)if(p.requires_defeats)p.textures.forEach(include)
+   for(const p of area.objects)if(p.requires_defeats||p.requires_key||p.purpose==='supplies')p.textures.forEach(include)
    for(const p of area.enemies){
     if(p.profile&&p.texture)continue
     if(p.kind==='bear'){
      Object.assign(files,honeyBear.mapFiles)
+    }else if(p.kind==='hydrangea'){
+     files['enemies/hydrangea-idle.png']=bestiary.hydrangeaBase+'hydrangea-idle.png'
     }else include(p.kind==='bee'?'enemies/bee-fly.png':'enemies/'+p.kind+'-idle.png')
     if(!p.boss){
      for(const {path} of Object.values(bestiary.reactions[p.kind])){
-      files[path]=area.id==='z04'&&p.kind==='hydrangea'?entry.path+'enemies/'+path.split('/').at(-1):path
+      files[path]=path
      }
     }
    }
    if(area.surfaces.some(s=>s.id==='pine_slope'))for(const name of ['pine-hill-refer-soil','pine-hill-refer-shoulder','pine-hill-refer-grass','pine-cliff-refer-edge'])include('tileset/'+name+'.png')
    if(entry.info.kit.length){
     if(entry.info.kit.includes(7))files.box='shared/items/'+commonBoxAtlas+'.png'
-    if(area.objects.some(p=>p.kind==='jar')){
-     files.jars='shared/items/honey_jars_6f_128.png'
+    if(area.objects.some(p=>p.kind==='jar'||p.purpose==='supplies')){
      files.jarPotion='shared/items/Healing-Items-Atlas-128.png'
      files.jarDart='shared/items/shuriken-128x128.png'
+    }
+    if(area.objects.some(p=>p.kind==='jar')){
+     files.jars='shared/items/honey_jars_6f_128.png'
      for(const key of ['idle','run','jump','combo'])files[key]=characterArt.hoshi.sprites[key].src
     }
     files.coin='shared/items/coin-star.png'
@@ -706,8 +841,16 @@ const viewport=(()=>{
     try{await img.decode()}catch{if(token===version)throw Error('Không tải được '+src)}
    }))
    if(token!==version)return
+   if(area.id==='z06_cave'){
+    for(const clip of camelliaFx.clips){
+     const file='bosses/'+clip[1]+'.png'
+     if(images[file])images[file]=camelliaFx.cut(images[file],images[camelliaFx.mask],clip)
+    }
+    delete images[camelliaFx.mask]
+   }
    art=images;ready=true
   }
+  for(const p of points)if(p.kind==='red_golem'||p.kind==='boss'){delete p.fallenAt;delete p.fxKey;delete p.fxTiming;delete p.fxStart}
   for(const p of points)if(p.kind==='bear'){delete p.fallenAt;p.start=performance.now();p.scenario='near';p.low=false}
   backdrop();refresh()
   if(area.chests.length||area.moving?.length||area.enemies.some(p=>p.kind==='bee'))timer=setInterval(animate,50)

@@ -1,0 +1,60 @@
+{
+  "status": "draft, dimensions and contact points not yet verified together",
+  "art_source": "host_image",
+  "scale": 0.5,
+  "items": [
+    {
+      "id": "post",
+      "file": "post-160x400.png",
+      "canvas_px": [
+        160,
+        400
+      ],
+      "anchor_source_px_approx": [
+        80,
+        396
+      ],
+      "display_size_world": [
+        80.0,
+        200.0
+      ]
+    },
+    {
+      "id": "brace",
+      "file": "brace-320x320.png",
+      "canvas_px": [
+        320,
+        320
+      ],
+      "anchor_source_px_approx": [
+        160,
+        316
+      ],
+      "display_size_world": [
+        160.0,
+        160.0
+      ]
+    },
+    {
+      "id": "fence",
+      "file": "../../zone-2/art/pine_hill02/fence-480x160.png",
+      "canvas_px": [
+        480,
+        160
+      ],
+      "anchor_source_px_approx": [
+        240,
+        156
+      ],
+      "display_size_world": [
+        240.0,
+        80.0
+      ]
+    }
+  ],
+  "limitations": [
+    "poses and join points are approximate",
+    "fence is a complete span, not freely repeating",
+    "no collision"
+  ]
+}

@@ -31,22 +31,6 @@ registry["dalat/sunny/06-thac-datanla"].areas = [
         ]
       },
       {
-        "feet": [8702,475],
-        "id": "z06:water_stag:reward",
-        "requires_defeats": [
-          "z06:water_stag"
-        ],
-        "levels": [
-          "easy",
-          "medium",
-          "hard"
-        ],
-        "routeReward": true,
-        "style": "golden",
-        "rarity": "rare",
-        "label": "Rương Vàng · Hiếm"
-      },
-      {
         "feet": [5990,211],
         "id": "z06:bough_chest",
         "levels": [
@@ -59,6 +43,30 @@ registry["dalat/sunny/06-thac-datanla"].areas = [
         "style": "universal",
         "rarity": "common",
         "label": "Rương chung · Cành cao"
+      },
+      {
+        "feet": [8840,475],
+        "id": "z06:grove_chest",
+        "style": "universal",
+        "rarity": "common",
+        "label": "Rương chung · Sân đèn đá",
+        "requires_defeats": [
+          "z06:grove_slime",
+          "z06:grove_flower"
+        ]
+      },
+      {
+        "feet": [9120,212],
+        "id": "z06:grove_bough_chest",
+        "levels": [
+          "hard"
+        ],
+        "style": "universal",
+        "rarity": "common",
+        "label": "Rương chung · Cành thông cuối thác",
+        "requires_defeats": [
+          "z06:grove_bough_scout"
+        ]
       }
     ],
     "enemies": [
@@ -183,21 +191,6 @@ registry["dalat/sunny/06-thac-datanla"].areas = [
         "patrol": 52
       },
       {
-        "adventure": true,
-        "feet": [8702,475],
-        "id": "z06:water_stag",
-        "kind": "water_stag",
-        "levels": [
-          "easy",
-          "medium",
-          "hard"
-        ],
-        "patrol": 430,
-        "boss": true,
-        "profile": "water_stag",
-        "texture": "bosses/stag.png"
-      },
-      {
         "feet": [6110,135],
         "id": "z06:bough_bee",
         "kind": "bee",
@@ -205,6 +198,38 @@ registry["dalat/sunny/06-thac-datanla"].areas = [
           "hard"
         ],
         "patrol": 25
+      },
+      {
+        "feet": [8400,475],
+        "id": "z06:grove_slime",
+        "kind": "slime",
+        "levels": [
+          "easy",
+          "medium",
+          "hard"
+        ],
+        "patrol": 68
+      },
+      {
+        "adventure": true,
+        "feet": [8640,475],
+        "id": "z06:grove_flower",
+        "kind": "hydrangea",
+        "levels": [
+          "medium",
+          "hard"
+        ],
+        "patrol": 0
+      },
+      {
+        "adventure": true,
+        "feet": [8965,212],
+        "id": "z06:grove_bough_scout",
+        "kind": "squirrel",
+        "levels": [
+          "hard"
+        ],
+        "patrol": 40
       }
     ],
     "id": "z06",
@@ -264,7 +289,6 @@ registry["dalat/sunny/06-thac-datanla"].areas = [
       {
         "at": [9360,479],
         "auto": true,
-        "defeated": "z06:water_stag",
         "id": "main_6",
         "landing": [48,987],
         "target": "z07"
@@ -605,18 +629,6 @@ registry["dalat/sunny/06-thac-datanla"].areas = [
         652,
         250
       ]
-    ],
-    "marks": [
-      {
-        "kind": "key",
-        "id": "key_6",
-        "feet": [2909,378],
-        "levels": [
-          "hard"
-        ],
-        "texture": "items/key-fragment-24.png",
-        "label": "Mảnh khóa 6"
-      }
     ]
   },
   {
@@ -704,7 +716,7 @@ registry["dalat/sunny/06-thac-datanla"].areas = [
         "patrol": 240,
         "boss": true,
         "profile": "red_golem",
-        "texture": "bosses/red-golem-review-pose-28.png"
+        "texture": "bosses/camellia-idle.png"
       }
     ],
     "id": "z06_cave",

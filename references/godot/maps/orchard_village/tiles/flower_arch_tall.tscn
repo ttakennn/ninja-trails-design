@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ce6oeu8e4tlhq"]
+
+[ext_resource type="Texture2D" uid="uid://c2nax8bltvb81" path="res://maps/orchard_village/tiles/items/arches/flower_arch_tall.png" id="1_0t75r"]
+
+[node name="Sprite2D" type="Sprite2D" unique_id=1848007555]
+position = Vector2(107.5, 119)
+scale = Vector2(0.534632, 0.55925924)
+texture = ExtResource("1_0t75r")

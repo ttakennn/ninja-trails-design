@@ -1,0 +1,269 @@
+#soundPreview{display:flex;align-items:center;gap:8px}
+#settingsEffects{display:grid;grid-template-columns:1fr auto;gap:8px 16px;font-size:13px}
+#settingsEffects .traitTools,#settingsEffects button,#settingsEffects label{display:flex;align-items:center;gap:8px}
+#settingsEffects .traitTools{flex-wrap:wrap}
+#settingsEffects strong{width:88px;color:var(--muted)}
+#settingsEffects button{padding:7px 11px}
+#settingsEffects button::before{flex-shrink:0}
+#settingsEffects .settingsFxTools{grid-area:1/2/3/3;display:grid;gap:8px;justify-items:end;align-items:center}
+#settingsEffects label{cursor:pointer}
+#settingsHideUI{width:16px;height:16px;margin:0;accent-color:var(--mint);cursor:pointer}
+#settingsIntro,#volumeFx,#languageFx,#settingsActionFx{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;border-top:1px solid var(--line);padding-top:10px}
+.volumeGroups{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.volumeGroups .seg{flex-wrap:wrap}
+#volumeFx .settingsFxTools,#languageFx .settingsFxTools,#settingsActionFx .settingsFxTools{justify-items:stretch}
+#volumeFx button,#languageFx button,#settingsActionFx button{justify-content:center}
+#volumeFx .traitTools button,#languageFx .traitTools button,#settingsActionFx .traitTools button{padding:7px 9px}
+#settingsActionFx .settingsFxTools{grid-row:1/4;align-content:center}
+#settingsActionHint{grid-column:1/-1;color:var(--amber)}
+#settingsIntro .traitTools{display:grid;grid-template-columns:88px repeat(5,minmax(0,1fr))}
+#settingsIntro button{justify-content:center;padding:7px 5px;line-height:1.25;height:100%}
+#settingsIntro .settingsFxTools{justify-items:stretch}
+#settingsIntro .settingsFxTools button{padding-inline:11px}
+#settingsIntro button:disabled,#volumeReplay:disabled,#languageReplay:disabled{opacity:.45;cursor:default}
+#settingsReplay,#volumeReplay,#languageReplay{color:var(--amber)}
+@media(max-width:1080px){
+ #settingsIntro .traitTools{grid-template-columns:88px repeat(3,minmax(0,1fr))}
+ #settingsIntro strong{grid-row:span 2}
+}
+@media(max-width:780px){
+ #settingsEffects,#settingsIntro,#volumeFx,#languageFx,#settingsActionFx{grid-template-columns:minmax(0,1fr)}
+ #settingsEffects .settingsFxTools{grid-area:auto;display:flex;justify-content:space-between}
+ #volumeFx .settingsFxTools,#languageFx .settingsFxTools,#settingsActionFx .settingsFxTools{flex-wrap:wrap}
+ .volumeGroups .seg{display:grid;grid-template-columns:1fr 1fr;flex:1 1 260px}
+}
+@media(max-width:560px){
+ #settingsEffects .traitTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #settingsEffects strong{grid-column:1/-1}
+ #settingsIntro strong{grid-row:auto}
+ #settingsEffects button{padding:7px;font-size:12px}
+}
+#screenScene .gameSettings{
+ --ink:#192343;
+ left:150px;top:70px;width:980px;height:610px;color:var(--ink);
+ isolation:isolate;filter:drop-shadow(0 10px 13px #130c2c80);transform-origin:center;
+}
+/* Keep the metal corners and cloud motifs at their native proportions. */
+.gameSettings::before{
+ content:'';position:absolute;inset:-32px -43px -34px;z-index:-1;pointer-events:none;
+ border:1px solid transparent;
+ border-image:url('../shared/gameplay/ninja_profile/panel-background.png') 246 310 fill / 150px 189px;
+ clip-path:inset(32px 43px 34px round 38px);
+}
+#screenScene .gameSettings.panelIn{animation:profileIntroPanel .3s .1s ease-out both}
+.gameSettings.titleIn h2{animation:profileIntroTitle .25s .25s ease-out both}
+.gameSettings.titleSweep h2::after{
+ content:'';position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(110deg,transparent 40%,#ffcd553d 47%,#fff4b6bd 50%,#ffd15a42 53%,transparent 60%) 100% 0/300% 100%;
+ mask:var(--plate) center/100% var(--plateHeight) no-repeat;
+ animation:profileIntroSweep .25s .35s linear reverse both;
+}
+.gameSettings.titleStars h2 span::before,.gameSettings.titleStars h2 span::after{
+ content:'';position:absolute;top:50%;width:36px;height:36px;margin:-18px;pointer-events:none;
+ background:radial-gradient(closest-side,white 30%,#fff6ac 68%,#ffc43b);
+ clip-path:polygon(50% 0,59% 40%,100% 50%,59% 60%,50% 100%,41% 60%,0 50%,41% 40%);
+ animation:menuSpark 4.8s .62s ease-in-out infinite both;
+}
+.gameSettings.titleStars h2 span::before{left:7.6%}
+.gameSettings.titleStars h2 span::after{left:92.4%;animation-delay:3.02s}
+.gameSettings.rowsIn .volumeRow{animation:profileIntroRise .21s .4s ease-out both}
+.gameSettings.rowsIn [data-channel=music]{animation-delay:.47s}
+.gameSettings.rowsIn [data-channel=effects]{animation-delay:.54s}
+.gameSettings.languageIn .settingsLanguage{animation:profileIntroRise .25s .6s ease-out both}
+.gameSettings.actionsIn .settingsActions{animation:profileIntroRise .2s .75s ease-out both}
+#screenScene .gameSettings *{position:static;transform-origin:center}
+#screenScene .gameSettings h2{
+ --plate:url('../shared/gameplay/ninja_profile/btn_journey_title.png');--plateHeight:186px;
+ position:absolute;left:0;right:0;top:-39px;margin:auto;width:496px;height:92px;
+ display:flex;align-items:center;justify-content:center;
+ background:var(--plate) center/100% var(--plateHeight) no-repeat;
+ color:#ffefac;font:700 40px/1 DepartureViet,monospace;letter-spacing:2px;
+ paint-order:stroke fill;-webkit-text-stroke:4px #081632;text-shadow:0 3px #071537;
+ filter:drop-shadow(0 5px 3px #57210466);
+}
+#screenScene .gameSettings .settingsClose{
+ position:absolute;right:-4px;top:-10px;width:66px;height:66px;
+ background:url('../shared/gameplay/guide_journey/close-x.png') center/47% auto no-repeat,
+  url('../shared/gameplay/guide_journey/button-close-red.png') center/contain no-repeat;
+ filter:drop-shadow(0 4px 3px #52190466);
+}
+#screenScene .gameSettings button{transition:transform .1s,filter .14s}
+#screenScene .gameSettings button:hover{filter:brightness(1.12) drop-shadow(0 2px 4px #df851277);transform:translateY(-2px)}
+#screenScene .gameSettings button:active{transform:translateY(2px) scale(.97)}
+#screenScene .gameSettings :is(button,input):focus-visible{outline:4px solid #055faf;outline-offset:3px}
+.settingsBody{padding:79px 84px 0;font-size:26px;font-weight:700;letter-spacing:-.6px}
+.volumeRow,.settingsLanguage{display:grid;grid-template-columns:54px 216px 1fr 80px;align-items:center;gap:14px;height:78px}
+.volumeRow label{cursor:pointer}
+.volumeRow output{text-align:right;font-size:26px;font-variant-numeric:tabular-nums}
+.volumeRow[data-channel=master]{--icon:url('../shared/gameplay/settings/icon_volume_high.png');--fill:url('../shared/gameplay/settings/bar_fill_energy.png')}
+.volumeRow[data-channel=music]{--icon:url('../shared/gameplay/settings/icon_music.png');--fill:url('../shared/gameplay/settings/bar_fill_xp.png')}
+.volumeRow[data-channel=effects]{--icon:url('../shared/gameplay/settings/icon_lightning.png');--fill:url('../shared/gameplay/settings/bar_fill_stamina.png')}
+#screenScene .gameSettings .volumeMute{width:54px;height:58px;background:var(--icon) center/contain no-repeat}
+#screenScene .gameSettings .volumeMute[aria-pressed=true]{--icon:url('../shared/gameplay/settings/icon_mute.png')}
+#screenScene .gameSettings .volumeTrack{
+ position:relative;height:64px;--knob:calc(22px + (100% - 44px) * var(--volume));
+ background:url('../shared/gameplay/settings/bar_track.png') center/100% 36px no-repeat;
+}
+#screenScene .gameSettings .volumeTrack>*{position:absolute;inset:0}
+.volumeFill{background:var(--fill) center/100% 36px no-repeat;clip-path:inset(0 calc(100% - var(--knob)) 0 0)}
+#screenScene .gameSettings .volumeThumb{
+ left:var(--knob);top:10px;width:44px;height:44px;transform:translateX(-50%);border-radius:50%;
+ background:url('../shared/gameplay/ninja_profile/icon_star.png') center/70% no-repeat,linear-gradient(#fff,#ffe6a0);
+ border:3px solid #542606;box-shadow:inset 0 0 0 3px #ffbd23,0 3px 4px #170e3766;transition:filter .15s,scale .12s;
+}
+.volumeRow[data-channel=master]{--light:#ffbf21;--accent:#9f5103;--twinkle:0s}
+.volumeRow[data-channel=music]{--light:#45deff;--accent:#0069ae;--twinkle:1.2s}
+.volumeRow[data-channel=effects]{--light:#acff51;--accent:#337410;--twinkle:2.4s}
+.knobIdle .volumeRow:not(.demoHover):has(.volumeMute[aria-pressed=false]) .volumeTrack:not(:hover,:has(:focus-visible)) .volumeThumb::after,
+.volumeSpark{
+ content:'';position:absolute;right:-5px;top:-6px;width:19px;height:19px;pointer-events:none;
+ background:radial-gradient(closest-side,white 35%,#fff8b3 62%,var(--light));
+ clip-path:polygon(50% 0,60% 39%,100% 50%,60% 61%,50% 100%,40% 61%,0 50%,40% 39%);
+}
+.knobIdle .volumeThumb::after{animation:menuSpark 3.6s var(--twinkle) ease-in-out infinite both}
+.knobHover :is(.demoHover,.volumeTrack:is(:hover,:has(:focus-visible))) .volumeThumb{scale:1.1}
+.knobHalo :is(.demoHover,.volumeTrack:is(:hover,:has(:focus-visible))) .volumeThumb{filter:brightness(1.1) drop-shadow(0 0 7px var(--light))}
+.knobDrag :is(.demoDrag,.volumeTrack:has(input:active)) .volumeThumb{scale:1.15}
+.barGlow :is(.demoDrag,.volumeTrack:has(input:active)) .volumeFill{filter:brightness(1.18) saturate(1.15)}
+.levelColor .volumeRow:is(.demoDrag,:has(input:is(:active,:focus-visible))) output{color:var(--accent)}
+.iconMove .volumeRow:is(.demoDrag,:has(input:active)) .volumeMute{animation:volumeRock .36s ease-in-out infinite}
+@keyframes volumeRock{0%,100%{rotate:0deg}25%{rotate:-8deg;scale:1.08}75%{rotate:6deg}}
+#screenScene .gameSettings .volumeWake{
+ left:var(--knob);top:19px;width:76px;height:26px;transform:translateX(-50%);
+ background:radial-gradient(ellipse closest-side,#fffef3,var(--light) 40%,transparent);opacity:0;pointer-events:none;
+}
+#screenScene .barTrail :is(.demoDrag,.volumeTrack:has(input:active)) .volumeWake{opacity:.86;transition:left .1s ease-out}
+#screenScene .gameSettings .volumeSweep{
+ position:absolute;inset:19px 5px;border-radius:20px;pointer-events:none;
+ background:linear-gradient(112deg,transparent 42%,#ffffffe0 50%,transparent 58%) 100% 0/280% 100%;
+}
+#screenScene .gameSettings .volumeTrack :is(.volumeParticle,.volumeSpark){
+ left:calc(22px + (100% - 44px) * var(--origin));top:50%;right:auto;bottom:auto;
+ pointer-events:none;filter:hue-rotate(var(--hue,0deg)) drop-shadow(0 0 3px var(--light));
+}
+.volumeParticle{width:19px;height:19px;background:var(--icon) center/contain no-repeat}
+[data-channel=master] .volumeParticle{background:none;border:3px solid var(--light);border-radius:50%}
+[data-channel=music] .volumeParticle{--hue:155deg}
+[data-channel=effects] .volumeParticle{--hue:50deg}
+.gameSettings.muteGray .volumeRow:has(.volumeMute[aria-pressed=true]) :is(.volumeMute,.volumeTrack){filter:grayscale(.85);opacity:.74}
+.gameSettings.masterDim:has([data-channel=master] .volumeMute[aria-pressed=true]) .volumeRow:not([data-channel=master]){
+ filter:saturate(.45) opacity(.65);
+}
+#screenScene .gameSettings input[type=range]{appearance:none;width:100%;height:100%;margin:0;padding:0;background:none;cursor:grab;touch-action:pan-y}
+#screenScene .gameSettings input[type=range]:active{cursor:grabbing}
+.volumeTrack input::-webkit-slider-thumb{appearance:none;background:transparent;width:44px;height:44px}
+.volumeTrack input::-moz-range-thumb{border:none;background:transparent;width:44px;height:44px}
+.volumeTrack input::-moz-range-track{background:none}
+#screenScene .gameSettings .settingsDivider{
+ position:relative;display:grid;place-items:center;height:30px;margin:7px 0 10px;
+ background:linear-gradient(90deg,transparent,#bd692f 46%,transparent 48% 52%,#bd692f 54%,transparent) center/100% 2px no-repeat;
+}
+.settingsDivider span{width:24px;height:24px;background:url('../shared/gameplay/ninja_profile/icon_star.png') center/contain no-repeat}
+.gameSettings.starPulse .settingsDivider span{animation:profileIntroStar 3.2s .55s ease-in-out infinite both}
+.gameSettings.lineIn .settingsDivider::before,.gameSettings.lineIn .settingsDivider::after{
+ content:'';position:absolute;top:13px;width:47%;height:4px;pointer-events:none;
+ background:linear-gradient(90deg,transparent 36%,#ffd54f 46%,#fffcd4 50%,#ffd54f 54%,transparent 64%) 0 0/300% 100%;
+ filter:drop-shadow(0 0 5px #ffbe28);animation:profileIntroSweep .36s .56s ease-out both;
+}
+.gameSettings.lineIn .settingsDivider::before{left:0}
+.gameSettings.lineIn .settingsDivider::after{right:0;animation-direction:reverse;animation-timing-function:ease-in}
+.settingsLanguage{grid-template-columns:278px 1fr 1fr;gap:20px}
+#languageTitle{display:flex;align-items:center;gap:14px}
+#languageTitle::before{content:'';width:54px;height:54px;background:url('../shared/gameplay/settings/icon_globe.png') center/contain no-repeat}
+#screenScene .settingsLanguage button{
+ position:relative;
+ display:flex;align-items:center;justify-content:center;gap:10px;height:64px;font-size:24px;
+ border-radius:13px;border:3px solid #a65d26;color:#633510;background:linear-gradient(#fffdf1,#ffe7b2);
+ box-shadow:inset 0 0 0 3px #fffbde,0 3px #aa612c;
+}
+#screenScene .settingsLanguage button[aria-pressed=true]{
+ color:white;border-color:#091f4c;background:linear-gradient(#2862a9,#123f85 46%,#0b2c6e);text-shadow:0 2px #061c47;
+ box-shadow:inset 0 0 0 3px #80d9ff,0 3px #0d3873;
+}
+.settingsLanguage button[aria-pressed=true]::before{content:'';width:32px;height:32px;background:url('../shared/gameplay/settings/icon_check.png') center/contain no-repeat}
+#screenScene .gameSettings .settingsLanguage button:enabled:is(:hover,:focus-visible,:active,.demoHover,.demoPressed){
+ transform:var(--langLift,none);filter:var(--langGlow,none);
+}
+.langLift .settingsLanguage button:is(:hover,:focus-visible,.demoHover){--langLift:translateY(-3px) scale(1.025)}
+.langGlow .settingsLanguage button:is(:hover,:focus-visible,.demoHover){--langGlow:brightness(1.14) drop-shadow(0 2px 6px #f29718a6)}
+#screenScene .gameSettings.langPress .settingsLanguage button:enabled:is(:active,.demoPressed){transform:translateY(2px) scale(.96)}
+.langRim .settingsLanguage button[aria-pressed=true]{animation:languageRim 3s ease-in-out infinite}
+.languagePicking.langGlobe #languageTitle::before{animation:languageGlobe .45s ease-out}
+.languagePicking.langBounce .settingsLanguage button[aria-pressed=true]{animation:languageBounce .32s ease-out}
+.languagePicking.langCheck .settingsLanguage button[aria-pressed=true]::before{animation:languageCheck .32s .05s ease-out backwards}
+.languagePicking.langSweep .settingsLanguage button[aria-pressed=true]::after{
+ content:'';position:absolute;inset:0;border-radius:10px;pointer-events:none;
+ background:linear-gradient(112deg,transparent 42%,#fffbe278 50%,transparent 58%) 100% 0/280% 100%;
+ animation:languageSweep .36s .12s ease-out;
+}
+.languagePicking.langText :is(h2 span,.volumeRow label,#languageTitle,.settingsActions button){animation:languageText .22s ease-out}
+@keyframes languageRim{
+ 50%{box-shadow:inset 0 0 0 3px #bcf5ff,0 3px #0d3873,0 0 12px 2px #45bfff99}
+}
+@keyframes languageGlobe{
+ 0%,100%{transform:rotate(0)}
+ 38%{transform:rotate(-22deg) scale(1.12)}
+ 72%{transform:rotate(9deg)}
+}
+@keyframes languageBounce{0%{scale:.97}46%{scale:1.045}78%{scale:.99}100%{scale:1}}
+@keyframes languageCheck{
+ 0%{transform:scale(.25) rotate(-24deg);opacity:0}
+ 60%{transform:scale(1.22) rotate(6deg);opacity:1}
+ 100%{transform:scale(1) rotate(0)}
+}
+@keyframes languageSweep{to{background-position:0 0}}
+@keyframes languageText{from{color:transparent;-webkit-text-stroke-color:transparent;text-shadow:none}}
+#screenScene .gameSettings .settingsActions{position:absolute;bottom:58px;left:0;right:0;display:flex;justify-content:center;gap:26px}
+#screenScene .settingsActions button{position:relative;width:280px;height:84px;font-size:28px;font-weight:700;background:var(--face) center/100% 110px no-repeat}
+#screenScene .settingsReset{--face:url('../shared/gameplay/main_menu/btn_blue_dark.png');color:white;text-shadow:0 2px #0008}
+#screenScene .settingsSave{--face:url('../shared/gameplay/main_menu/btn_gold_highlight.png');color:var(--ink)}
+#screenScene .gameSettings[data-action-state] button:enabled:is(.settingsReset,.settingsSave,.settingsClose){
+ transform:var(--actionPose,none);filter:var(--actionLight,none);padding-top:var(--actionDrop,0);
+ transition:transform .1s ease-out,filter .12s,padding-top .08s;
+}
+.gameSettings .actionLift{--hoverPose:translateY(-3px)}
+/* Keep the lower edge under the pointer as the button rises. */
+.settingsActions .actionLift:hover::after{content:'';position:absolute;inset:0 0 -3px}
+.gameSettings .actionTilt{--hoverPose:rotate(8deg) scale(1.06)}
+.gameSettings .settingsClose.actionGlow{--hoverLight:brightness(1.14) drop-shadow(0 0 6px #ff9c78)}
+.gameSettings .actionScale{--pressPose:scale(.98)}
+.gameSettings .settingsClose.actionScale{--pressPose:scale(.94)}
+.gameSettings .actionShade{--pressLight:brightness(.86)}
+.gameSettings .actionText{--pressDrop:4px}
+.gameSettings[data-action-state=hover] :is(.settingsActions button,.settingsClose),
+.gameSettings:is([data-action-state=live],[data-action-state=try]) :is(.settingsActions button,.settingsClose):is(:hover,:focus-visible,.demoHover):not(:active,.demoPressed){
+ --actionPose:var(--hoverPose,none);--actionLight:var(--hoverLight,none);--rimOpacity:1;
+}
+.gameSettings[data-action-state=pressed] :is(.settingsActions button,.settingsClose),
+.gameSettings:is([data-action-state=live],[data-action-state=try]) :is(.settingsActions button,.settingsClose):is(:active,.demoPressed){
+ --actionPose:var(--pressPose,none);--actionLight:var(--pressLight,none);--actionDrop:var(--pressDrop,0);--rimOpacity:1;
+}
+.settingsActions .actionRim::before{
+ content:'';position:absolute;inset:0;pointer-events:none;opacity:var(--rimOpacity,0);transition:opacity .16s ease-out;
+ background:url('../shared/gameplay/main_menu/btn_blue_dark_highlight.png') center no-repeat;background-size:inherit;
+}
+.settingsReset.actionRim::before{filter:hue-rotate(165deg) drop-shadow(0 0 5px #49bbff)}
+.settingsSave.actionRim::before{filter:drop-shadow(0 0 5px #ffbb38)}
+@media(min-width:671px) and (max-width:1000px){
+ #screenSteps a{padding:8px 6px;gap:5px;font-size:13px}
+}
+@media(max-width:670px) and (orientation:portrait){
+ #screenFrame:has(.gameSettings),#screenDialog #screenFrame:has(.gameSettings){min-width:0;aspect-ratio:600/940}
+ #screenScene:has(.gameSettings){width:600px;height:940px}
+ #screenScene .settingsBackdrop{transform:translateX(-536px) scale(1.31)}
+ #screenScene .gameSettings{top:60px;left:12px;width:576px;height:850px}
+ .gameSettings::before{inset:-25px -32px -26px;border-image-width:114px 144px;clip-path:inset(25px 32px 26px round 29px)}
+ #screenScene .gameSettings h2{top:-32px;width:346px;height:74px;font-size:30px;--plateHeight:144px}
+ #screenScene .gameSettings .settingsClose{width:60px;height:60px;top:-9px;right:-2px}
+ .settingsBody{padding:73px 46px 0}
+ .volumeRow{grid-template-columns:60px 1fr 80px;grid-template-rows:58px 68px;gap:0 10px;height:136px}
+ .volumeTrack{grid-area:2/1/3/-1}
+ .settingsLanguage{grid-template-columns:1fr 1fr;gap:12px;height:auto}
+ #languageTitle{grid-column:1/-1;justify-content:center;gap:10px}
+ #languageTitle::before{width:52px;height:52px}
+ #screenScene .settingsActions button{width:244px;height:78px;font-size:26px;background-size:100% 100px}
+ #screenScene .gameSettings .settingsActions{bottom:55px;gap:14px}
+}
+@media(max-width:560px){
+ #screenSteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}

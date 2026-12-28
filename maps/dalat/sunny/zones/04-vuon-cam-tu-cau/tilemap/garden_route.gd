@@ -26,25 +26,11 @@ const LEDGES := [
 	["hollow_pillar",1798,2020,400],
 ]
 
-const PETALS := [
-	[1045,255],[1107,195],[1170,157],[1645,432],[1701,397],[1757,369],[2031,275],
-	[2090,237],[2152,202],[3732,379],[3791,348],[3850,327],[5624,282],[5697,241],
-	[5783,223],[5908,234],[5967,182],[6020,147],[6099,126],
-]
-
-const BOX_FEET := {
-	"z04:box0":[528,560], "z04:box1":[1100,400],
-	"z04:box2":[1694,782], "z04:box3":[3631,491], "z04:box4":[2048,782],
-}
-
 static func apply(garden: Dictionary) -> void:
 	garden["size"] = [7540,1030]
 	garden["camera_top"] = -610
 	garden["parallax"] = []
 	garden["props"] = []
-	for petal: Array in PETALS:
-		garden["props"].append({"id":"petal_%d" % petal[0], "texture":"res://assets/ui/guide_journey/pink-petal.png",
-			"rect":[petal[0]-19,petal[1]-12,39,24], "z":-6, "flip":false, "opacity":1.0, "motion":1.0})
 	garden["surfaces"] = [{"id":"main_floor", "type":"solid", "points":FLOOR}]
 	garden["surfaces"].append({"id":"garden_court_return", "type":"one_way_slope", "points":GARDEN_SLOPE})
 	for ledge: Array in LEDGES:
@@ -52,7 +38,7 @@ static func apply(garden: Dictionary) -> void:
 			"points":[[ledge[1],ledge[3]],[ledge[2],ledge[3]]]})
 	garden["walls"] = []
 	garden["traps"] = [
-		_thorns("thorn_vine", [3190,454,270,82], ["easy","medium","hard"], [3070,3130], [3230,3298]),
+		_thorns("thorn_vine", [3222,454,270,82], ["easy","medium","hard"], [3070,3130], [3230,3298]),
 		_thorns("thorn_basin", [5700,559,228,70], ["medium","hard"], [5457,5606], [6054,6179]),
 		_thorns("thorn_exit", [7018,485,246,75], ["hard"], [6880,6980], [7300,7460]),
 	]
@@ -76,11 +62,21 @@ static func apply(garden: Dictionary) -> void:
 		{"id":"z04:bank_chest","style":"universal","feet":[3500,352],"requires_defeats":["z04:arch_squirrel","z04:east_flower"],"levels":["hard"]},
 		{"id":"z04:valley_chest","style":"universal","feet":[4810,534],"requires_defeats":["z04:garden_court_hard_slime"]},
 	]
-	for item: Dictionary in garden["objects"]:
-		if BOX_FEET.has(item["id"]):
-			item["feet"] = BOX_FEET[item["id"]]
+	garden["objects"] = [
+		{"id":"z04:box0", "kind":"box", "feet":[528,560]},
+		{"id":"z04:box1", "kind":"box", "feet":[1100,400]},
+		{"id":"z04:box7", "kind":"box", "feet":[1606,560], "levels":["medium","hard"]},
+		{"id":"z04:box2", "kind":"box", "feet":[1694,782]},
+		{"id":"z04:box4", "kind":"box", "feet":[2048,782], "flip":true},
+		{"id":"z04:box9", "kind":"box", "feet":[2608,536], "levels":["hard"], "flip":true},
+		{"id":"z04:box8", "kind":"box", "feet":[2664,536], "levels":["medium","hard"]},
+		{"id":"z04:box3", "kind":"box", "feet":[3631,491]},
+		{"id":"z04:box10", "kind":"box", "feet":[3796,640], "levels":["hard"]},
+		{"id":"z04:box5", "kind":"box", "feet":[5490,386], "flip":true},
+		{"id":"z04:box6", "kind":"box", "feet":[7400,560]},
+	]
 
 static func _thorns(id: String, hazard: Array, levels: Array, takeoff: Array, landing: Array) -> Dictionary:
 	return {"id":id, "type":"ground_thorns", "surface":"main_floor", "active_difficulties":levels,
 		"hazard_rect":hazard, "takeoff_x":takeoff, "landing_x":landing,
-		"texture":"res://map/dalat_sunny/sunny_route/art/map-design/zone-04-vuon-cam-tu-cau/sprites/thorn-vine-24.png"}
+		"texture":"res://map/dalat_sunny/zone-4/art/sprites/thorn-vine-24.png"}

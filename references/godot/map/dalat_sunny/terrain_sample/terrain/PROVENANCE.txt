@@ -1,0 +1,15 @@
+Source image generated with Codex image_gen in this turn, output saved as left-corner-source-magenta.png. Art route: host_image. Model and price estimate: not returned by host tool.
+
+References:
+- ../../ground-flat-clean-source-magenta.png
+- ../../../sunny-adventure-review-v1/08.3-loi-den-lam-vien.png
+
+Prompt:
+One isolated LEFT END terrain cap for a 2D side-scrolling game, soft watercolor storybook art matching the attached terrain material and color. There is flat horizontal short green-yellow grass across the top at one consistent walkable height. Red earthy soil fills solidly beneath it. The LEFT edge is a natural rounded outer cliff edge and descends vertically to the bottom of the canvas. The RIGHT edge of the asset continues without interruption through the right border of the canvas, for connection to a flat earth segment. Soil goes flush to the bottom border. The empty background above and LEFT of the cap is flat solid pure magenta #FF00FF for background removal. No right-side rounded edge. No words, guide lines, borders, grid, other images, vines, flowers, plants, stones, figures, shadows or glow. The artwork is only the terrain on the chroma background.
+
+The flat top and fill variants derive from the pre-existing ground-flat-sample-atlas-80px.png, originally made with image_gen. For scene-ready drafts, crop at the agreed 80 px source cell size, blend edge bands in premultiplied alpha, key and despill the new magenta-source corner, and mirror the left cap for the right cap. The edge blending intentionally alters sampled pixel values. The original source images remain available.
+
+terrain_flat_variants_80_atlas.png: 3 columns × 2 rows. Row 0 is grass top; row 1 is soil. Each cell is 80×80 source px. Nominal contact surface is y=20 source px, at scale 0.5 corresponding to 10 world px below the top of each cell.
+terrain_caps_80_atlas.png: 2 columns × 2 rows. Upper row is left and right caps. Lower row is left and right side. Each cell is 80×80 source px.
+
+Visual inspection of the composed PNGs shows a visible recurring soil pattern and small edge changes; manual Godot review is still pending. No Godot run or validation command was performed.

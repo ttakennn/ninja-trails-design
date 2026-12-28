@@ -1,0 +1,17 @@
+{
+  "status": "draft; game-camera review and collision pending",
+  "source_tile_px": 80,
+  "world_scale": 0.5,
+  "dimensions_px": [
+    560,
+    640
+  ],
+  "source_connector": "../branch_junction/pine-junction-left-560x640.png",
+  "source_branch": "../branch/branch-middle-atlas-80.png",
+  "alignment": {
+    "left_trunk_axis_x_approx": 409,
+    "right_trunk_axis_x_approx": 151,
+    "surface_y_approx": 278
+  },
+  "construction": "existing branch atlas is used at left seam; smooth crossfade and vertical contour adjustment transition to original connector; right version is a mirror"
+}

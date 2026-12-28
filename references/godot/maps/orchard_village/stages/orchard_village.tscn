@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://cdiechi3plnd7"]
+
+[ext_resource type="Texture2D" uid="uid://bbbcwxtn4ga5p" path="res://maps/orchard_village/backgrounds/sky.png" id="1_sky"]
+[ext_resource type="Texture2D" uid="uid://c0mbsll5svwqy" path="res://maps/orchard_village/backgrounds/far_hills.png" id="2_hills"]
+[ext_resource type="Texture2D" uid="uid://dkoico3rroa3e" path="res://maps/orchard_village/backgrounds/near_trees.png" id="3_trees"]
+[ext_resource type="PackedScene" uid="uid://6nwhheropmod" path="res://maps/orchard_village/stages/village_layout.tscn" id="4_village"]
+[ext_resource type="Script" uid="uid://cu45q5w14qnh6" path="res://maps/orchard_village/stages/orchard_village.gd" id="8_map"]
+
+[node name="Map01" type="Node2D" unique_id=1187494395]
+texture_filter = 1
+script = ExtResource("8_map")
+
+[node name="Background" type="TextureRect" parent="." unique_id=278870898]
+z_index = -20
+texture_repeat = 2
+clip_contents = true
+offset_right = 12980.0
+offset_bottom = 724.0
+mouse_filter = 2
+texture = ExtResource("1_sky")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Meadow" type="ColorRect" parent="Background" unique_id=914999800]
+layout_mode = 0
+offset_top = 500.0
+offset_right = 12980.0
+offset_bottom = 724.0
+mouse_filter = 2
+color = Color(0.29, 0.51, 0.4, 1)
+
+[node name="FarHills" type="Sprite2D" parent="Background" unique_id=1644979380]
+texture_repeat = 2
+position = Vector2(0, -215)
+texture = ExtResource("2_hills")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 12980, 724)
+
+[node name="NearTrees" type="Sprite2D" parent="Background" unique_id=1212946208]
+texture_repeat = 2
+position = Vector2(0, -170)
+scale = Vector2(1, 1.096685)
+texture = ExtResource("3_trees")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 12980, 724)
+
+[node name="VillageLayout" parent="." unique_id=784220833 instance=ExtResource("4_village")]
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(88, 368)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=38004413]
+process_callback = 0
+limit_left = 0
+limit_top = 0
+limit_right = 12980
+limit_bottom = 720
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0

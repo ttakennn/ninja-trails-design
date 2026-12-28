@@ -13,7 +13,6 @@ registry['dalat/sunny/03-trai-mat'].info={
   },
   z03_room:{
    label:'Hang mật bí ẩn',plate:'background/cave.jpg',
-   marks:[{id:'key_3',kind:'key',label:'Mảnh khóa 3',feet:[970,495],texture:'items/key-fragment-24.png',levels:['hard']}],
    stops:[['Gấu Mật Rừng',1040,0],['Cửa về',640,0]],
    note:'Chọn Hạ Gấu Mật Rừng để xem Gấu gục. Rương Vàng xuất hiện tại chỗ, có thể mở ngay.',
    terrain:'Hang mật rộng 2000 × 720 px. Sàn đặc từ X = 64 đến 1904, Y = 495.'

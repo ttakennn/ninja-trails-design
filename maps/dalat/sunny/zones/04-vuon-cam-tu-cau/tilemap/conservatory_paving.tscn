@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3]
 
-[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/watercolor_v1/shared/terrain/sandstone-cap-80.png" id="sandstone"]
-[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/canopy03/art/stone-railing.png" id="railing"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/shared/terrain/sandstone-cap-80.png" id="sandstone"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/zone-3/art/canopy/stone-railing.png" id="railing"]
 
 [node name="ConservatoryPaving" type="Node2D"]
 texture_filter = 2

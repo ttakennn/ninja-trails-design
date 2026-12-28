@@ -1,0 +1,43 @@
+{
+  "art_source": "host_image + existing atlas compositing",
+  "source_file": "source-rock-water-host.png",
+  "source_tile_px": 80,
+  "world_scale": 0.5,
+  "stamp_dimensions_px": [
+    1200,
+    320
+  ],
+  "stamp_tiles": [
+    15,
+    4
+  ],
+  "padded": {
+    "region": [
+      80,
+      80
+    ],
+    "margin": [
+      2,
+      2
+    ],
+    "separation": [
+      4,
+      4
+    ]
+  },
+  "left_stamp": "rock-water-left-1200x320.png",
+  "right_stamp": "rock-water-right-1200x320.png",
+  "left_padded": "rock-water-left-atlas-80-padded.png",
+  "right_padded": "rock-water-right-atlas-80-padded.png",
+  "surface_source_px_approx": {
+    "rock_y": 20,
+    "water_y": 80
+  },
+  "neighbor_placement": "Wet stone course ends at left edge; water atlas begins at right edge and is offset down 60 source pixels. Place tiles in original 15x4 order. Right bank is mirrored and reverses lighting.",
+  "collision": "Not included; bank slope and water behavior must be authored in Godot.",
+  "limits": [
+    "Still water; not animated.",
+    "May show pattern repetition and blending against other variants; review camera in Godot.",
+    "Mirrored orientation reverses light."
+  ]
+}

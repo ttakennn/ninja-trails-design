@@ -1,0 +1,203 @@
+[gd_resource type="TileSet" format=3 uid="uid://dn0nrq6nt1nm8"]
+
+[ext_resource type="Texture2D" uid="uid://1f3g5vimo605" path="res://maps/orchard_village/tiles/items/trees/village2_apple_tree_large.png" id="1_j21sd"]
+[ext_resource type="Texture2D" uid="uid://c0u27aiso78ik" path="res://maps/orchard_village/tiles/items/trees/village2_apple_tree_medium.png" id="2_ln8oe"]
+[ext_resource type="Texture2D" uid="uid://cu25yfmjvbili" path="res://maps/orchard_village/tiles/items/decorations/village_red_banner.png" id="3_32u70"]
+[ext_resource type="Texture2D" uid="uid://csg3i7en10ked" path="res://maps/orchard_village/tiles/items/lamps/village2_lamp_bracket.png" id="4_ggyyi"]
+[ext_resource type="Texture2D" uid="uid://i32f87rgw8bs" path="res://maps/orchard_village/tiles/items/flowers/village2_pink_flower_box.png" id="5_upbe4"]
+[ext_resource type="Texture2D" uid="uid://ddx4siu1mhs8j" path="res://maps/orchard_village/tiles/items/flowers/village2_yellow_flower_pot.png" id="6_cd3ux"]
+[ext_resource type="Texture2D" uid="uid://60cbyi07qsj4" path="res://maps/orchard_village/tiles/items/bushes/village2_pink_flower_bush_small.png" id="7_bv2wx"]
+[ext_resource type="Texture2D" uid="uid://d1f4fxqedk67g" path="res://maps/orchard_village/tiles/items/flowers/village_white_flowers_03.png" id="8_58g12"]
+[ext_resource type="Texture2D" uid="uid://8gsr6aw450ot" path="res://maps/orchard_village/tiles/items/flowers/village2_lavender.png" id="9_v2vn5"]
+[ext_resource type="Texture2D" uid="uid://qp7drdru3bvs" path="res://maps/orchard_village/tiles/items/plants/village_grass_tuft_02.png" id="10_jy4jk"]
+[ext_resource type="Texture2D" uid="uid://clfigriod1kvj" path="res://maps/orchard_village/tiles/items/vines/village2_vines_vertical_01.png" id="11_47lfo"]
+[ext_resource type="Texture2D" uid="uid://c3i004082aji1" path="res://maps/orchard_village/tiles/items/fences/village2_wood_fence_short.png" id="12_foev8"]
+[ext_resource type="Texture2D" uid="uid://r3xdq7xwghaf" path="res://maps/orchard_village/tiles/items/vines/village2_vines_vertical_02.png" id="13_jx4cx"]
+[ext_resource type="Texture2D" uid="uid://cfjuajquq5pua" path="res://maps/orchard_village/tiles/items/terrain/village2_grass_fringe.png" id="14_ccmf4"]
+[ext_resource type="Texture2D" uid="uid://cwpo3kwxo1vc4" path="res://maps/orchard_village/tiles/items/rocks/village_rock_cluster_large.png" id="15_df2h8"]
+[ext_resource type="Texture2D" uid="uid://deprg17qydixk" path="res://maps/orchard_village/tiles/items/signs/village2_direction_sign.png" id="16_5lcda"]
+[ext_resource type="Texture2D" uid="uid://yen55moskid2" path="res://maps/orchard_village/tiles/items/wood/village2_wood_post.png" id="17_cwfw3"]
+[ext_resource type="Texture2D" uid="uid://c24t4hstthqjj" path="res://maps/orchard_village/tiles/items/fences/village2_wood_gate.png" id="18_5hy17"]
+[ext_resource type="Texture2D" uid="uid://cc074htkw0w42" path="res://maps/orchard_village/tiles/items/wood/village2_wood_bracket.png" id="19_bpijm"]
+[ext_resource type="Texture2D" uid="uid://cmx5pycvnv70p" path="res://maps/orchard_village/tiles/items/wood/village_wood_plank_collection.png" id="20_diuq6"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yl30j"]
+resource_name = "village2_apple_tree_large"
+texture = ExtResource("1_j21sd")
+texture_region_size = Vector2i(198, 227)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(10, 123)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0q7uy"]
+resource_name = "village2_apple_tree_medium"
+texture = ExtResource("2_ln8oe")
+texture_region_size = Vector2i(139, 164)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(10, 92)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yhtx2"]
+resource_name = "village_red_banner"
+texture = ExtResource("3_32u70")
+texture_region_size = Vector2i(63, 94)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(10, 57)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7up60"]
+resource_name = "village2_lamp_bracket"
+texture = ExtResource("4_ggyyi")
+texture_region_size = Vector2i(65, 120)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(10, 70)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xcvrp"]
+resource_name = "village2_lamp_bracket"
+texture = ExtResource("4_ggyyi")
+texture_region_size = Vector2i(65, 120)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(10, 70)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pqu5n"]
+resource_name = "village2_pink_flower_box"
+texture = ExtResource("5_upbe4")
+texture_region_size = Vector2i(115, 66)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(10, 43)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l2gpm"]
+resource_name = "village2_yellow_flower_pot"
+texture = ExtResource("6_cd3ux")
+texture_region_size = Vector2i(78, 78)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(10, 49)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xvffu"]
+resource_name = "village2_pink_flower_bush_small"
+texture = ExtResource("7_bv2wx")
+texture_region_size = Vector2i(90, 70)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(10, 45)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_13eo2"]
+resource_name = "village_white_flowers_03"
+texture = ExtResource("8_58g12")
+texture_region_size = Vector2i(37, 33)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(10, 26)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i3f72"]
+resource_name = "village2_lavender"
+texture = ExtResource("9_v2vn5")
+texture_region_size = Vector2i(80, 67)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(10, 43)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5d4e7"]
+resource_name = "village_grass_tuft_02"
+texture = ExtResource("10_jy4jk")
+texture_region_size = Vector2i(38, 36)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(10, 28)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p7vuw"]
+resource_name = "village2_vines_vertical_01"
+texture = ExtResource("11_47lfo")
+texture_region_size = Vector2i(51, 64)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(10, 42)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gtgrs"]
+resource_name = "village2_wood_fence_short"
+texture = ExtResource("12_foev8")
+texture_region_size = Vector2i(114, 63)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(10, 41)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fs7ii"]
+resource_name = "village2_vines_vertical_02"
+texture = ExtResource("13_jx4cx")
+texture_region_size = Vector2i(48, 64)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(10, 42)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jlmux"]
+resource_name = "village2_grass_fringe"
+texture = ExtResource("14_ccmf4")
+texture_region_size = Vector2i(62, 30)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(10, 25)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_73px6"]
+resource_name = "village_rock_cluster_large"
+texture = ExtResource("15_df2h8")
+texture_region_size = Vector2i(84, 45)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(10, 32)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_84khd"]
+resource_name = "village2_direction_sign"
+texture = ExtResource("16_5lcda")
+texture_region_size = Vector2i(67, 102)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(10, 61)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r2gq2"]
+resource_name = "village2_wood_post"
+texture = ExtResource("17_cwfw3")
+margins = Vector2i(6, 16)
+texture_region_size = Vector2i(16, 40)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(10, 30)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_quggv"]
+resource_name = "village2_wood_gate"
+texture = ExtResource("18_5hy17")
+texture_region_size = Vector2i(158, 71)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(10, 45)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ievae"]
+resource_name = "village2_wood_bracket"
+texture = ExtResource("19_bpijm")
+texture_region_size = Vector2i(45, 64)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(10, 42)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1j1wm"]
+resource_name = "village2_wood_bracket"
+texture = ExtResource("19_bpijm")
+texture_region_size = Vector2i(45, 64)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(10, 42)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1y76t"]
+resource_name = "village_wood_plank_collection"
+texture = ExtResource("20_diuq6")
+texture_region_size = Vector2i(100, 20)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(10, 20)
+
+[resource]
+resource_name = "Zone 4 Orchard and Lantern Gate (items)"
+tile_size = Vector2i(20, 20)
+sources/0 = SubResource("TileSetAtlasSource_yl30j")
+sources/1 = SubResource("TileSetAtlasSource_0q7uy")
+sources/2 = SubResource("TileSetAtlasSource_gtgrs")
+sources/3 = SubResource("TileSetAtlasSource_73px6")
+sources/4 = SubResource("TileSetAtlasSource_84khd")
+sources/5 = SubResource("TileSetAtlasSource_r2gq2")
+sources/6 = SubResource("TileSetAtlasSource_quggv")
+sources/7 = SubResource("TileSetAtlasSource_ievae")
+sources/8 = SubResource("TileSetAtlasSource_1j1wm")
+sources/9 = SubResource("TileSetAtlasSource_1y76t")
+sources/10 = SubResource("TileSetAtlasSource_yhtx2")
+sources/11 = SubResource("TileSetAtlasSource_7up60")
+sources/12 = SubResource("TileSetAtlasSource_xcvrp")
+sources/13 = SubResource("TileSetAtlasSource_pqu5n")
+sources/14 = SubResource("TileSetAtlasSource_l2gpm")
+sources/15 = SubResource("TileSetAtlasSource_xvffu")
+sources/16 = SubResource("TileSetAtlasSource_13eo2")
+sources/17 = SubResource("TileSetAtlasSource_i3f72")
+sources/18 = SubResource("TileSetAtlasSource_5d4e7")
+sources/19 = SubResource("TileSetAtlasSource_p7vuw")
+sources/20 = SubResource("TileSetAtlasSource_fs7ii")
+sources/21 = SubResource("TileSetAtlasSource_jlmux")

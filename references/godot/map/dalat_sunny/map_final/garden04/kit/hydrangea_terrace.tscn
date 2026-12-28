@@ -1,0 +1,108 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/apiary01/art/hydrangeas.png" id="blue"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/sunny_route/art/map-design/tiles-watercolor-v1/shared-assets-v1/plants-v1/hydrangea-240x160-26.png" id="mopheads"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/watercolor_v1/shared/terrain/sandstone-masonry.png" id="sandstone"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/sunny_route/art/map-design/zone-05-nha-kinh-phap/sprites/garden-railing.png" id="column"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/garden04/art/conservatory-planters.png" id="cornice"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/canopy03/art/stone-railing.png" id="rail"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/sunny_route/art/map-design/tiles-watercolor-v1/shared-assets-v1/plants-v1/fern-200x120-25.png" id="fern"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/sunny_route/art/map-design/tiles-watercolor-v1/shared-assets-v1/plants-v1/white-flowers-160x120-25.png" id="daisies"]
+
+[node name="HydrangeaTerrace" type="Node2D"]
+
+[node name="HighBush" type="Sprite2D" parent="."]
+position = Vector2(44, -495)
+texture = ExtResource("blue")
+centered = false
+
+[node name="HighCluster" type="Sprite2D" parent="."]
+position = Vector2(149, -400)
+texture = ExtResource("mopheads")
+centered = false
+
+[node name="UpperStone" type="Sprite2D" parent="."]
+position = Vector2(151, -262)
+texture = ExtResource("sandstone")
+centered = false
+region_enabled = true
+region_rect = Rect2(192, 42, 184, 265)
+
+[node name="UpperLeft" type="Sprite2D" parent="."]
+position = Vector2(151, -252)
+texture = ExtResource("column")
+centered = false
+region_enabled = true
+region_rect = Rect2(8, 64, 53, 250)
+
+[node name="UpperRight" type="Sprite2D" parent="."]
+position = Vector2(281, -252)
+texture = ExtResource("column")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(8, 64, 53, 250)
+
+[node name="UpperRim" type="Sprite2D" parent="."]
+position = Vector2(141, -282)
+texture = ExtResource("cornice")
+centered = false
+region_enabled = true
+region_rect = Rect2(347, 0, 202, 34)
+
+[node name="LowBush" type="Sprite2D" parent="."]
+position = Vector2(0, -308)
+texture = ExtResource("mopheads")
+centered = false
+flip_h = true
+
+[node name="LowStone" type="Sprite2D" parent="."]
+position = Vector2(10, -156)
+texture = ExtResource("sandstone")
+centered = false
+region_enabled = true
+region_rect = Rect2(92, 50, 192, 156)
+
+[node name="LowLeft" type="Sprite2D" parent="."]
+position = Vector2(9, -147)
+texture = ExtResource("rail")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 63, 68, 152)
+
+[node name="LowRight" type="Sprite2D" parent="."]
+position = Vector2(135, -147)
+texture = ExtResource("rail")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 63, 68, 152)
+
+[node name="LowRim" type="Sprite2D" parent="."]
+position = Vector2(4, -178)
+texture = ExtResource("cornice")
+centered = false
+region_enabled = true
+region_rect = Rect2(347, 0, 202, 34)
+
+[node name="BorderFern" type="Sprite2D" parent="."]
+position = Vector2(-94, -96)
+texture = ExtResource("fern")
+centered = false
+
+[node name="WestDaisies" type="Sprite2D" parent="."]
+position = Vector2(-15, -80)
+texture = ExtResource("daisies")
+centered = false
+
+[node name="EastFlowers" type="Sprite2D" parent="."]
+position = Vector2(235, -136)
+texture = ExtResource("mopheads")
+centered = false
+flip_h = true
+
+[node name="FootDaisies" type="Sprite2D" parent="."]
+position = Vector2(159, -77)
+texture = ExtResource("daisies")
+centered = false
+flip_h = true

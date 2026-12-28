@@ -1,6 +1,6 @@
 [gd_resource type="TileSet" load_steps=3 format=3]
 
-[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/plaza09/art/strawberry-platform-atlas-40.png" id="strawberries"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/zone-9/art/strawberry-platform-atlas-40.png" id="strawberries"]
 
 [sub_resource type="TileSetAtlasSource" id="StrawberryPlatformAtlas"]
 texture = ExtResource("strawberries")

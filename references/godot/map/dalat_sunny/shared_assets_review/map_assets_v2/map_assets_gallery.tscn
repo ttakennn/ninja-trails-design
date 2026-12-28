@@ -1,0 +1,190 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/shared_assets_review/map_assets_v2/roots.png" id="1"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/shared_assets_review/map_assets_v2/honey.png" id="2"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/shared_assets_review/map_assets_v2/brick.png" id="3"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/shared_assets_review/map_assets_v2/waterrock.png" id="4"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/shared_assets_review/map_assets_v2/cellar.png" id="5"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/shared_assets_review/map_assets_v2/barrel_states.png" id="6"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/shared_assets_review/map_assets_v2/sack_states.png" id="7"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/shared_assets_review/map_assets_v2/crate_states.png" id="8"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/shared_assets_review/map_assets_v2/basket_states.png" id="9"]
+
+[node name="MapAssetsGallery" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.78, 0.85, 0.78, 1)
+
+[node name="Title" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 8.0
+offset_right = 1200.0
+offset_bottom = 38.0
+text = "Asset mục 4 • nguyên / nứt / vỡ • hình xem thử, chưa có collision"
+theme_override_colors/font_color = Color(0.08, 0.12, 0.1, 1)
+
+[node name="Label1" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 46.0
+offset_right = 420.0
+offset_bottom = 70.0
+text = "Vách rễ thông"
+theme_override_colors/font_color = Color(0.08, 0.12, 0.1, 1)
+
+[node name="Image1" type="TextureRect" parent="."]
+offset_left = 20.0
+offset_top = 72.0
+offset_right = 420.0
+offset_bottom = 212.0
+texture = ExtResource("1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 440.0
+offset_top = 46.0
+offset_right = 840.0
+offset_bottom = 70.0
+text = "Vách kho mật"
+theme_override_colors/font_color = Color(0.08, 0.12, 0.1, 1)
+
+[node name="Image2" type="TextureRect" parent="."]
+offset_left = 440.0
+offset_top = 72.0
+offset_right = 840.0
+offset_bottom = 212.0
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label3" type="Label" parent="."]
+offset_left = 860.0
+offset_top = 46.0
+offset_right = 1260.0
+offset_bottom = 70.0
+text = "Vách gạch rêu"
+theme_override_colors/font_color = Color(0.08, 0.12, 0.1, 1)
+
+[node name="Image3" type="TextureRect" parent="."]
+offset_left = 860.0
+offset_top = 72.0
+offset_right = 1260.0
+offset_bottom = 212.0
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label4" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 254.0
+offset_right = 420.0
+offset_bottom = 278.0
+text = "Đá sau thác"
+theme_override_colors/font_color = Color(0.08, 0.12, 0.1, 1)
+
+[node name="Image4" type="TextureRect" parent="."]
+offset_left = 20.0
+offset_top = 280.0
+offset_right = 420.0
+offset_bottom = 420.0
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label5" type="Label" parent="."]
+offset_left = 440.0
+offset_top = 254.0
+offset_right = 840.0
+offset_bottom = 278.0
+text = "Cửa hầm dâu"
+theme_override_colors/font_color = Color(0.08, 0.12, 0.1, 1)
+
+[node name="Image5" type="TextureRect" parent="."]
+offset_left = 440.0
+offset_top = 280.0
+offset_right = 840.0
+offset_bottom = 420.0
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label6" type="Label" parent="."]
+offset_left = 860.0
+offset_top = 254.0
+offset_right = 1260.0
+offset_bottom = 278.0
+text = "Thùng tròn"
+theme_override_colors/font_color = Color(0.08, 0.12, 0.1, 1)
+
+[node name="Image6" type="TextureRect" parent="."]
+offset_left = 860.0
+offset_top = 280.0
+offset_right = 1260.0
+offset_bottom = 420.0
+texture = ExtResource("6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label7" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 462.0
+offset_right = 420.0
+offset_bottom = 486.0
+text = "Bao tải lá"
+theme_override_colors/font_color = Color(0.08, 0.12, 0.1, 1)
+
+[node name="Image7" type="TextureRect" parent="."]
+offset_left = 20.0
+offset_top = 488.0
+offset_right = 420.0
+offset_bottom = 628.0
+texture = ExtResource("7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label8" type="Label" parent="."]
+offset_left = 440.0
+offset_top = 462.0
+offset_right = 840.0
+offset_bottom = 486.0
+text = "Thùng dâu"
+theme_override_colors/font_color = Color(0.08, 0.12, 0.1, 1)
+
+[node name="Image8" type="TextureRect" parent="."]
+offset_left = 440.0
+offset_top = 488.0
+offset_right = 840.0
+offset_bottom = 628.0
+texture = ExtResource("8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label9" type="Label" parent="."]
+offset_left = 860.0
+offset_top = 462.0
+offset_right = 1260.0
+offset_bottom = 486.0
+text = "Giỏ dâu"
+theme_override_colors/font_color = Color(0.08, 0.12, 0.1, 1)
+
+[node name="Image9" type="TextureRect" parent="."]
+offset_left = 860.0
+offset_top = 488.0
+offset_right = 1260.0
+offset_bottom = 628.0
+texture = ExtResource("9")
+expand_mode = 1
+stretch_mode = 5
+

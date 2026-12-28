@@ -1,0 +1,157 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/apiary01/art/terrace-pine.png" id="pine"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/apiary01/art/hydrangeas.png" id="flowers"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/canopy03/art/conservatory.png" id="conservatory"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/garden04/art/laterite-terraces.png" id="laterite"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/garden04/art/garden-flower-wall.png" id="flower_wall"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/shared/scenery/trailing-vine.png" id="vine"]
+
+[node name="HydrangeaGarden" type="Node2D"]
+texture_filter = 2
+
+[node name="LateriteTerraces" type="Sprite2D" parent="."]
+z_index = -15
+position = Vector2(1615, 235)
+texture = ExtResource("laterite")
+centered = false
+
+[node name="ValleyPine" type="Sprite2D" parent="."]
+z_index = -16
+position = Vector2(935, 255)
+scale = Vector2(0.31, 0.31)
+modulate = Color(0.64, 0.79, 0.85, 0.72)
+texture = ExtResource("pine")
+centered = false
+flip_h = true
+
+[node name="RimPine" type="Sprite2D" parent="."]
+z_index = -14
+position = Vector2(2380, -120)
+scale = Vector2(0.368, 0.368)
+modulate = Color(0.94, 0.94, 0.89, 1)
+texture = ExtResource("pine")
+centered = false
+
+[node name="EastPine" type="Sprite2D" parent="."]
+z_index = -15
+position = Vector2(3182, 121)
+scale = Vector2(0.432, 0.432)
+modulate = Color(0.82, 0.88, 0.83, 0.9)
+texture = ExtResource("pine")
+centered = false
+flip_h = true
+
+[node name="RimFlowers" type="Sprite2D" parent="."]
+z_index = -14
+position = Vector2(2330, 208)
+scale = Vector2(0.27, 0.17)
+texture = ExtResource("flowers")
+centered = false
+
+[node name="GreenhousePine" type="Sprite2D" parent="."]
+z_index = -16
+position = Vector2(4195, 108)
+scale = Vector2(0.375, 0.375)
+modulate = Color(0.68, 0.83, 0.85, 0.77)
+texture = ExtResource("pine")
+centered = false
+
+[node name="FlowerWall" type="Sprite2D" parent="."]
+z_index = -15
+position = Vector2(3730, 404)
+texture = ExtResource("flower_wall")
+centered = false
+
+[node name="DistantConservatory" type="Sprite2D" parent="."]
+z_index = -16
+position = Vector2(3795, 354)
+scale = Vector2(0.183, 0.183)
+modulate = Color(0.71, 0.83, 0.9, 0.67)
+texture = ExtResource("conservatory")
+centered = false
+
+[node name="GroundVine1" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(1220, 556)
+scale = Vector2(0.4, 0.43)
+modulate = Color(0.86, 0.96, 0.86, 1)
+texture = ExtResource("vine")
+centered = false
+
+[node name="GroundVine2" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(1465, 554)
+scale = Vector2(0.37, 0.33)
+modulate = Color(0.86, 0.96, 0.86, 1)
+texture = ExtResource("vine")
+centered = false
+flip_h = true
+
+[node name="GroundVine3" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(1716, 555)
+scale = Vector2(0.51, 0.51)
+modulate = Color(0.86, 0.96, 0.86, 1)
+texture = ExtResource("vine")
+centered = false
+flip_h = true
+
+[node name="GroundVine4" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(2305, 555)
+scale = Vector2(0.35, 0.37)
+modulate = Color(0.86, 0.96, 0.86, 1)
+texture = ExtResource("vine")
+centered = false
+
+[node name="GroundVine5" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(2470, 553)
+scale = Vector2(0.52, 0.47)
+modulate = Color(0.86, 0.96, 0.86, 1)
+texture = ExtResource("vine")
+centered = false
+flip_h = true
+
+[node name="GroundVine6" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(2665, 556)
+scale = Vector2(0.31, 0.36)
+modulate = Color(0.86, 0.96, 0.86, 1)
+texture = ExtResource("vine")
+centered = false
+
+[node name="GroundVine7" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(3352, 554)
+scale = Vector2(0.44, 0.52)
+modulate = Color(0.86, 0.96, 0.86, 1)
+texture = ExtResource("vine")
+centered = false
+flip_h = true
+
+[node name="GroundVine8" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(3821, 556)
+scale = Vector2(0.36, 0.34)
+modulate = Color(0.86, 0.96, 0.86, 1)
+texture = ExtResource("vine")
+centered = false
+
+[node name="GroundVine9" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(4252, 554)
+scale = Vector2(0.52, 0.49)
+modulate = Color(0.86, 0.96, 0.86, 1)
+texture = ExtResource("vine")
+centered = false
+
+[node name="GroundVine10" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(4516, 555)
+scale = Vector2(0.36, 0.42)
+modulate = Color(0.86, 0.96, 0.86, 1)
+texture = ExtResource("vine")
+centered = false
+flip_h = true

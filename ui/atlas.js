@@ -17,7 +17,8 @@ function sidebar(map){
  for(const z of Object.values(registry).filter(z=>z.map===map)){
   const link=document.createElement('a')
   link.href='#'+z.id
-  link.innerHTML='<img alt="" src="'+z.path+z.cover+'"><span><small>ZONE '+z.number+'</small>'+z.title+'</span>'
+  const star=z.hasSecret?' <span class="secretStar" role="img" aria-label="Có khu bí mật" title="Có khu bí mật">★</span>':''
+  link.innerHTML='<img alt="" src="'+z.path+z.cover+'"><span><small>ZONE '+z.number+star+'</small>'+z.title+'</span>'
   if(z===entry)link.setAttribute('aria-current','page')
   $('zones').append(link)
  }
@@ -26,6 +27,7 @@ function sidebar(map){
  }
 }
 function changeLevel(i){
+ if(i!==level)hasHydrangeaKey=false
  level=i
  Array.from($('levels').children).forEach((b,j)=>press(b,j===level))
  if(!$('bestiary').hidden){bestiary.show(location.hash.slice(1),$('bestiary').dataset.clip);return}
@@ -43,6 +45,13 @@ async function navigate(){
  const id=location.hash.slice(1)||Object.keys(registry)[0]
  const shared=id==='shared'||id==='shared/miso'
  const resources=id==='resources'
+ const references=id==='references'
+ const village=id==='village'
+ $('villageReview').hidden=!village
+ const screens=id==='gameplay'||id.startsWith('gameplay/')
+ $('gameScreens').hidden=!screens
+ if(!screens&&$('screenDialog').open)$('screenDialog').close()
+ $('references').hidden=true
  const creatures=id==='bestiary'||id.startsWith('bestiary/')
  bestiary.close()
  const characters=id==='characters'||id.startsWith('characters/')
@@ -50,17 +59,29 @@ async function navigate(){
  if(shared&&!$('shared').hidden)return
  $('error').hidden=true
  $('heroPicker').hidden=$('characterView').hidden=!characters
- $('levels').hidden=$('levelHint').hidden=characters||resources
+ $('levels').hidden=$('levelHint').hidden=characters||resources||references||screens||village
  $('zoneHeader').classList.remove('pinned')
- $('assetsView').querySelector('h2').textContent=resources?'Atlas, hình và FX tham khảo':'Thư viện của Zone'
+ $('zoneHeader').classList.toggle('libraryHeader',shared||characters||resources||creatures||screens||village)
+ $('assetsView').querySelector('h2').textContent=resources?'Atlas và hiệu ứng đang dùng':'Thư viện của Zone'
  $('workspace').hidden=$('shared').hidden=$('samples').hidden=true
  showKit([])
  entry=null
- if(shared||characters||resources||creatures){
+ if(shared||characters||resources||creatures||references){
   sidebar($('world').value)
   $('crumb').textContent='Ninja Trails  /  Thư viện'
  }
- if(creatures){
+ if(village){
+  sidebar($('world').value)
+  $('crumb').textContent='Ninja Trails  /  Làng Ninja'
+  $('title').textContent='Làng Ẩn Trúc · V2'
+  $('source').textContent=villageV2.world.join(' × ')+' · maps/village/layout.js'
+  showVillageReview()
+ }else if(screens){
+  sidebar($('world').value)
+  $('crumb').textContent='Ninja Trails  /  Gameplay'
+  $('title').textContent='Màn hình game'
+  showGameScreen(id)
+ }else if(creatures){
   $('title').textContent='Quái/Boss'
   $('source').textContent='Zone 01–09 · enemy.gd · route_enemy.gd · loot.gd · route_stage.gd'
   try{
@@ -68,9 +89,18 @@ async function navigate(){
    if(current!==routeVersion)return
    bestiary.show(id)
   }catch(e){if(current===routeVersion)showError(e.message)}
+ }else if(references){
+  $('title').textContent='Tham khảo'
+  $('source').textContent='Kho tư liệu Godot và ban-do-game · Giữ nguyên đường dẫn gốc'
+  try{
+   await loadScript('references/catalog.js')
+   if(current!==routeVersion)return
+   showReferences()
+   $('references').hidden=false
+  }catch(e){if(current===routeVersion)showError(e.message)}
  }else if(resources){
   $('title').textContent='Tài nguyên dùng chung'
-  $('source').textContent='shared/items · shared/enemies · shared/references'
+  $('source').textContent='shared/items · shared/enemies'
   $('workspace').hidden=$('assetsView').hidden=false
   $('mapView').hidden=$('gameView').hidden=true
   group=$('findAsset').value=''
@@ -159,7 +189,7 @@ function hurtExample(){
  const clips=[
   ['Bé Dâu',zones+'slime-',196,196,[3,6,26],[4,8,13]],
   ['Sóc Nâu thường',zones+'squirrel-',196,196,[3,6,26],[4,8,12]],
-  ['Hoa Cẩm Tú Cầu',base+'hydrangea-',196,196,[3,6,26],[5,10,14]],
+  ['Hoa Cẩm Tú Cầu',bestiary.hydrangeaBase+'hydrangea-',196,196,[3,6,26],[5,10,14]],
   ['Ong Mật thường',base+'bee-',256,256,[4,4,24],[3,6,12]],
   ['Ốc Sên',base+'snail-',38,24,[5,5,20]]
  ]
@@ -227,22 +257,24 @@ function hurtExample(){
 }
 function sharedRules(){
  $('ruleDetails').innerHTML='<p>Quy tắc chiến đấu và vật phẩm áp dụng cho các Zone. Mỗi Zone liệt kê riêng các mẫu đang dùng và ngoại lệ.</p>'+
- table(['Độ khó','Rương chung','Thùng gỗ','Rơi bình','Rơi phi tiêu','Hiệu ứng bình','Xu / quái thường','Vật phẩm hiếm'],difficulties.map((d,i)=>[
- d,chestCoins[i].join('–')+' xu',boxCoins[i].join('–')+' xu',chances[i]+'%',dartChances[i]+'%',['Ivory','Silver','Orbit'][i],(2+i)+'–'+(4+i),[2,4,6][i]+'%'
+ table(['Độ khó','Rương chung','Thùng gỗ','Rơi bình','Rơi phi tiêu','Hiệu ứng bình','Xu / quái thường','Đồ hiếm từ quái thường'],difficulties.map((d,i)=>[
+ d,chestCoins[i].join('–')+' xu',boxCoins[i].join('–')+' xu',chances[i]+'%',dartChances[i]+'%',['Ivory','Silver','Orbit'][i],(2+i)+'–'+(4+i),'0%'
  ]))+notes([
- ['Rương chung & thùng gỗ','Hạ hết nhóm quái canh từng rương để mở khóa. Rương Boss xuất hiện nơi Boss gục, trên sàn gần nhất bên dưới. Đến gần để mở ngay. Xu và vật phẩm hiện trên rương. Thùng Common chặn chạy và lướt, có thể đứng lên và vỡ sau 1 đòn. Ở Zone 03, một cụm hai hũ mật có cùng va chạm và phần thưởng với một thùng. Xu được chọn ngẫu nhiên trong khoảng tương ứng. Hai thùng dâu ở Zone 09 cần 2 đòn và hồi 30% HP tối đa.'],
+ ['Rương chung & thùng gỗ','Hạ hết nhóm quái canh từng rương để mở khóa. Rương Boss xuất hiện nơi Boss gục, trên sàn gần nhất bên dưới. Đến gần để mở ngay. Xu và vật phẩm hiện trên rương. Thùng Common chặn chạy và lướt, có thể đứng lên và vỡ sau 1 đòn. Ở Zone 03, một cụm hai hũ mật có cùng va chạm và phần thưởng với một thùng. Xu được chọn ngẫu nhiên trong khoảng tương ứng. Thùng tiếp tế ở Zone 09 cần 2 đòn, rơi 1–3 bình máu và 10–15 phi tiêu.'],
  ['Bình máu','Khi thiếu máu, nhặt bình sẽ tự hồi 30% HP tối đa. Khi đầy máu, bình được cất trong lượt chơi hiện tại và không lưu vào hồ sơ. Chạm nút bình hoặc nhấn P trên PC để dùng khi thiếu máu. Chọn độ khó để đổi hiệu ứng quanh bình.'],
  ['Phi tiêu','Mỗi thùng gỗ thường có thể rơi 1 phi tiêu, độc lập với bình máu. Chạm để nhặt, kể cả khi đã có 20. Hai vòng sáng xanh ngọc và bạc đan quanh phi tiêu, rồi tan thành tia sáng bốn cánh khi nhặt. Hiệu ứng dùng chung cho Hoshi và Miso ở cả ba mức.'],
  ['Hồi sinh & checkpoint','Bắt đầu với 20 phi tiêu. Hồi sinh hoặc được đưa về checkpoint sẽ hồi đầy HP và đặt lại đúng 20 phi tiêu. Đi ngang cờ chỉ lưu điểm hồi sinh.'],
  ['Điều khiển','Dash hồi sau 1 giây, tuyệt kỹ sau 5 giây. PC hiển thị cả hai bộ đếm, số phi tiêu và bình máu dự trữ.'],
  ['Quái thường · Hurt','Mỗi lần mất HP, quái phát lại Hurt từ khung đầu, kể cả khi đang ra đòn, hồi sức hoặc vừa trúng đòn. Không có thời gian chờ. Combo mặt đất tính một lần mỗi nhát trên mỗi mục tiêu. Nhảy + đánh V2 của Hoshi tính một lần mỗi khung hoạt ảnh chạm từng quái.'],
  ['Đòn kết liễu','Ghi nhận hạ quái và phần thưởng ngay khi HP về 0. Phát hết Hurt rồi mới chạy Death. Ốc Sên phát Hit rồi biến mất. Boss và mini-boss dùng cơ chế riêng.'],
- ['Vật phẩm từ quái','Con đầu tiên của mỗi loài trong lượt chơi luôn rơi vật phẩm thường. Các lần sau phụ thuộc loài và độ khó. Quái thường ở Zone 02 và 03 không rơi vật phẩm hiếm. Tại Zone 03, Mật Ong Hổ Phách chỉ có trong Rương Vàng sau khi hạ Gấu Mật Rừng.'],
+ ['Vật phẩm từ quái','Quái thường ở mọi Zone không rơi vật phẩm hiếm. Lần đầu hạ mỗi loài nhận 1 vật phẩm thường, các lần sau tùy loài và độ khó. Sóc Nâu ở Zone 02 dùng tỉ lệ theo độ khó ngay từ lần đầu. Tại Zone 03, Mật Ong Hổ Phách chỉ có trong Rương Vàng sau khi hạ Gấu Mật Rừng.'],
+ ['Rương Vàng Golem Cẩm Tú Cầu','Mỗi lần mở, kể cả lần đầu, có '+sunnyBosses.golem.crystalChance[1]+'% cơ hội nhận 1 Cẩm Tú Pha Lê ở Trung bình (Zone 05) và '+sunnyBosses.golem.crystalChance[2]+'% ở Khó (Zone 05). Rương luôn cho thêm 1 Chìa Khóa Cẩm Tú.'],
+ ['Rương Vàng Golem Trà My Đỏ','Zone 06 · Lần đầu nhận 1 Lõi Đá Hoa, các lần sau thêm 18 xu. Mỗi lần mở có '+sunnyBosses.red_golem.fragmentChance.join('% / ')+'% cơ hội nhận thêm 1 Mảnh Trà My Đỏ theo độ khó.'],
  ['Tọa độ bản đồ','Đơn vị px, X tăng sang phải và Y tăng xuống. Vị trí quái và đồ vật tính tại chân. Đường vàng là sàn một chiều, đường xanh là khối đặc.']
  ])+'<article id="hurtDemo" class="panel"><canvas width="192" height="160" aria-label="Hoạt ảnh quái thường trúng đòn"></canvas>'+
  '<div><h3>Thử hoạt ảnh Hurt</h3><p>Bấm Đánh liên tiếp để xem hoạt ảnh bắt đầu lại. Chọn Kết liễu để xem đòn cuối.</p>'+
  '<div class="line"><select aria-label="Quái thường"></select><button>Đánh</button><button>Kết liễu</button><button>Đặt lại</button><output></output></div></div></article>'+
- '<details><summary>Ảnh và GIF tham khảo</summary><div class="links">'+['universal-chest.gif','item-fx-v3.gif','potion-fx-v2.gif','potion-fx.gif','box.png','chest.png','heal.png'].map(f=>'<a href="shared/references/'+f+'" target="_blank">'+f+' ↗</a>').join('')+'</div></details>'
+ '<details><summary>Ảnh và GIF tham khảo</summary><div class="links">'+['universal-chest.gif','item-fx-v3.gif','potion-fx-v2.gif','potion-fx.gif','box.png','chest.png','heal.png'].map(f=>'<a href="references/ban-do-game/shared/references/'+f+'" target="_blank">'+f+' ↗</a>').join('')+'</div></details>'
  hurtExample()
 }
 function showChestGroups(areas,info){
@@ -274,9 +306,8 @@ function showEncounters(info){
  for(const a of entry.areas){
   if(!allowed(a,level))continue
   const traps=a.traps.filter(p=>p.feet&&p.active_difficulties.includes(keys[level]))
-  const marks=(a.marks||[]).filter(p=>p.kind==='key')
   const chests=a.chests.filter(p=>p.style!=='golden'&&!p.profile)
-  const points=[...a.enemies,...a.objects,...chests,...traps,...marks].filter(p=>allowed(p,level)).sort((a,b)=>a.feet[0]-b.feet[0])
+  const points=[...a.enemies,...a.objects,...chests,...traps].filter(p=>allowed(p,level)).sort((a,b)=>a.feet[0]-b.feet[0])
   if(info.areas[a.id].upperStops){
    addRow(a,'Trại mật',points.filter(p=>p.feet[1]>=0))
    addRow(a,'Tán thông',points.filter(p=>p.feet[1]<0))
@@ -397,7 +428,7 @@ function showSequences(activeAreas,info){
      setTimeout(()=>{img.style.visibility='';b.disabled=false},1340)
      return
     }
-    const frames=p.kind==='box'?(p.hits===1?[0,p.textures.length-1]:[0,1,p.textures.length-1]):p.textures.map((_,i)=>i)
+    const frames=p.purpose==='supplies'?[0,1]:p.kind==='box'?(p.hits===1?[0,p.textures.length-1]:[0,1,p.textures.length-1]):p.textures.map((_,i)=>i)
     const delay=p.kind==='box'||p.kind==='wall'?320:1000/12
     b.disabled=true
     frames.forEach((f,i)=>setTimeout(()=>img.src=base+p.textures[f],delay*i))
@@ -411,7 +442,7 @@ function showSequences(activeAreas,info){
  }
 }
 const sections={items:'Vật phẩm',tileset:'TileSet',tilemap:'TileMap',background:'Background',traps:'Bẫy',gates:'Cửa',drops:'Đồ rơi',scenery:'Cảnh vật',notes:'Tài liệu'}
-const sharedSections={...bestiary.categories,pictures:'Ảnh tham khảo',atlas:'Atlas',fx:'Hiệu ứng',clips:'GIF tham khảo'}
+const sharedSections={...bestiary.categories,atlas:'Atlas',fx:'Hiệu ứng'}
 const sharedFiles=[...bestiary.cards,...bestiary.sheets]
 function addResources(kind,folder,names,ext='png'){
  for(const name of names){
@@ -419,12 +450,10 @@ function addResources(kind,folder,names,ext='png'){
   sharedFiles.push({kind,file,path,source:path})
  }
 }
-addResources('pictures','references',['worker','drop','box','chest','heal','chest-seal-source'])
 addResources('atlas','items',[...chestFX.styles.map(name=>name+'_idle_192'),'chests_v4_6x8f_192','universal_open_192',commonBoxAtlas,'honey_jars_6f_128','Healing-Items-Atlas-128','shuriken-128x128','coin-star'])
 sharedFiles.push({kind:'atlas',path:'shared/enemies/bee-idle.png',file:'bee-idle.png',source:'Ong Mật · Bay',profile:'bee',clip:'bee-fly'})
 addResources('atlas','enemies',['snail-idle','snail-hit'])
-addResources('fx','items',[...chestFX.files,'shuriken-fx','heal-rise','heal-pillar','healing_aura','heart_potion_pickup','heart_potion_use',...['ivory','silver','orbit'].flatMap(n=>[n+'-front',n+'-back'])])
-addResources('clips','references',['chest-lock-unlock','universal-chest','item-fx-v3','potion-fx-v2','potion-fx'],'gif')
+addResources('fx','items',[...chestFX.files,'shuriken-fx','heal-rise','heal-pillar',...['ivory','silver','orbit'].flatMap(n=>[n+'-front',n+'-back'])])
 function zoneFiles(){
  const files=Object.entries({'tilemap/layout.js':'Dữ liệu tuyến và mặt va chạm',...entry.assets})
   .filter(([file])=>!file.startsWith('enemies/')&&!file.startsWith('bosses/'))
@@ -532,5 +561,8 @@ function gallery(){
 $('findAsset').oninput=gallery
 $('close').onclick=()=>$('lightbox').close()
 $('lightbox').onclick=e=>{if(e.target===$('lightbox'))$('lightbox').close()}
+new ResizeObserver(()=>{
+ if(!$('characterView').hidden)$('characterView').style.setProperty('--headerHeight',$('zoneHeader').offsetHeight+'px')
+}).observe($('zoneHeader'))
 window.addEventListener('hashchange',navigate)
 navigate()

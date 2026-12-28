@@ -1,0 +1,46 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/shared_assets_review/wood-parts/post-160x400.png" id="1"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/shared_assets_review/wood-parts/brace-320x320.png" id="2"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/zone-2/art/pine_hill02/fence-480x160.png" id="3"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/shared_kit_review/water_platform/wood_deck_capped_atlas_80.png" id="4"]
+
+[node name="ScaffoldVisual" type="Node2D"]
+texture_filter = 2
+
+[node name="Fence" type="Sprite2D" parent="."]
+texture = ExtResource("3")
+centered = false
+position = Vector2(0, -230)
+scale = Vector2(0.666667, 0.5)
+
+[node name="LeftPost" type="Sprite2D" parent="."]
+texture = ExtResource("1")
+centered = false
+position = Vector2(-28, -200)
+scale = Vector2(0.5, 0.5)
+
+[node name="RightPost" type="Sprite2D" parent="."]
+texture = ExtResource("1")
+centered = false
+position = Vector2(268, -200)
+scale = Vector2(0.5, 0.5)
+
+[node name="LeftBrace" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+centered = false
+position = Vector2(10, -178)
+scale = Vector2(0.5, 0.5)
+
+[node name="RightBrace" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+centered = false
+position = Vector2(150, -178)
+scale = Vector2(0.5, 0.5)
+flip_h = true
+
+[node name="Deck" type="Sprite2D" parent="."]
+texture = ExtResource("4")
+centered = false
+position = Vector2(0, -170)
+scale = Vector2(0.5, 0.5)

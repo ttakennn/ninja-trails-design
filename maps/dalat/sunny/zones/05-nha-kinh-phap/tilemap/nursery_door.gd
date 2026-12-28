@@ -1,6 +1,6 @@
 extends "res://map/dalat_sunny/sunny_route/field_object.gd"
 
-const ART := "res://map/dalat_sunny/map_final/conservatory05/art/nursery/"
+const ART := "res://map/dalat_sunny/zone-5/art/nursery/"
 const FPS := 25
 const BREAK_FRAME := 8
 const INTRO_FRAMES := 36
@@ -55,7 +55,7 @@ static func add_exit(parent: Node2D, feet: Vector2) -> void:
 	glow.size = Vector2(224,368)
 	glow.z_index = -4
 	var light := ShaderMaterial.new()
-	light.shader = preload("res://map/dalat_sunny/map_final/conservatory05/nursery_arch.gdshader")
+	light.shader = preload("res://map/dalat_sunny/zone-5/shaders/nursery_arch.gdshader")
 	glow.material = light
 	parent.add_child(glow)
 	portal.create_tween().set_loops().tween_method(

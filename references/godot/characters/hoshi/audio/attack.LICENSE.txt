@@ -1,0 +1,12 @@
+Fruit Guardians - attack.wav
+
+Primary sources: swish-7.wav and swish-13.wav from Swishes Sound Pack
+by artisticdude, Creative Commons Zero (CC0 1.0).
+https://opengameart.org/content/swishes-sound-pack
+
+Additional quiet blade layer: knifeSlice2.ogg from RPG Audio by Kenney Vleugels, CC0.
+https://kenney.nl/assets/rpg-audio
+License: https://creativecommons.org/publicdomain/zero/1.0/
+
+Changes: aligned weapon swishes, layered a quiet blade texture, filtered rumble
+and high frequencies, adjusted speed, faded and trimmed to 0.24 seconds.

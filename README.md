@@ -9,13 +9,14 @@ Mở [index.html](index.html) trực tiếp trong trình duyệt. Trang đọc c
 - [Zone 05 · Nhà kính Pháp](index.html#dalat/sunny/05-nha-kinh-phap) · [Phòng bí mật](index.html#dalat/sunny/05-nha-kinh-phap/z05_room)
 - [Zone 06 · Thác Datanla và lối tắt B](index.html#dalat/sunny/06-thac-datanla) · [Hang ngầm](index.html#dalat/sunny/06-thac-datanla/z06_cave)
 - [Zone 07 · Rừng sâu](index.html#dalat/sunny/07-rung-sau)
-- [Zone 08 · Vườn dâu](index.html#dalat/sunny/08-vuon-dau) · [Vua Dâu Hoàng Kim](index.html#bestiary/golden_king)
+- [Zone 08 · Vườn dâu](index.html#dalat/sunny/08-vuon-dau) · [Hầm bí mật · 3 Rương Vàng](index.html#dalat/sunny/08-vuon-dau/z08_room)
 - [Zone 09 · Quảng trường Lâm Viên](index.html#dalat/sunny/09-quang-truong-lam-vien) · [Vua Dâu Đà Lạt](index.html#bestiary/boss)
 - [Hang mật bí ẩn](index.html#dalat/sunny/03-trai-mat/hang-mat) · [Gấu Mật Rừng](index.html#bestiary/bear) · [Thiết kế chuyển động](maps/dalat/sunny/zones/03-trai-mat/bosses/gau-mat-rung/Gau_Mat_Rung_Animation_Design.pdf)
 - [Quy tắc và hoạt ảnh chung](index.html#shared)
 - [Quái và Rương chung theo độ khó · Zone 04–08](DE-XUAT-ZONE-04-08.md) · Đã áp dụng trong atlas. Mở Gameplay → Nhóm canh rương để thử từng nhóm trên bản đồ.
 - [Quái/Boss](index.html#bestiary) · [Bé Dâu](index.html#bestiary/slime) · [Sóc Nâu](index.html#bestiary/squirrel) · [Ong Mật](index.html#bestiary/bee) · [Sóc Nâu Boss](index.html#bestiary/guardian)
-- [Tài nguyên dùng chung](index.html#resources) · Ảnh tham khảo, atlas, FX và GIF. Tìm theo tên tệp hoặc chọn nhóm để xem ảnh gốc.
+- [Tham khảo](index.html#references) · [Ảnh, cảnh và mã nguồn lưu trữ từ Godot](references/README.md).
+- [Tài nguyên dùng chung](index.html#resources) · Hồ sơ quái, Boss, atlas và FX đang dùng. Tìm theo tên tệp hoặc chọn nhóm để xem ảnh gốc.
 - [Nhân vật · Hoshi](index.html#characters/hoshi/ultimate) · [Miso](index.html#characters/miso/ultimate)
 - Nút cảm ứng V5 · [Hoshi](index.html#characters/hoshi/touch) · [Miso](index.html#characters/miso/touch)
 
@@ -49,7 +50,7 @@ ban-do-game/
   shared/character-art.js     Ảnh chuẩn, bảng màu, đường dẫn atlas và nhịp từng khung
   shared/items/               Sprite dùng chung
   shared/touch-v5/            Ảnh điện thoại, tablet và GIF cụm nút của Hoshi và Miso
-  shared/references/          GIF và hình tham khảo của bản cũ
+  references/ban-do-game/     Hình và GIF cũ của thư viện dùng chung
   maps/dalat/sunny/zones/
     01-ga-da-lat/
     02-doi-thong/
@@ -83,20 +84,20 @@ Giữ ảnh theo nhóm enemies, bosses, items, drops, traps, gates, tileset, til
 
 ## Nguồn và phạm vi
 
-Trong bản duyệt Zone 04–09, thùng Common dùng chung va chạm và phần thưởng với Zone 01–03. Hai thùng hồi máu ở quảng trường giữ nguyên. Rương thường dùng Rương chung. Rương sau khi hạ Boss dùng Vàng · Hiếm, riêng Vua Dâu Đà Lạt dùng Rương Boss. Hoạt ảnh của cả chín Zone lấy từ `ui/chest-fx.js` và `shared/items/`.
+Trong bản duyệt Zone 04–09, thùng Common dùng chung va chạm và phần thưởng với Zone 01–03. Thùng tiếp tế trước G1 ở quảng trường rơi 1–3 bình máu và 10–15 phi tiêu. Rương thường dùng Rương chung. Rương sau khi hạ Boss dùng Vàng · Hiếm, riêng Vua Dâu Đà Lạt dùng Rương Boss. Hoạt ảnh của cả chín Zone lấy từ `ui/chest-fx.js` và `shared/items/`.
 
 **Nền Zone 04–09** · Chín ảnh PNG dùng tài nguyên có sẵn (`art_source: existing`). Mỗi pixel của sprite cảnh vật tương ứng với một pixel bản đồ. Bầu trời, vòm, cột và bệ được ghép từ ảnh hoặc vùng atlas ở kích thước gốc. Tranh nền đã vẽ liền được giữ ở kích thước gốc. Khung tổng quan thu nhỏ toàn cảnh theo chiều rộng trang. Nhân vật, quái, vật phẩm và bẫy giữ kích thước gameplay.
 
 **Zone 05–09** · Địa hình lấy từ `route_layout.gd` sau khi áp dụng các thay đổi trong `read_route()`. Các tệp đăng ký của từng Zone dùng chung thông số Boss và bảng Gameplay trong `ui/sunny.js`. Dữ liệu lưu cục bộ, cần cập nhật khi thay đổi Godot.
 
 - Chọn một cổng rồi bấm nút dưới khung chi tiết để xem điểm đến. Atlas cho phép xem trước phòng và lối tắt. Điều kiện mở trong game nằm ở phần mô tả. Lối tắt A nối Zone 03 với 05. Lối tắt B đi qua hang ngầm Zone 06 tới Zone 08.
-- Ở mức Khó, tìm mảnh khóa số 3 trong Hang mật, số 5 trong phòng bí mật Nhà kính Pháp và số 6 ở mỏm đá trên thác. Chọn Hầm bí mật trong Zone 08 để xem Vua Dâu Hoàng Kim.
-- Bật Va chạm để xem vùng nước nguy hiểm. Khung chi tiết hiển thị đá bay, bệ guồng nước và gỗ qua thác. Cầu, bẫy và cổng được minh họa tại một thời điểm. Zone 07 dùng `active_difficulties` của thiết kế cho gỗ lăn và dây gai. Godot hiện đọc `levels` nên có thể bật cả hai từ mức Dễ.
+- Mỗi lần mở Rương Vàng Golem ở Zone 05 đều nhận 1 Chìa Khóa Cẩm Tú. Để thử mở hầm, chọn mức Khó từ Zone 05, hạ Golem, mở rương rồi sang Zone 08 và đánh cửa hầm một lần. Đổi độ khó, tải lại trang hoặc thử lại trận Golem sẽ đặt lại chìa.
+- Bật Va chạm để xem vùng nước nguy hiểm. Khung chi tiết hiển thị đá bay, bệ guồng nước và gỗ qua thác. Cầu, bẫy và cổng được minh họa tại một thời điểm. Zone 07 có 1 / 2 / 3 cụm gai ở Dễ / Trung bình / Khó.
 - Chọn Boss để thử hạ và mở rương tại vị trí mẫu. Trong game, rương xuất hiện trên sàn dưới nơi Boss gục. Các hồ sơ dùng ảnh tĩnh khi game chỉ có một tư thế. Atlas không lưu tiến độ nhặt khóa hoặc phần thưởng.
 
 **Zone 04 · Vườn Cẩm Tú Cầu** · Nền xuất từ Godot bằng `route_layout.gd` sau khi gọi `read_route()` và `mount()`. Vùng chơi rộng 7540 × 1030 px, nền bắt đầu ở Y = −610. Hố đầu có trụ, khoảng nhảy cuối không có trụ. Chọn cổng trên bản đồ rồi bấm nút dưới khung chi tiết để chuyển giữa Zone 03 và 04.
 
-Dây gai dưới dốc hoa có ở mọi mức. Trung bình thêm gai ở đáy khoảng nhảy cuối, Khó thêm gai trước đường lát đá. Đi ngang để vào lối dưới hoặc nhảy lên dốc hoa. Năm thùng Common vỡ sau một đòn. Bật Va chạm để xem vùng nhận đòn và vị trí gai.
+Dây gai dưới dốc hoa có ở mọi mức. Trung bình thêm gai ở đáy khoảng nhảy cuối, Khó thêm gai trước đường lát đá. Đi ngang để vào lối dưới hoặc nhảy lên dốc hoa. Zone 04 có 7 / 9 / 11 thùng Common ở mức Dễ / Trung bình / Khó. Mỗi thùng vỡ sau một đòn. Bật Va chạm để xem vùng nhận đòn và vị trí gai.
 
 **Zone 03 · Bản đề xuất để duyệt** · Địa hình lấy từ Godot. Bố trí mới chỉ có trong atlas. Tại Trung bình và Khó, chọn Leo thông, Ong trên tán, Gỗ di động hoặc Lối tắt A để xem tuyến trên. Ong Mật ở cả hai tầng là quái thường. Hạ ong trên tán để mở lối tắt A.
 
@@ -110,8 +111,8 @@ Trong hồ sơ Gấu, chọn Vung hũ mật, Nện hũ mật hoặc Gọi ong. B
 
 Bản chụp dữ liệu thủ công ngày 21/12/2026. Toàn bộ hình là tài nguyên sẵn có. Khi đổi gameplay trong Godot, cập nhật lại dữ liệu atlas tương ứng. Trang không đọc trực tiếp dự án khi mở và không ghi ngược vào game.
 
-- Zone 01 giữ ảnh ghép của bản xem trước. Thùng Common tập trung dưới mái chờ, trong vòm trái và trên mái toa hàng. Địa hình theo station_front.tscn, station_front.gd và pine_connector05/station_hill_route.gd. RailYard/LowerPassage, RailScaffold và PineConnector cũ bị ẩn khi chơi. Xem [handoff sân ga](maps/dalat/sunny/zones/01-ga-da-lat/notes/HANDOFF.md) trong ngữ cảnh cây thư mục Godot gốc.
-- Zone 02 lấy dữ liệu từ sunny_route/route_data.tres, sunny_route/route_layout.gd và map_final/pine_hill02/pine_hill.tscn. Cành đã vẽ vào cây. Căn nhà mật thuộc Zone 03. Trong Gameplay, chọn rương để mô phỏng hạ từng quái canh trên bản đồ. Mức Dễ có thêm một Bé Dâu sau dốc. Rương dưới chân vách hiện từ đầu và mở khóa sau khi hạ Bé Dâu và Sóc Nâu. Chỉ Trung bình và Khó có cửa vào kho. Hạ Sóc canh cửa trước khi đánh cửa 3 lần. Bản đề xuất có hai cụm thùng ở hàng rào và chân vách. Rương chung nằm trên đồi, Rương Vàng do Sóc Nâu Boss canh giữ trong kho, luôn cho xu và 1–3 Thông thường, có cơ hội thêm Thông Vàng. Sóc thường chỉ rơi xu và có cơ hội rơi Thông thường. Bố cục thùng Common của Zone 01 và 02 đã đồng bộ với Godot.
+- Zone 01 giữ ảnh ghép của bản xem trước. Thùng Common tập trung dưới mái chờ, trong vòm trái và trên mái toa hàng. Địa hình theo station_front.tscn, station_front.gd và zone-1/scripts/station_hill_route.gd. RailYard/LowerPassage, RailScaffold và PineConnector cũ bị ẩn khi chơi. Tài liệu bàn giao 9 Zone nằm ở `map/dalat_sunny/shared/HANDOFF.md` trong dự án Godot.
+- Zone 02 lấy dữ liệu từ sunny_route/route_data.tres, sunny_route/route_layout.gd và zone-2/scenes/pine_hill.tscn. Cành đã vẽ vào cây. Căn nhà mật thuộc Zone 03. Trong Gameplay, chọn rương để mô phỏng hạ từng quái canh trên bản đồ. Mức Dễ có thêm một Bé Dâu sau dốc. Rương dưới chân vách hiện từ đầu và mở khóa sau khi hạ Bé Dâu và Sóc Nâu. Chỉ Trung bình và Khó có cửa vào kho. Hạ Sóc canh cửa trước khi đánh cửa 3 lần. Bản đề xuất có hai cụm thùng ở hàng rào và chân vách. Rương chung nằm trên đồi, Rương Vàng do Sóc Nâu Boss canh giữ trong kho, luôn cho xu và 1–3 Thông thường, có cơ hội thêm Thông Vàng. Sóc thường chỉ rơi xu và có cơ hội rơi Thông thường. Bố cục thùng Common của Zone 01 và 02 đã đồng bộ với Godot.
 - Trong Gameplay của Zone 02, chọn Dash phá gỗ hoặc Nhảy né để so sánh cùng một đợt gỗ. Ở Trung bình và Khó, thử Chiêu cuối Hoshi để xem Địa Chấn Đuôi Sóc tiếp tục ngay cả khi Boss đã về 0 HP.
 - Độ khó và thưởng theo route_stage.gd, route_trap.gd, station_potion.gd, station_dart.gd, enemy.gd và loot.gd. Quái đầu tiên tính theo loài trong toàn bộ lượt chơi.
 - Các scene, script và TileSet kèm theo là bản tham chiếu giữ đường dẫn res:// của dự án. Mở bằng Godot trong dự án gốc. Bản đồ trên web minh họa lớp ảnh và hình học, có thể khác Godot ở hiệu ứng, mép đất, màu và camera. Việc chọn phòng cho phép xem trước cả khi chưa phá cửa. Trang không mô phỏng vật lý hoặc xác nhận khả năng đi qua màn.

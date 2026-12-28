@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/shared_assets_review/map_assets_v2/glass_intact.tres" id="1"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/shared_assets_review/map_assets_v2/glass_collapsed.tres" id="2"]
+
+[node name="glass" type="Node2D"]
+texture_filter = 2
+
+[node name="Intact" type="Sprite2D" parent="."]
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-543, -724)
+
+[node name="Collapsed" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-543, -724)

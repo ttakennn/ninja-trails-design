@@ -1,0 +1,58 @@
+[gd_resource type="TileSet" format=3 uid="uid://ckhb1k400qatb"]
+
+[ext_resource type="Texture2D" uid="uid://dsrm4wphihir1" path="res://maps/orchard_village/tiles/items/terrain/village_grass_soil_pair.png" id="1_maekj"]
+[ext_resource type="Texture2D" uid="uid://djnyq02be8r0q" path="res://maps/orchard_village/tiles/items/terrain/village2_grass_slope_02.png" id="2_fag6x"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2yhcq"]
+resource_name = "Zone 1 grass and soil"
+texture = ExtResource("1_maekj")
+margins = Vector2i(3, 3)
+texture_region_size = Vector2i(20, 20)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_udoei"]
+resource_name = "Grass slope"
+texture = ExtResource("2_fag6x")
+margins = Vector2i(35, 0)
+texture_region_size = Vector2i(40, 80)
+0:0/next_alternative_id = 3
+0:0/0 = 0
+0:0/1 = 1
+0:0/1/flip_h = true
+0:0/1/texture_origin = Vector2i(-10, -30)
+0:0/1/z_index = 1
+0:0/1/physics_layer_0/polygon_0/points = PackedVector2Array(-10, -10, 30, 10, 30, 70, -10, 70)
+0:0/2 = 2
+0:0/2/texture_origin = Vector2i(-10, -30)
+0:0/2/z_index = 1
+0:0/2/physics_layer_0/polygon_0/points = PackedVector2Array(-10, 10, 30, -10, 30, 70, -10, 70)
+
+[resource]
+resource_name = "Zone 4 Grass and Soil (items)"
+tile_size = Vector2i(20, 20)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_2yhcq")
+sources/42 = SubResource("TileSetAtlasSource_udoei")

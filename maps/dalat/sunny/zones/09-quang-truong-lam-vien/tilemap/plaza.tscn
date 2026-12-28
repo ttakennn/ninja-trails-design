@@ -1,12 +1,20 @@
 [gd_scene load_steps=5 format=3]
 
-[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/plaza09/art/festival-west.png" id="west"]
-[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/plaza09/art/festival-east.png" id="east"]
-[ext_resource type="TileSet" path="res://map/dalat_sunny/map_final/plaza09/strawberry_platforms.tres" id="platforms"]
-[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/strawberry08/art/garden-atlas.png" id="garden"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/zone-9/art/festival-west.png" id="west"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/zone-9/art/festival-east.png" id="east"]
+[ext_resource type="TileSet" path="res://map/dalat_sunny/zone-9/tilesets/strawberry_platforms.tres" id="platforms"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/zone-8/art/garden-atlas.png" id="garden"]
 
 [node name="LamVienPlaza" type="Node2D"]
 texture_filter = 2
+
+[node name="PlazaShade" type="ColorRect" parent="."]
+z_index = -3
+offset_top = -150.0
+offset_right = 4320.0
+offset_bottom = 666.0
+mouse_filter = 2
+color = Color(0.141176, 0.227451, 0.278431, 0.15)
 
 [node name="Market" type="Sprite2D" parent="."]
 z_index = -14

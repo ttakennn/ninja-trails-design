@@ -1,0 +1,21 @@
+#villageReview{display:grid;gap:16px}
+#villageFrame{position:relative;overflow:hidden;background:#223639;border-radius:12px;isolation:isolate}
+#villageWorld{position:absolute;top:0;left:0;transform-origin:top left}
+#villageOverlay{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#villageOverlay img{display:block;width:100%}
+#villageOverlay::after{content:"";position:absolute;top:0;bottom:0;left:var(--split);width:2px;transform:translateX(-2px);background:white}
+#villageModes{flex-wrap:wrap}
+#villageConcept,#villageDemo{display:block;width:100%}
+#villageDemo{background:linear-gradient(#14272c,#2d4748)}
+.villagePiece{position:absolute;max-width:none;image-rendering:auto}
+.villagePiece .arrivalSprite{display:block;max-width:none;image-rendering:auto}
+.villagePiece[data-layer=Foreground]{z-index:1}
+#villagePan input,#villageCompare input{flex:1;accent-color:var(--mint);padding:0}
+#villagePan output{min-width:115px;text-align:right;font-variant-numeric:tabular-nums;color:var(--mint)}
+#villageLayers{display:grid;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+#villageLayers button{font-size:13px;padding:7px 11px}
+#villageSwitches,#villageFiles{display:flex;gap:7px;flex-wrap:wrap}
+#villageSwitches button[aria-pressed=false]{color:var(--muted);background:var(--bg)}
+#villageLayers summary{cursor:pointer;color:var(--mint)}
+#villageFiles{margin-top:12px}
+#villageFiles a{padding:5px 9px;border-radius:6px;background:var(--bg);font-size:13px}

@@ -4,23 +4,6 @@ registry["dalat/sunny/05-nha-kinh-phap"].areas = [
     "checkpoint": [120,560],
     "chests": [
       {
-        "feet": [3432,644],
-        "when": "defeat_hydrangea_golem",
-        "id": "z05:hydrangea_golem:reward",
-        "requires_defeats": [
-          "z05:hydrangea_golem"
-        ],
-        "levels": [
-          "easy",
-          "medium",
-          "hard"
-        ],
-        "routeReward": true,
-        "style": "golden",
-        "rarity": "rare",
-        "label": "Rương Vàng · Hiếm"
-      },
-      {
         "feet": [1940,284],
         "id": "z05:bridge_chest",
         "levels": [
@@ -66,26 +49,6 @@ registry["dalat/sunny/05-nha-kinh-phap"].areas = [
       }
     ],
     "enemies": [
-      {
-        "arena": [
-          3100,
-          408,
-          4100,
-          644
-        ],
-        "feet": [3432,644],
-        "id": "z05:hydrangea_golem",
-        "kind": "golem",
-        "levels": [
-          "easy",
-          "medium",
-          "hard"
-        ],
-        "patrol": 170,
-        "boss": true,
-        "profile": "golem",
-        "texture": "bosses/golem-review-pose-28.png"
-      },
       {
         "feet": [1240,378],
         "id": "z05:entrance_flower",
@@ -167,7 +130,10 @@ registry["dalat/sunny/05-nha-kinh-phap"].areas = [
           "hard"
         ],
         "patrol": 50
-      }
+      },
+      {"id":"z05:door_slime","kind":"slime","feet":[3430,644],"patrol":90},
+      {"id":"z05:door_squirrel","kind":"squirrel","feet":[4000,644],"patrol":68,"levels":["medium","hard"]},
+      {"id":"z05:wall_flower","kind":"hydrangea","feet":[3850,408],"patrol":0,"levels":["hard"]}
     ],
     "id": "z05",
     "moving": [],
@@ -201,28 +167,20 @@ registry["dalat/sunny/05-nha-kinh-phap"].areas = [
         "label": "Thùng Common"
       },
       {
-        "fallback_hits": 6,
+        "requires_defeats": [],
         "feet": [3752,644],
         "hits": 3,
         "id": "z05:door",
         "kind": "wall",
         "levels": [
-          "easy",
           "medium",
           "hard"
         ],
         "rect": [
           3626,
-          470,
+          479,
           252,
           165
-        ],
-        "rock_enemy": "z05:hydrangea_golem",
-        "rock_target_rect": [
-          3662,
-          496,
-          180,
-          148
         ],
         "textures": [
           "gates/passage-sealed.png",
@@ -258,7 +216,6 @@ registry["dalat/sunny/05-nha-kinh-phap"].areas = [
         "id": "enter_z05_room",
         "landing": [139,490],
         "levels": [
-          "easy",
           "medium",
           "hard"
         ],
@@ -277,7 +234,49 @@ registry["dalat/sunny/05-nha-kinh-phap"].areas = [
         "used_shortcut": "shortcut_a"
       }
     ],
-    "props": [],
+    "props": [
+      {"texture":"scenery/hydrangea-240x160-26.png","rect":[360,13,203,142],"z":-21,"flip":true},
+      {"texture":"scenery/white-flowers-160x120-28.png","rect":[523,65,142,90],"z":-21},
+      {"id":"Shortcut","texture":"tileset/conservatory-tiles.png","atlas_xy":[2176,0],"rect":[330,136,384,512],"z":-20},
+      {"texture":"scenery/fern-200x120-28.png","rect":[1420,549,177,104],"z":-12,"flip":true},
+      {"texture":"scenery/hydrangea-240x160-26.png","rect":[1512,511,203,142],"z":-12,"flip":true},
+      {"texture":"scenery/fern-200x120-28.png","rect":[3585,103,177,104],"z":-12},
+      {"texture":"scenery/white-flowers-160x120-28.png","rect":[3790,117,142,90],"z":-12,"flip":true},
+      {"texture":"scenery/fern-200x120-28.png","rect":[4113,103,177,104],"z":-12},
+      {"id":"PergolaCourt","texture":"tileset/conservatory-tiles.png","atlas_xy":[1664,512],"rect":[3598,184,768,384],"z":-11},
+      {"texture":"scenery/white-flowers-160x120-28.png","rect":[2,479,142,90],"z":-10,"flip":true},
+      {"texture":"scenery/fern-200x120-28.png","rect":[300,465,177,104],"z":-10,"flip":true},
+      {"texture":"scenery/fern-200x120-28.png","rect":[805,283,177,104],"z":-10},
+      {"texture":"scenery/white-flowers-160x120-28.png","rect":[850,297,142,90],"z":-10,"flip":true},
+      {"texture":"scenery/hydrangea-240x160-26.png","rect":[1262,245,203,142],"z":-10,"flip":true},
+      {"texture":"scenery/hydrangea-240x160-26.png","rect":[1673,151,203,142],"z":-10},
+      {"texture":"scenery/fern-200x120-28.png","rect":[1795,189,177,104],"z":-10},
+      {"texture":"scenery/white-flowers-160x120-28.png","rect":[2286,203,142,90],"z":-10,"flip":true},
+      {"texture":"scenery/fern-200x120-28.png","rect":[2510,189,177,104],"z":-10,"flip":true},
+      {"texture":"scenery/white-flowers-160x120-28.png","rect":[2756,245,142,90],"z":-10,"flip":true},
+      {"texture":"scenery/fern-200x120-28.png","rect":[2992,231,177,104],"z":-10,"flip":true},
+      {"texture":"scenery/fern-200x120-28.png","rect":[3111,549,177,104],"z":-10},
+      {"texture":"scenery/white-flowers-160x120-28.png","rect":[3170,563,142,90],"z":-10,"flip":true},
+      {"texture":"scenery/hydrangea-240x160-26.png","rect":[3401,275,203,142],"z":-10},
+      {"texture":"scenery/white-flowers-160x120-28.png","rect":[3543,327,142,90],"z":-10},
+      {"texture":"scenery/fern-200x120-28.png","rect":[3975,313,177,104],"z":-10},
+      {"texture":"scenery/fern-200x120-28.png","rect":[4430,465,177,104],"z":-10,"flip":true},
+      {"texture":"scenery/hydrangea-240x160-26.png","rect":[4560,427,203,142],"z":-10,"flip":true},
+      {"texture":"scenery/white-flowers-160x120-28.png","rect":[4715,479,142,90],"z":-10},
+      {"id":"WestCourt","texture":"tileset/conservatory-tiles.png","atlas_xy":[0,0],"rect":[412,352,1152,384],"z":-8},
+      {"id":"GlassBridge","texture":"tileset/conservatory-tiles.png","atlas_xy":[1152,0],"rect":[1690,272,1024,384],"z":-8},
+      {"id":"EastCourt","texture":"tileset/conservatory-tiles.png","atlas_xy":[0,384],"rect":[3400,384,1152,384],"z":-8},
+      {"id":"FlowerPier","texture":"tileset/conservatory-tiles.png","atlas_xy":[1152,384],"rect":[2760,304,512,384],"z":-8},
+      {"texture":"scenery/fern-200x120-28.png","rect":[1875,409,177,104],"z":-6},
+      {"texture":"scenery/white-flowers-160x120-28.png","rect":[1914,423,142,90],"z":-6,"flip":true},
+      {"texture":"scenery/fern-200x120-28.png","rect":[2371,409,177,104],"z":-6},
+      {"texture":"scenery/fern-200x120-28.png","rect":[3510,549,177,104],"z":-6,"flip":true},
+      {"texture":"scenery/fern-200x120-28.png","rect":[3826,549,177,104],"z":-6,"flip":true},
+      {"id":"LowArcade","texture":"tileset/conservatory-tiles.png","atlas_xy":[0,768],"rect":[1770,488,768,256],"z":-5},
+      {"id":"WestGround","texture":"tileset/conservatory-tiles.png","atlas_xy":[0,1280],"rect":[0,536,2432,512],"z":-4},
+      {"id":"EastGround","texture":"tileset/conservatory-tiles.png","atlas_xy":[0,1792],"rect":[2432,536,2432,512],"z":-4},
+      {"texture":"scenery/checkpoint.png","rect":[107,457,105,103],"z":-1}
+    ],
     "size": [4860,960],
     "surfaces": [
       {
@@ -312,7 +311,7 @@ registry["dalat/sunny/05-nha-kinh-phap"].areas = [
       {
         "id": "west_ramp",
         "points": [
-          [440,560],
+          [476,542],
           [804,378]
         ],
         "type": "one_way_slope"
@@ -321,7 +320,7 @@ registry["dalat/sunny/05-nha-kinh-phap"].areas = [
         "id": "east_ramp",
         "points": [
           [4128,408],
-          [4420,560]
+          [4385,542]
         ],
         "type": "one_way_slope"
       },
@@ -394,19 +393,57 @@ registry["dalat/sunny/05-nha-kinh-phap"].areas = [
   {
     "chests": [
       {
-        "feet": [790,490],
-        "id": "z05_room:chest",
-        "secret": true,
+        "feet": [1710,490],
+        "when": "defeat_hydrangea_golem",
+        "id": "z05_room:hydrangea_golem:reward",
+        "requires_defeats": [
+          "z05_room:hydrangea_golem"
+        ],
+        "levels": [
+          "medium",
+          "hard"
+        ],
         "routeReward": true,
-        "style": "universal",
-        "rarity": "common",
-        "label": "Rương chung"
+        "run_key": "hydrangea-key",
+        "secret": true,
+        "style": "golden",
+        "rarity": "rare",
+        "label": "Rương Vàng · Hiếm"
       }
     ],
-    "enemies": [],
+    "enemies": [
+      {"id":"z05_room:west_guard","kind":"slime","feet":[600,490],"patrol":60},
+      {"id":"z05_room:east_guard","kind":"slime","feet":[970,490],"patrol":60},
+      {
+        "arena": [
+          1160,
+          120,
+          1937,
+          490
+        ],
+        "feet": [1710,490],
+        "id": "z05_room:hydrangea_golem",
+        "kind": "golem",
+        "levels": [
+          "medium",
+          "hard"
+        ],
+        "patrol": 100,
+        "boss": true,
+        "profile": "golem",
+        "art_height": 141,
+        "texture": "bosses/Golem-idle_v1.png"
+      }
+    ],
     "id": "z05_room",
+    "levels": ["medium","hard"],
     "moving": [],
-    "objects": [],
+    "objects": [
+      {"id":"z05_room:entry_box","kind":"box","feet":[340,490],"hits":1,"label":"Thùng Common"},
+      {"id":"z05_room:entry_pair","kind":"box","feet":[396,490],"hits":1,"label":"Thùng Common","levels":["medium"]},
+      {"id":"z05_room:guard_box","kind":"box","feet":[790,490],"hits":1,"label":"Thùng Common","levels":["hard"]},
+      {"id":"z05_room:rest_box","kind":"box","feet":[1120,490],"hits":1,"label":"Thùng Common","levels":["medium"]}
+    ],
     "parallax": [],
     "portals": [
       {
@@ -416,7 +453,9 @@ registry["dalat/sunny/05-nha-kinh-phap"].areas = [
         "target": "z05"
       }
     ],
-    "props": [],
+    "props": [
+      {"id":"NurseryFloor","texture":"tileset/conservatory-tiles.png","atlas_xy":[0,1024],"rect":[0,486,2304,256],"z":-12}
+    ],
     "size": [2226,720],
     "surfaces": [
       {
@@ -449,17 +488,6 @@ registry["dalat/sunny/05-nha-kinh-phap"].areas = [
     "traps": [],
     "water": [],
     "camera_top": -80,
-    "marks": [
-      {
-        "kind": "key",
-        "id": "key_5",
-        "feet": [912,490],
-        "levels": [
-          "hard"
-        ],
-        "texture": "items/fragment.png",
-        "label": "Mảnh khóa 5"
-      }
-    ]
+    "marks": []
   }
 ]

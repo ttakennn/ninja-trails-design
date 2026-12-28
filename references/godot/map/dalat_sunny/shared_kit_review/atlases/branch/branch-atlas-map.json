@@ -1,0 +1,68 @@
+{
+  "atlas": "branch-platform-atlas-80.png",
+  "grid": [
+    5,
+    1
+  ],
+  "cell_px": [
+    80,
+    80
+  ],
+  "world_cell": [
+    40,
+    40
+  ],
+  "scale": 0.5,
+  "cells": {
+    "left_cap": [
+      0,
+      0
+    ],
+    "middle_variants": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "right_cap": [
+      4,
+      0
+    ]
+  },
+  "art_source": "host_image",
+  "sources": [
+    "branch-source-magenta.png",
+    "branch-left-source-magenta.png"
+  ],
+  "note": "Caps and three middle sections extracted and blended. Ground contact and edge joins require visual review in Godot; right cap is mirrored.",
+  "atlas_padded": {
+    "file": "branch-platform-atlas-80-padded.png",
+    "size_pixels": [
+      420,
+      84
+    ],
+    "texture_region_size": [
+      80,
+      80
+    ],
+    "margins": [
+      2,
+      2
+    ],
+    "separation": [
+      4,
+      4
+    ],
+    "extrusion_pixels": 2
+  },
+  "surface_y_source_approx": 20,
+  "collision_note": "Suggested one-way collision y≈20 source px; confirm on visual art in Godot."
+}

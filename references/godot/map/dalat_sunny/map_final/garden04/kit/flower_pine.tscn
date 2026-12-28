@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/shared/scenery/pine-a.png" id="pine_a"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/sunny_route/art/map-design/tiles-watercolor-v1/shared-assets-v1/plants-v1/fern-200x120-25.png" id="fern"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/sunny_route/art/map-design/tiles-watercolor-v1/shared-assets-v1/plants-v1/hydrangea-240x160-26.png" id="mopheads"]
+
+[node name="FlowerPine" type="Node2D"]
+
+[node name="Pine" type="Sprite2D" parent="."]
+position = Vector2(-325, -692)
+texture = ExtResource("pine_a")
+centered = false
+
+[node name="Fern" type="Sprite2D" parent="."]
+position = Vector2(-36, -91)
+texture = ExtResource("fern")
+centered = false
+
+[node name="Hydrangeas" type="Sprite2D" parent="."]
+position = Vector2(-177, -126)
+texture = ExtResource("mopheads")
+centered = false

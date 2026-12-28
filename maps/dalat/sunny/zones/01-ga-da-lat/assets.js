@@ -40,7 +40,6 @@ registry["dalat/sunny/01-ga-da-lat"].assets = {
   "scenery/pine-b.png": "res://map/dalat_sunny/map_final/pine_hill02/art/pine-b.png",
   "tilemap/station_front.gd": "res://map/dalat_sunny/map_final/station_front/station_front.gd",
   "tilemap/station_hill_route.gd": "res://map/dalat_sunny/map_final/pine_connector05/station_hill_route.gd",
-  "notes/HANDOFF.md": "res://map/dalat_sunny/map_final/station_front/HANDOFF.md",
   "tileset/station_front_tiles.tres": "res://map/dalat_sunny/map_final/station_front/station_front_tiles.tres",
   "tileset/station-clean-forecourt-80.png": "res://map/dalat_sunny/map_final/watercolor_v1/station_front/station-clean-forecourt-80.png",
   "tileset/station-clean-waiting-80.png": "res://map/dalat_sunny/map_final/watercolor_v1/station_front/station-clean-waiting-80.png",

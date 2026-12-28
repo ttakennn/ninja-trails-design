@@ -1,0 +1,831 @@
+@font-face{font-family:DepartureViet;src:url('../shared/gameplay/DepartureMonoViet-Regular.otf') format('opentype');font-display:swap}
+#gameNav{margin:0 0 8px;padding:0 0 18px;border:0;border-bottom:1px solid var(--line)}
+#gameNav span:last-child{display:none}
+#gameViewer{display:grid;gap:13px;min-width:0;grid-template-columns:minmax(0,1fr);--menuImage:url('../shared/gameplay/main_menu/background-hoshi-miso.png')}
+#screenSteps{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#screenSteps a{display:flex;align-items:center;gap:9px;color:var(--muted);padding:8px 12px;border-radius:10px;font-weight:600;border:1px solid transparent}
+#screenSteps b{font-size:11px;font-variant-numeric:tabular-nums;background:#24363c;color:#cbdbdc;padding:3px 6px;border-radius:6px}
+#screenSteps a:hover{background:var(--panel);color:white}
+#screenSteps a[aria-current=step]{color:var(--mint);border-color:#36544f;background:#203936}
+#screenSteps a[aria-current=step] b{background:var(--mint);color:#10251f}
+#screenZoom{padding:10px;display:grid;place-items:center}
+#menuReview{margin-left:auto;background:var(--mint);color:#10251f;font-weight:650;border-radius:9px;padding:9px 14px}
+#menuReview:hover{background:#b5f4df}
+#reviewBar{display:flex;flex:1;gap:14px;align-items:center;font-size:13px}
+#reviewBar:has(#loadingRoute:not([hidden]),#beamHeroes){flex-wrap:wrap}
+#loadingRoute,#reviewBar #beamMap{color:var(--mint);padding:7px 10px}
+#reviewBar #beamHeroes{flex-shrink:0}
+#reviewBar strong{margin-right:auto;font-size:16px}
+#reviewBar span{color:var(--amber);margin-left:10px;font-size:13px;font-weight:500}
+#gameViewer.reviewing #screenFrame{min-width:0;width:min(100%,max(580px,calc((100dvh - 216px)*16/9)));margin:auto}
+#screenDialog #gameViewer.reviewing #screenFrame{width:min(100%,calc((100dvh - 156px)*16/9))}
+@media(max-width:820px){
+ #gameViewer>.line:first-child:has(#menuReview:not([hidden])){flex-wrap:wrap}
+ #gameViewer:has(#menuReview:not([hidden])) #screenSteps{flex-basis:100%}
+ #reviewBar{gap:8px;font-size:12px}
+ #reviewBar strong{font-size:14px}
+ #reviewBar span{display:block;font-size:11px;margin:0}
+ #reviewReplay,#reviewManual{padding:7px}
+}
+@media(max-width:560px){
+ #reviewBar{flex-wrap:wrap}
+ #reviewBar strong{flex-basis:100%}
+ #reviewBar span{display:inline;margin-left:5px}
+}
+#screenInfo{font-size:13px;gap:12px 24px}
+#screenTip{flex:1 1 300px;overflow-wrap:anywhere}
+#screenProgress{display:flex;align-items:center;gap:10px;color:var(--muted)}
+#screenUnlock{color:white}
+#loadingTools,#loadingTools label{display:flex;align-items:center;gap:10px;font-size:13px}
+#loadingTools{flex-wrap:wrap;gap:10px 24px}
+#loadingTools strong{color:var(--amber)}
+#loadingTools>label:first-of-type{flex:1 1 240px}
+#loadingTools input{margin:0;accent-color:var(--mint);cursor:pointer}
+#loadingAmount{flex:1;min-width:76px}
+#loadingValue{min-width:4ch;color:var(--mint);text-align:right;font-variant-numeric:tabular-nums}
+#loadingHideUI{width:16px;height:16px}
+#loadingEffects,#loadingRun,#villageTools{
+ flex:1 0 100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 16px;
+ border-top:1px solid var(--line);padding-top:10px;
+}
+#loadingTools .traitTools,#loadingTools button{display:flex;align-items:center;gap:7px}
+#loadingTools .traitTools{flex-wrap:wrap}
+#loadingTools .traitTools strong{width:90px;color:var(--muted)}
+#loadingTools button{padding:7px 10px;justify-content:center}
+#loadingTools button::before{flex-shrink:0}
+#loadingAll{grid-area:1/2/3/3}
+.loadingPlayback{grid-area:1/2/4/3;display:grid;gap:7px}
+#loadingReplay{color:var(--amber);font-weight:600}
+#loadingIdle{
+ flex:1 0 100%;display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;
+ border-top:1px solid var(--line);padding-top:10px;
+}
+#loadingIdle .seg button[aria-pressed=true]{background:#234660;color:#b6edff}
+#loadingIdle .seg button:last-child[aria-pressed=true]{background:#613149;color:#ffd8ed}
+#loadingIdleAll{margin-left:auto}
+.arrivalPlayback{grid-area:1/2/3/3;display:grid;gap:7px}
+#arrivalReplay{color:var(--amber);font-weight:600}
+#villageTools .arrivalPlayback label{cursor:pointer}
+@media(max-width:780px){
+ #loadingIdle .traitTools{flex-basis:100%;order:1}
+ #loadingEffects,#loadingRun,#villageTools{grid-template-columns:minmax(0,1fr)}
+ #loadingTools .traitTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #loadingTools .traitTools strong{grid-column:1/-1}
+ #loadingTools button{font-size:12px;padding:7px 4px}
+ #loadingAll{grid-area:auto}
+ .loadingPlayback{grid-area:auto;grid-template-columns:1fr 1fr}
+ .arrivalPlayback{grid-area:auto}
+ #loadingDuration{grid-column:1/-1}
+}
+#arrivalTools{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;font-size:13px}
+#beamHeroes{display:flex;gap:6px}
+#beamHeroes button{display:flex;align-items:center;justify-content:center;gap:7px;flex:1;padding:4px 12px 4px 6px;font-weight:600;--heroTint:#ffda78}
+#beamHeroes button:last-child{--heroTint:#ffaad9}
+#beamHeroes button[aria-pressed=true]{color:var(--heroTint);border-color:currentColor;background:#23202e}
+#beamHeroes img{width:30px;height:30px;image-rendering:pixelated}
+#beamChoices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#beamChoices button{font-weight:600;padding:9px 5px}
+#beamChoices button[aria-pressed=true]{border-color:var(--mint)}
+#beamChoices button:not(:first-child)::before{content:'';display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:var(--beamTint);box-shadow:0 0 9px var(--beamTint)}
+#beamStage,#beamEarlier{grid-column:1/-1}
+#beamStage{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px}
+#beamStage input{margin:0;width:16px;height:16px;accent-color:var(--mint)}
+#beamStage select{padding:6px 10px;color:var(--mint)}
+#beamEarlier summary{color:var(--muted)}
+#beamEarlier[open] summary{margin-bottom:8px}
+#beamEffects,#beamTransition{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-column:1/-1;gap:7px}
+#arrivalTools .traitTools button,#beamStage label,#beamPlayback,#beamPlayback label{display:flex;align-items:center;gap:9px}
+#beamPlayback{flex-wrap:wrap;grid-column:1/-1}
+#arrivalTools .traitTools button{justify-content:center;padding:7px 10px}
+#arrivalTools .traitTools button::before{flex-shrink:0}
+#beamTransition button:disabled{opacity:.45;cursor:default}
+#beamEffects button:nth-last-child(-n+4)[aria-pressed=true]{color:var(--fxTint);border-color:color-mix(in srgb,var(--fxTint) 42%,var(--line))}
+#beamPlayback label:first-child{flex:1 1 230px;white-space:nowrap}
+#beamPlayback input{margin:0;padding:0;cursor:pointer;accent-color:var(--mint)}
+#beamSoftness{flex:1;min-width:90px}
+#beamSlow{width:16px;height:16px}
+#beamValue{min-width:4ch;color:var(--mint);text-align:right;font-variant-numeric:tabular-nums}
+#beamReplay{background:var(--mint);color:#10251f;font-weight:700}
+#beamReplay:hover{background:#bcf6e2}
+.beamView{overflow:hidden;isolation:isolate;background:#b6daf8}
+.beamEnding{z-index:4;overflow:hidden;background:#b6daf8;pointer-events:none}
+.beamShade{background:#0c122e;pointer-events:none}
+.beamView .arrivalHud{z-index:2}
+.beamView canvas{mix-blend-mode:screen;image-rendering:auto}
+.beamView .beamParticles{mix-blend-mode:normal}
+#screenScene .beamOpen{z-index:4;color:var(--bright);background:linear-gradient(transparent 85%,#071124da 96%);box-shadow:inset 0 0 0 2px #101e31;cursor:zoom-in;font:600 23px/1.3 "Segoe UI",sans-serif}
+#screenScene .beamOpen:is(:hover,:focus-visible){box-shadow:inset 0 0 0 4px var(--beamTint);outline:none}
+.beamOpen span{inset:auto 0 25px;text-align:center;color:var(--beamTint);text-shadow:0 2px 5px #030812}
+@media(max-width:1060px){
+ #arrivalTools{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:720px){
+ #beamChoices{grid-template-columns:1fr 1fr;gap:5px}
+ #beamEffects,#beamTransition{grid-template-columns:1fr 1fr;gap:5px;font-size:12px}
+ #arrivalTools .traitTools button{padding:7px 3px;gap:5px}
+ #beamPlayback{gap:6px}
+ #beamPlayback button{padding:7px}
+ #beamPlayback label:first-child{flex-basis:calc(100% - 84px)}
+}
+#screenScene .villageView{transform-origin:55% 46%;pointer-events:none;isolation:isolate}
+.arrivalVillage,.arrivalCurtain{pointer-events:none;overflow:hidden}
+.arrivalVillage{z-index:3;background:#b6daf8;image-rendering:pixelated}
+.arrivalCurtain{z-index:4}
+.arrivalVillage img,.arrivalCurtain img{max-width:none}
+.arrivalSky,.arrivalForest{filter:saturate(.76) contrast(.84)}
+.arrivalSky{image-rendering:auto}
+.arrivalIsland{opacity:.46;filter:saturate(.54)}
+.arrivalBuildings{filter:saturate(.8) brightness(.85)}
+.arrivalTerrain{filter:saturate(.78) brightness(.86)}
+.arrivalCrop{overflow:hidden}
+.arrivalShadow{border-radius:50%;background:radial-gradient(closest-side,#120f2ca3,transparent)}
+.arrivalSprite{animation:villageColumn .5s steps(5) infinite,villageRow 2.5s steps(5) infinite}
+.arrivalVillage .arrivalShadow~.arrivalCrop .arrivalSprite{animation-duration:.2s,1s;filter:drop-shadow(0 0 2px #fff7d9)}
+@keyframes villageColumn{to{translate:-100% 0}}
+@keyframes villageRow{to{transform:translateY(-100%)}}
+.arrivalHud{image-rendering:auto;color:white;font:700 20px/1.1 "Segoe UI",sans-serif;text-shadow:0 1px 2px #000}
+.arrivalStats{transform:scale(.7)}
+.arrivalLabel{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.arrivalStats .arrivalLabel:first-of-type{justify-content:flex-start}
+.arrivalTalk{background:#121e36dc;border-radius:8px;border:2px solid #fff3ccac;font-family:DepartureViet,monospace}
+.arrivalGlow{background:radial-gradient(ellipse farthest-corner at var(--origin,82.5% 77%),#fffef4 5%,#fff6dccc 38%,#ffe9ba38 90%)}
+.arrivalDust i{
+ background:radial-gradient(closest-side,#fff 31%,#fff8b6 70%,#ffbb48);
+ clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+ animation:villageSpark var(--sparkTime,.85s) ease-out both;
+}
+@keyframes villageSpark{
+ from{transform:translate(1056px,555px) rotate(var(--angle)) translateX(18px) scale(.35);opacity:0}
+ 32%{opacity:1}
+ to{transform:translate(1056px,555px) rotate(var(--angle)) translateX(var(--distance)) rotate(130deg) scale(.7);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .arrivalSprite{animation:none}
+}
+.villageView.dawnZoom{animation:dawnZoom 7s ease-in-out infinite alternate}
+@keyframes dawnZoom{to{transform:scale(1.03)}}
+.dawnHalo{
+ background:radial-gradient(ellipse closest-side,#fffbd8b3 4%,#ffdc8c80 22%,#ff985033 53%,transparent);
+ mix-blend-mode:screen;animation:menuSunlight 3.6s ease-in-out -1s infinite alternate;
+}
+#screenScene .dawnRays{
+ transform-origin:center;mix-blend-mode:screen;
+ background:conic-gradient(transparent 113deg,#ffda8355 120deg,transparent 126deg 133deg,#ffeda84a 142deg,transparent 149deg 181deg,
+  #ffcc7545 187deg,transparent 191deg 201deg,#ffe9a963 209deg,transparent 216deg 220deg,#ffda8259 225deg,transparent 230deg 238deg,#ffdda63d 242deg,transparent 248deg);
+ mask-image:radial-gradient(closest-side,transparent 3%,#000 14%,transparent 94%);
+ animation:menuRays 6s ease-in-out -3s infinite alternate;
+}
+.villageView .fxMist::before{animation-duration:16s}
+.villageView .fxMist::after{animation-duration:11s}
+.villageView .fxPetals,.dawnDust{mask-image:linear-gradient(#000 68%,transparent 84%)}
+.dawnDust i{
+ background:radial-gradient(closest-side,#fffef3 12%,#ffe58ec9 21%,#ffbf4859 45%,transparent);
+ animation:dawnDrift linear infinite;
+}
+@keyframes dawnDrift{
+ 0%{transform:translate(0,0);opacity:0}
+ 24%{opacity:.95}
+ 52%{transform:translate(30px,-45px);opacity:.23}
+ 69%{opacity:.86}
+ 100%{transform:translate(45px,-100px);opacity:0}
+}
+/* Soft masks keep the moving cloud banks away from the rooftops and bridge. */
+.dawnCanopy,.dawnClouds::before,.dawnClouds::after{background:var(--dawnArt) no-repeat;background-size:1280px 720px}
+.dawnCanopy{
+ mask-image:radial-gradient(ellipse 69% 80% at 42% 0%,#000 44%,transparent 91%);
+ animation:dawnBreeze 4.2s ease-in-out -1s infinite alternate;
+}
+@keyframes dawnBreeze{0%{transform:translate(-2px,-1px)}60%{transform:translate(2px,3px)}100%{transform:translate(5px,1px)}}
+.dawnClouds::before,.dawnClouds::after{content:'';position:absolute}
+.dawnClouds::before{
+ left:65px;top:265px;width:355px;height:210px;background-position:-65px -265px;
+ mask-image:radial-gradient(ellipse 43% 35% at 40% 54%,#000 22%,transparent);
+ animation:dawnCloud 9s ease-in-out -4s infinite alternate;
+}
+.dawnClouds::after{
+ left:0;top:475px;width:1280px;height:245px;background-position:0 -475px;
+ mask-image:radial-gradient(ellipse 28% 46% at 50% 52%,#000 25%,transparent),radial-gradient(ellipse 18% 40% at 82% 61%,#000 28%,transparent);
+ animation:dawnCloud 6s ease-in-out -3s infinite alternate-reverse;
+}
+@keyframes dawnCloud{from{transform:translate(-34px,4px)}to{transform:translate(36px,-6px)}}
+.dawnFalls::before,.dawnFalls::after{
+ content:'';position:absolute;left:1134px;top:309px;width:65px;height:94px;transform:skewX(-16deg);transform-origin:top;
+ background:linear-gradient(90deg,transparent 4%,#fff9 7%,transparent 12% 25%,#caffffbb 32%,transparent 35% 47%,#fff9 51%,transparent 59% 84%,#fff9 89%,transparent 93%);
+ mask-image:radial-gradient(ellipse 45% 50%,white 10%,transparent),radial-gradient(ellipse 45% 50%,white 10%,transparent);
+ mask-size:65% 52px,76% 74px;mask-repeat:repeat-y;mix-blend-mode:screen;
+ animation:dawnWater 1.1s linear infinite;
+}
+.dawnFalls::after{left:1034px;top:432px;width:95px;height:110px;animation-duration:1.35s}
+@keyframes dawnWater{from{mask-position:0 0,100% 0}to{mask-position:0 52px,100% 74px}}
+.villageLoading{
+ background:linear-gradient(transparent 70%,#24306122 79%,#18265868 100%);
+ color:#fff6d7;font-weight:700;paint-order:stroke fill;-webkit-text-stroke:5px #162346;text-shadow:0 3px #121d3b,0 4px 9px #16234acc;
+}
+.loadingTitle{gap:18px}
+.loadingTitle::before,.loadingTitle::after{
+ content:'';width:96px;height:16px;
+ background:linear-gradient(90deg,transparent,#ffe5a0) left center/84px 2px no-repeat,
+  radial-gradient(closest-side,#fff8c9 45%,#ffbf40 75%,transparent) right center/12px 12px no-repeat;
+ filter:drop-shadow(0 1px 2px #73451c);
+}
+.loadingTitle::after{transform:scaleX(-1)}
+.loadingTrack{
+ border:7px solid #14274d;border-radius:24px;background:linear-gradient(#07152f,#243d6c);
+ box-shadow:inset 0 2px 5px #050c24,0 0 0 2px #fff4b2,0 0 0 5px #df8920,0 0 0 8px #172342,0 6px 0 7px #0a1530,0 9px 16px 5px #11133288;
+}
+.loadingTrack::before,.loadingTrack::after{
+ content:'';position:absolute;top:-17px;right:calc(100% - 3px);width:78px;height:56px;
+ background:url('../shared/gameplay/loading/cloud-tip.svg') center/contain no-repeat;
+}
+.loadingTrack::after{right:auto;left:calc(100% - 3px);transform:scaleX(-1)}
+.loadingFill{
+ border-radius:14px;background:linear-gradient(90deg,#ff8411,#ffbf13 50%,#fff362);
+ box-shadow:inset 0 3px 0 #fffbd891,inset 0 -4px 0 #dc660987,0 0 10px #ffaa28a6;
+}
+#screenScene .loadingTitle span{position:static}
+.villageLoading:not(.loadDone) .loadingTitle span::after{content:'...';display:inline-block;vertical-align:bottom}
+.loadRunning.loadDots .loadingTitle span::after{animation:loadingDots .9s step-end infinite}
+@keyframes loadingDots{
+ 0%{clip-path:inset(-6px 66.66% -8px 0)}
+ 33.33%{clip-path:inset(-6px 33.33% -8px 0)}
+ 66.66%,100%{clip-path:inset(-6px -6px -8px 0)}
+}
+.loadRunning.loadEnter :is(.loadingTitle,.loadingTrack,.loadingCount){animation:loadingRise .26s ease-out both}
+@keyframes loadingRise{from{opacity:0;transform:translateY(10px)}}
+.loadRunning.loadShine .loadingFill::after{
+ content:'';position:absolute;inset:0;border-radius:inherit;
+ background:linear-gradient(112deg,transparent 43%,#fffde1b8 50%,transparent 57%) 100% 0/280% 100%;
+ animation:loadingShine 1.05s ease-in-out infinite;
+}
+@keyframes loadingShine{to{background-position:0 0}}
+#screenScene .loadingHead{z-index:1;transform-origin:center}
+.loadingStar{filter:drop-shadow(0 2px 1px #663212)}
+.loadGlow .loadingHead::before{
+ content:'';position:absolute;inset:-23px -51px;border-radius:50%;
+ background:radial-gradient(closest-side,#fffde4 25%,#ffe859a6 49%,#ffac4538 74%,transparent);
+}
+.loadRunning.loadGlow .loadingHead::before{animation:loadingGlow .52s ease-in-out infinite alternate}
+@keyframes loadingGlow{from{opacity:.6;transform:scale(.83)}to{opacity:1;transform:scale(1.08)}}
+.loadRunning.loadTurn .loadingStar{animation:loadingTurn var(--loadTime) linear}
+@keyframes loadingTurn{to{transform:rotate(144deg)}}
+.loadDone.loadBounce .loadingHead{animation:loadingBounce .46s ease-out}
+@keyframes loadingBounce{
+ 24%{transform:translateY(-13px) scale(1.24)}
+ 58%{transform:translateY(3px) scale(.94)}
+ 80%{transform:translateY(-2px) scale(1.05)}
+}
+#screenScene .loadingTrack i{
+ transform-origin:center;pointer-events:none;z-index:2;
+ background:radial-gradient(closest-side,#fff 20%,#fff3a6 58%,#ffb52a);
+ clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
+}
+.villageLoading:not(.loadTrail) .loadingMote,.villageLoading:not(.loadBurst) .loadingRay,
+#screenScene .villageLoading:not(.loadCount) .loadingCount{display:none}
+#screenScene .loadingCount{transform-origin:center;font-variant-numeric:tabular-nums}
+.loadDone.loadNumber .loadingCount{animation:loadingNumber .42s ease-out}
+@keyframes loadingNumber{36%{transform:scale(1.2);color:#ffdf54}76%{transform:scale(.97)}}
+.loadDone.loadReady .loadingTitle{animation:loadingRise .32s ease-out;color:#fff3a1}
+#screenFrame{width:100%;aspect-ratio:16/9;overflow:hidden;position:relative;border-radius:14px;box-shadow:0 0 0 1px var(--line);background:#111d20}
+#screenDialog{width:clamp(90vw,calc((100dvh - 140px)*16/9 + 34px),98vw);max-height:98dvh;max-width:98vw;padding:16px;background:var(--bg)}
+#screenDialog #screenPan{overflow:auto}
+#screenDialog #screenFrame{min-width:760px}
+#screenDialog::backdrop{background:#03090df5}
+#screenDialog #screenZoom svg{display:none}
+#screenDialog #screenZoom:after{content:'×';font-size:22px;line-height:18px;width:18px}
+#screenScene,#screenScene *{position:absolute;transform-origin:top left}
+#screenScene{width:1280px;height:720px;overflow:hidden;background:var(--menuImage) right bottom/cover;color:#0a1333;font:24px/1.15 DepartureViet,monospace;user-select:none}
+#menuLighting{display:grid;gap:12px;min-width:0;font-size:13px}
+#lightTools,#lightTools label,#lightCompare{display:flex;align-items:center;gap:9px}
+#lightTools{flex-wrap:wrap;gap:10px 16px}
+#lightCompare{font-weight:600}
+#lightStrength{flex:1 1 230px;white-space:nowrap}
+#lightAmount,#lightHideUI{accent-color:var(--mint);cursor:pointer;margin:0;padding:0}
+#lightAmount{min-width:80px;flex:1}
+#lightAmount:disabled,#lightReset:disabled{opacity:.45;cursor:default}
+#lightValue{min-width:4ch;text-align:right;color:var(--mint);font-variant-numeric:tabular-nums}
+#lightHideUI{width:16px;height:16px}
+#lightChoices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#lightChoices button{display:flex;align-items:center;justify-content:center;gap:10px;padding:6px;font-weight:600}
+#lightChoices button[aria-pressed=true]{border-color:var(--mint)}
+#lightChoices .lightPhoto{position:relative;overflow:hidden;width:35%;max-width:86px;aspect-ratio:16/9;border-radius:5px;background:var(--menuImage) right bottom/cover}
+#menuLighting.compare:not([hidden])+#screenPan{display:none}
+#menuLighting.compare #lightChoices{grid-template-columns:repeat(2,minmax(0,1fr))}
+#menuLighting.compare #lightChoices button{flex-direction:column;gap:5px}
+#menuLighting.compare .lightPhoto{width:100%;max-width:none}
+
+/* Blend each treatment over the same untouched background, below the menu. */
+#gameViewer [data-look=soft]{
+ --tone:linear-gradient(100deg,#25366036,transparent 56%),linear-gradient(#ffd4a31f,#ffb97a0a);
+ --grade:brightness(.93) saturate(.86) contrast(.94);
+}
+#gameViewer [data-look=magic]{
+ --tone:linear-gradient(90deg,#17234865,#28265830 33%,transparent 60%),radial-gradient(ellipse at 47% 35%,#ffcf954d,transparent 27%),linear-gradient(#7559bc38,#484caa2e 60%,#19225038);
+ --grade:brightness(.9) saturate(.92) contrast(.96);
+}
+#gameViewer [data-look=cinema]{
+ --tone:radial-gradient(ellipse at 60% 48%,transparent 34%,#071a4399 93%),linear-gradient(110deg,#081c4566,#ffb36529 54%,#182c5138);
+ --grade:brightness(.83) saturate(.84) contrast(1.12);
+}
+#menuLight,#lightChoices .lightPhoto{pointer-events:none}
+#menuLight[data-look=original]{display:none}
+#menuGrade,.profileGrade{background:var(--menuImage) right bottom/cover}
+#menuGrade::after,.profileGrade::after{content:'';position:absolute;inset:0;background-image:var(--tone)}
+#lightChoices [data-look]:not([data-look=original]) .lightPhoto::before{
+ content:'';position:absolute;inset:0;background-image:var(--tone),var(--menuImage);background-size:cover;background-position:right bottom;
+}
+#menuGrade,.profileGrade,#lightChoices [data-look]:not([data-look=original]) .lightPhoto::before{
+ filter:var(--grade);opacity:var(--lightAmount);
+ mask-image:radial-gradient(ellipse 25% 36% at 71% 66%,#0008 50%,#000 100%);
+}
+@media(max-width:800px){
+ #lightChoices{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #lightChoices button{gap:6px;font-size:12px}
+ #lightTools{gap:8px}
+ #lightStrength{order:1;flex-basis:65%}
+ #lightReset{order:2}
+ #lightOnly{margin-left:auto}
+}
+#profileLighting{display:grid;gap:12px;font-size:13px;min-width:0}
+#profileChoices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#profileChoices button{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 10px;padding:9px;font-weight:600}
+#profileChoices button[aria-pressed=true]{border-color:var(--mint)}
+#profileChoices span{font-size:12px;color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+#profileTools,#profileTools label{display:flex;gap:10px;align-items:center}
+#profileTools{flex-wrap:wrap;gap:8px 16px}
+#profileStrength{flex:1 1 220px;white-space:nowrap}
+#profileDim,#profileHideUI{margin:0;padding:0;accent-color:var(--mint);cursor:pointer}
+#profileDim{flex:1;min-width:70px}
+#profileValue{min-width:4ch;text-align:right;font-variant-numeric:tabular-nums;color:var(--mint)}
+#profileHideUI{width:16px;height:16px}
+#profileTools :disabled{opacity:.45;cursor:default}
+#screenScene:has(.profileView){background:#111d20}
+.profileView{overflow:hidden;background:var(--menuImage) right bottom/cover;--lightAmount:.65}
+.profileView .menuFx{opacity:.72}
+.profileView .fxMist{transform:translateX(-105px)}
+.profileView .fxSun::before{content:'';position:absolute;inset:-140px -380px;background:radial-gradient(ellipse,#ffd59666,transparent 70%)}
+.profileShade{pointer-events:none;background:rgb(0 0 0 / var(--dim))}
+.mystic .profileShade{background:linear-gradient(rgb(0 0 0 / var(--dim)),rgb(0 0 0 / var(--dim))),linear-gradient(#6146af38,#27337d42)}
+#screenScene button.profileOpen{display:flex;align-items:flex-end;padding:28px;color:white;font:600 34px/1.3 "Segoe UI",sans-serif;text-shadow:0 2px 6px #000,0 1px 12px #000;background:radial-gradient(ellipse 25% 15% at bottom left,#061525cc,transparent)}
+#screenScene .profileOpen:is(.selected,:hover,:focus-visible){box-shadow:inset 0 0 0 6px var(--mint)}
+#screenScene .profileOpen:focus-visible{outline-offset:-10px}
+#menuEffects,#profileEffects{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+:is(#menuEffects,#profileEffects) strong{margin-right:5px;color:var(--muted);font-weight:600}
+:is(#menuEffects,#profileEffects) button{display:flex;align-items:center;gap:8px;padding:7px 11px}
+:is(#menuEffects,#profileEffects,#profileIntro,.cardSwitches,.traitTools,#menuIdle,#menuBrand,#menuButtonFx) [aria-pressed]::before{content:'';width:24px;height:14px;border-radius:12px;background:radial-gradient(circle at 7px 50%,#dbe7e8 4px,transparent 5px),#45595e}
+:is(#menuEffects,#profileEffects,#profileIntro,.cardSwitches,.traitTools,#menuIdle,#menuBrand,#menuButtonFx) [aria-pressed=true]::before{background:radial-gradient(circle at 17px 50%,#12352c 4px,transparent 5px),var(--mint)}
+#fxAll,#profileAll{margin-left:auto}
+#profileIntro{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr)) auto;align-items:center;gap:7px;padding-top:10px;border-top:1px solid var(--line)}
+#profileIntro strong{grid-row:span 2;color:var(--muted);margin-right:6px}
+#profileIntro button{display:flex;align-items:center;justify-content:center;gap:7px;padding:7px}
+#profileIntro button::before{flex-shrink:0}
+#introReplay{color:var(--amber)}
+#introReplay:disabled{opacity:.45;cursor:default}
+#profileCards,#profileTraits,#profileForm{display:grid;gap:7px;padding-top:10px;border-top:1px solid var(--line)}
+#profileLighting .traitTools,#profileForm .formTools{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+#profileLighting .traitTools strong{color:var(--muted);margin-right:5px}
+#profileLighting .traitTools button{display:flex;align-items:center;justify-content:center;gap:7px;padding:7px 10px}
+#profileForm .formTools{column-gap:14px}
+#formPreview,#formFlash{margin-left:auto;color:var(--amber)}
+#formFlash:disabled{opacity:.45;cursor:default}
+#profileForm:has(option:checked:not([value=live]))::after{content:'Đang giữ trạng thái xem thử. Chọn “Tự thao tác” để dùng nút X và chuyển màn.';color:var(--amber)}
+#traitReplay{margin-left:auto;color:var(--amber)}
+#traitReplay:disabled{opacity:.45;cursor:default}
+#profileCards .cardTools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#profileCards .cardTools strong{color:var(--muted);margin-right:4px}
+#profileCards .seg{margin-right:auto}
+#cardReplay,#cardHover{color:var(--amber)}
+#profileLighting .cardSwitches{display:grid;grid-template-columns:56px;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:stretch;gap:7px}
+#profileLighting .cardSwitches strong{align-self:center;color:var(--amber)}
+#profileLighting .cardSwitches:last-child strong{color:#ffadcc}
+#profileLighting .cardSwitches button{display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 4px;line-height:1.25}
+#profileLighting .cardSwitches button::before{flex-shrink:0}
+@media(max-width:1060px){
+ #profileLighting .cardSwitches{grid-template-columns:52px repeat(3,minmax(0,1fr));grid-auto-flow:row}
+ #profileLighting .cardSwitches strong{grid-row:span 2}
+}
+@media(max-width:610px){
+ #profileLighting .cardSwitches{grid-template-columns:repeat(2,minmax(0,1fr));font-size:12px}
+ #profileLighting .cardSwitches strong{grid-area:1/1/2/3}
+ #profileLighting .traitTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:12px}
+ #profileLighting .traitTools strong{grid-column:1/-1}
+ #profileForm .formTools{display:grid;grid-template-columns:1fr auto}
+ #profileForm .formTools .traitTools{grid-column:1/-1}
+ #traitReplay,#formFlash,#formPreview{margin-left:0}
+ #profileCards .cardTools strong{display:none}
+ #profileCards .seg button{padding:6px 10px}
+}
+@media(max-width:960px){
+ #profileIntro{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #profileIntro strong{grid-area:1/1/2/3}
+ #introReplay{grid-area:1/3}
+ #introAll{grid-area:1/4}
+}
+@media(max-width:660px){
+ #profileIntro{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #introReplay,#introAll{grid-area:auto;order:1}
+ #profileIntro button{font-size:12px}
+}
+#menuIdle{display:grid;gap:7px;padding-top:10px;border-top:1px solid var(--line)}
+#menuIdle .idleTools,#menuIdle button{display:flex;align-items:center;gap:8px}
+#menuIdle .idleTools strong{color:var(--muted);margin-right:5px}
+#menuIdle button{padding:6px 9px;justify-content:center}
+#idleAll{margin-left:auto}
+#menuIdle .idleRow{display:grid;grid-template-columns:56px repeat(5,minmax(0,1fr));gap:7px;align-items:center}
+#menuIdle .idleRow strong{color:var(--amber)}
+#menuIdle .idleRow:last-child strong{color:#ffaccc}
+#menuBrand{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 12px;padding-top:10px;border-top:1px solid var(--line)}
+#menuBrand .brandRow{display:grid;grid-template-columns:56px repeat(4,minmax(0,1fr));gap:7px;align-items:center}
+#menuBrand .brandTools{display:grid;grid-area:1/2/3/3;gap:7px}
+#menuBrand button{display:flex;align-items:center;justify-content:center;gap:7px;padding:6px 9px}
+#brandReplay{color:var(--amber)}
+#brandReplay:disabled{opacity:.45;cursor:default}
+#menuButtonFx{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding-top:10px;border-top:1px solid var(--line)}
+#menuButtonFx strong{color:var(--muted);margin-right:5px}
+#menuButtonFx button,#buttonPreview{display:flex;align-items:center;justify-content:center;gap:7px;padding:7px 9px}
+#buttonPreview{margin-left:auto;color:var(--amber)}
+@media(max-width:850px){
+ #menuButtonFx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #menuButtonFx strong{grid-column:1/-1}
+ #buttonPreview{margin-left:0}
+ #menuBrand{grid-template-columns:minmax(0,1fr)}
+ #menuBrand .brandRow{grid-template-columns:50px repeat(2,minmax(0,1fr))}
+ #menuBrand .brandRow strong{grid-row:span 2}
+ #menuBrand .brandTools{grid-area:auto;display:flex;justify-content:flex-end}
+ #menuIdle .idleRow{grid-template-columns:50px repeat(3,minmax(0,1fr))}
+ #menuIdle .idleRow strong{grid-row:span 2}
+}
+@media(max-width:490px){
+ #menuBrand .brandRow{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #menuBrand .brandRow strong{grid-area:1/1/2/3}
+ #menuBrand button{font-size:12px}
+ #menuIdle .idleRow{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #menuIdle .idleRow strong{grid-area:1/1/2/3}
+ #menuIdle button{gap:5px;padding:6px;font-size:12px}
+}
+@media(max-width:760px){
+ #profileChoices,#menuEffects,#profileEffects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #profileStrength{order:1;flex-basis:65%}
+ #profileReset{order:2}
+ #profileTools label:last-child{margin-left:auto}
+ #fxAll,#profileAll{grid-area:1/2}
+}
+.menuFx{pointer-events:none;overflow:hidden}
+.fxSun{
+ background:radial-gradient(ellipse,#fff4b38c, #ffbd5840 26%,transparent 68%);
+ animation:menuSunlight 3.8s ease-in-out infinite alternate;
+}
+.fxSun::after{
+ content:'';position:absolute;inset:0;
+ background:conic-gradient(from 0deg,transparent 115deg,#ffd58955 123deg,transparent 128deg,#ffebae52 145deg,transparent 154deg 186deg,#ffe0a355 208deg,transparent 213deg,#ffe0a366 231deg,transparent 244deg);
+ mask-image:radial-gradient(ellipse,black 8%,transparent 68%);
+ animation:menuRays 8.6s ease-in-out infinite alternate;
+}
+@keyframes menuSunlight{from{opacity:.48}to{opacity:.87}}
+@keyframes menuRays{from{transform:rotate(-4deg);opacity:.4}to{transform:rotate(4deg);opacity:1}}
+.fxMist::before,.fxMist::after{
+ content:'';position:absolute;inset:0;
+ background:radial-gradient(ellipse 27% 9% at 33% 31%,#e2e4ffc4,transparent),radial-gradient(ellipse 23% 8% at 53% 26%,#f5e5ffa8,transparent),radial-gradient(ellipse 21% 6% at 62% 15%,#e4e0ff91,transparent);
+ animation:menuFog 34s ease-in-out -9s infinite alternate;
+}
+.fxMist::after{
+ background:radial-gradient(ellipse 28% 13% at 27% 68%,#c6d7ffbd,transparent),radial-gradient(ellipse 20% 10% at 43% 55%,#e6e6ffb8,transparent),radial-gradient(ellipse 20% 8% at 58% 49%,#dbdfff91,transparent);
+ animation:menuFog 24s ease-in-out -12s infinite alternate-reverse;
+}
+@keyframes menuFog{
+ 0%{transform:translate(-90px,8px);opacity:.34}
+ 50%{opacity:.65}
+ 100%{transform:translate(79px,-9px);opacity:.43}
+}
+.fxPetals i{animation:menuFall linear infinite}
+.fxPetals i::before{
+ content:'';position:absolute;inset:0;background:url('../shared/gameplay/guide_journey/pink-petal.png') center/contain no-repeat;
+ animation:menuFlutter var(--flutter) ease-in-out var(--phase) infinite alternate;
+}
+.fxPetals i:nth-child(even)::before{animation-direction:alternate-reverse}
+@keyframes menuFall{
+ 0%{transform:translate(0,0);opacity:0}
+ 9%,88%{opacity:var(--alpha)}
+ 26%{transform:translate(calc(var(--drift)*.36),215px)}
+ 48%{transform:translate(calc(var(--drift)*.49),340px)}
+ 74%{transform:translate(calc(var(--drift)*.87),514px)}
+ 100%{transform:translate(var(--drift),784px);opacity:0}
+}
+@keyframes menuFlutter{
+ 0%{transform:translate(-18px,5px) rotate(-38deg) scaleY(.8)}
+ 45%{transform:translate(13px,-9px) rotate(46deg) scaleY(.24)}
+ 100%{transform:translate(26px,6px) rotate(130deg) scaleY(1)}
+}
+.fxFireflies i{--glow:#ffc851;animation:menuFloat ease-in-out infinite}
+.fxFireflies i:nth-child(4n){--glow:#80ffdf}
+.fxFireflies i:nth-child(5n){--glow:#ff9abc}
+.fxFireflies i::before{
+ content:'';position:absolute;inset:0;
+ background:radial-gradient(circle closest-side,#fffde4 6%,var(--glow) 13%,transparent 25%),radial-gradient(circle closest-side,var(--glow),transparent 95%);
+ animation:menuPulse var(--pulse) ease-in-out var(--phase) infinite;
+}
+@keyframes menuFloat{
+ 0%,100%{transform:translate(-14px,6px)}
+ 32%{transform:translate(12px,-19px)}
+ 66%{transform:translate(18px,5px)}
+}
+@keyframes menuPulse{0%,100%{opacity:.06;transform:scale(.65)}45%{opacity:1;transform:scale(1)}}
+#screenScene.journey{background-image:url('../shared/gameplay/guide_journey/dalat-background.png');background-position:center;color:#fff7e8}
+#screenScene .screenArt{background-size:100% 100%;background-repeat:no-repeat;transform-origin:center}
+#screenScene .menuMark,#screenScene .menuMark i{transform-origin:center;pointer-events:none}
+#menuLogo{--halo:#ffca58;--shineDelay:.8s}
+#menuSlogan{--halo:#7cdcff;--shineDelay:1.45s}
+.brandOn #menuLogo.enter{animation:menuLogoIn .82s ease-out both}
+.brandOn #menuSlogan.enter{animation:menuSloganIn .65s .46s ease-out both}
+@keyframes menuLogoIn{
+ 0%{opacity:0;transform:translateY(-18px) scale(.86)}
+ 68%{opacity:1;transform:translateY(2px) scale(1.035)}
+ 100%{opacity:1;transform:none}
+}
+@keyframes menuSloganIn{
+ from{opacity:0;clip-path:inset(0 50%);transform:translateY(7px)}
+ to{opacity:1;clip-path:inset(-20px);transform:none}
+}
+.brandOn .menuMark.halo .screenArt{animation:menuHalo 2.6s ease-in-out infinite alternate}
+@keyframes menuHalo{
+ from{filter:drop-shadow(0 0 3px var(--halo))}
+ to{filter:drop-shadow(0 0 11px var(--halo))}
+}
+/* Inherit the atlas crop so the highlight only follows opaque artwork. */
+.brandOn .menuMark.sweep .screenArt::after{
+ content:'';position:absolute;inset:0;background:inherit;filter:brightness(1.8) saturate(.55);
+ mask-image:linear-gradient(110deg,transparent 42%,#0006 48%,black 50%,#0006 52%,transparent 58%);
+ mask-size:300% 100%;mask-repeat:no-repeat;animation:menuSweep 6.8s var(--shineDelay) linear infinite both;
+}
+@keyframes menuSweep{0%{mask-position:100% 0}22%,100%{mask-position:0 0}}
+.brandOn .menuMark.stars i{
+ background:radial-gradient(closest-side,#fff 30%,#fff5ae 70%,var(--halo));
+ clip-path:polygon(50% 0,58% 40%,100% 50%,58% 60%,50% 100%,42% 60%,0 50%,42% 40%);
+ animation:menuSpark 5.4s var(--shineDelay) ease-in-out infinite both;
+}
+.brandOn .menuMark.stars i:nth-of-type(2){animation-delay:calc(var(--shineDelay) + .65s)}
+.brandOn .menuMark.stars i:nth-of-type(3){animation-delay:calc(var(--shineDelay) + 1.35s)}
+@keyframes menuSpark{
+ 0%{opacity:0;transform:scale(.25) rotate(-22deg)}
+ 6%{opacity:1;transform:scale(1.1) rotate(0)}
+ 15%,100%{opacity:0;transform:scale(.3) rotate(30deg)}
+}
+#screenScene .screenLabel{display:flex;align-items:center;justify-content:center;white-space:pre;text-align:center}
+#screenScene .alignLeft{justify-content:flex-start;text-align:left;white-space:normal}
+#screenScene .outlined,#screenScene .profileTitle{paint-order:stroke fill;-webkit-text-stroke:4px #180d1ac9}
+#screenScene .profileTitle{color:#ffed9e;-webkit-text-stroke-color:#060f26}
+#screenScene .profileLine{background:#cc7526cc}
+.profileView.dimIn .profileShade{animation:profileIntroFade .2s ease-out both}
+.profileView.panelIn .profilePanel{animation:profileIntroPanel .3s .1s ease-out both}
+.profileView.titleIn .profilePlate{animation:profileIntroFade .25s .25s ease-out both}
+.profileView.titleIn .profileTitle{animation:profileIntroTitle .25s .25s ease-out both}
+.profileView.lineIn .profileLine::after{
+ content:'';position:absolute;inset:-1px 0;pointer-events:none;border-radius:4px;
+ background:linear-gradient(90deg,transparent 36%,#ffd54f 46%,#fffcd4 50%,#ffd54f 54%,transparent 64%) 0 0/300% 100%;
+ filter:drop-shadow(0 0 5px #ffbe28);animation:profileIntroSweep .25s .35s ease-out both;
+}
+.profileView.lineIn .profileStar+.profileLine::after{animation-direction:reverse;animation-timing-function:ease-in}
+.profileView.starPulse .profileStar{animation:profileIntroStar 3.2s .35s ease-in-out infinite both}
+.profileView.cardsIn .ninjaCard{animation:profileIntroRise .22s .4s ease-out both}
+.profileView.cardsIn .ninjaCard+.ninjaCard{animation-delay:.48s}
+.profileView.statsIn .profileStats{animation:profileIntroRise .22s .6s ease-out both}
+.profileView.startIn .profileStart{animation:profileIntroRise .22s .68s ease-out both}
+@keyframes profileIntroFade{from{opacity:0}to{opacity:1}}
+@keyframes profileIntroPanel{
+ from{opacity:0;scale:.96;visibility:hidden}
+ to{opacity:1;scale:1;visibility:visible}
+}
+@keyframes profileIntroTitle{
+ 0%{opacity:0}
+ 65%{opacity:1;color:#fffde4;text-shadow:0 0 12px #ffbb39}
+ 100%{opacity:1;text-shadow:none}
+}
+@keyframes profileIntroSweep{from{background-position:0 0}to{background-position:100% 0}}
+@keyframes profileIntroStar{
+ 0%,20%,100%{transform:none;filter:none}
+ 6%{transform:scale(1.22);filter:brightness(1.45) drop-shadow(0 0 6px #ffcc45)}
+}
+@keyframes profileIntroRise{
+ from{opacity:0;translate:0 10px;visibility:hidden}
+ to{opacity:1;translate:0 0;visibility:visible}
+}
+#screenScene .statsTitle{color:#fff0b8}
+.profileStats.fillStars .ratedStar{animation:traitStar .26s var(--step) ease-out both}
+.profileStats.starFlash .lastStar::after{
+ content:'';position:absolute;inset:-6px -6px 10px 10px;
+ background:radial-gradient(closest-side,white 24%,#fff49a 64%,#ffa936);
+ clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+ animation:traitFlash .36s calc(var(--step) + 110ms) ease-out both;
+}
+@keyframes traitStar{
+ 0%{opacity:.25;transform:scale(.85)}
+ 55%{opacity:1;transform:scale(1.2);filter:brightness(1.45) drop-shadow(0 0 3px #ffc442)}
+ 100%{opacity:1;transform:none;filter:none}
+}
+@keyframes traitFlash{
+ 0%{opacity:0;transform:scale(.2) rotate(-30deg)}
+ 36%{opacity:1;transform:scale(1)}
+ 100%{opacity:0;transform:scale(.25) rotate(38deg)}
+}
+.profileSkill{pointer-events:none}
+.profileSkill.hoshi{--aura:#39e4ff;--spark:#fff594}
+.profileSkill.miso{--aura:#ff74b5;--spark:#ffe7ee}
+#screenScene .profileSkill :is(.skillIcon,.skillParticles,i){transform-origin:center}
+.profileSkill[aria-hidden=true] .screenLabel{visibility:hidden}
+.profileSkill[aria-hidden=true] .skillIcon{opacity:0}
+.skillSwap[aria-hidden=true] .skillIcon{transform:scale(.45);transition:opacity .12s,transform .12s ease-in}
+.skillSwap[aria-hidden=false] .skillIcon{animation:traitIcon .36s ease-out both}
+.skillText[aria-hidden=false] .screenLabel{animation:traitName .3s ease-out both}
+@keyframes traitIcon{
+ 0%{opacity:0;transform:scale(.4)}
+ 65%{opacity:1;transform:scale(1.1)}
+ 100%{opacity:1;transform:none}
+}
+@keyframes traitName{from{opacity:0;transform:translateX(7px)}to{opacity:1;transform:none}}
+.skillGlow[aria-hidden=false] .skillIcon::before{
+ content:'';position:absolute;inset:-12px;background:radial-gradient(closest-side,var(--aura) 44%,transparent);
+ animation:traitHalo 1.8s ease-in-out infinite alternate both;
+}
+@keyframes traitHalo{from{opacity:.5;transform:scale(.9)}to{opacity:1;transform:scale(1.06)}}
+.skillOrbit[aria-hidden=false] .skillParticles{animation:traitOrbit 8s linear infinite}
+.skillOrbit[aria-hidden=false] .skillParticles i{background:linear-gradient(white,var(--spark) 48%,var(--aura))}
+.hoshi.skillOrbit .skillParticles i{clip-path:polygon(50% 0,63% 36%,100% 50%,63% 64%,50% 100%,37% 64%,0 50%,37% 36%)}
+.miso.skillOrbit .skillParticles{animation-direction:reverse;animation-duration:10s}
+.miso.skillOrbit .skillParticles i{border-radius:100% 8% 90% 12%;box-shadow:0 0 4px #ff7fbd}
+@keyframes traitOrbit{to{transform:rotate(1turn)}}
+.skillWave[aria-hidden=false] .skillIcon::after{
+ content:'';position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--spark);
+ box-shadow:0 0 6px var(--aura),inset 0 0 6px var(--aura);
+ animation:traitWave 3.4s .18s ease-out infinite both;
+}
+.miso.skillWave .skillIcon::after{
+ border:0;box-shadow:none;
+ background:radial-gradient(ellipse 19% 29% at 50% 29%,#fff6,transparent 76%,var(--spark) 88%,transparent 100%),
+  radial-gradient(ellipse 29% 19% at 71% 50%,#fff6,transparent 76%,var(--spark) 88%,transparent 100%),
+  radial-gradient(ellipse 19% 29% at 50% 71%,#fff6,transparent 76%,var(--spark) 88%,transparent 100%),
+  radial-gradient(ellipse 29% 19% at 29% 50%,#fff6,transparent 76%,var(--spark) 88%,transparent 100%);
+ filter:drop-shadow(0 0 3px var(--aura));
+}
+@keyframes traitWave{
+ 0%{opacity:0;transform:scale(.28)}
+ 7%{opacity:.9}
+ 26%,100%{opacity:0;transform:scale(1.08)}
+}
+#screenScene input,#screenScene button{border:0;padding:0;background:transparent;color:inherit;transform-origin:center}
+#screenScene input{font:32px DepartureViet,monospace;padding:2px 20px;user-select:text}
+#screenScene input::placeholder{color:#2639638c}
+#screenScene button{transition:transform .08s}
+#screenScene button:focus-visible,#screenScene input:focus-visible{outline:4px solid #ffe58c;outline-offset:3px}
+#screenScene button:enabled:active:not(.menuAction){transform:scale(.98)}
+#screenScene button:disabled{cursor:not-allowed}
+#menuActions{--goldButton:url('../shared/gameplay/main_menu/btn_gold_highlight.png')}
+#menuActions .menuAction{font-size:32px;color:white;isolation:isolate;touch-action:manipulation;transition:transform .08s ease-out}
+#menuActions .menuAction::before{
+ content:'';position:absolute;inset:-28px 0;pointer-events:none;z-index:-1;
+ background:var(--buttonImage,url('../shared/gameplay/main_menu/btn_blue_dark.png')) center/100% 100%;
+ filter:var(--buttonShade,var(--hoverShade,none));
+}
+#menuActions .menuAction.menuPrimary,
+#menuActions.goldHover[data-preview=hover] .menuAction,
+#menuActions.goldHover[data-preview=live] .menuAction:is(:hover,:focus-visible,.demoHover),
+#menuActions.goldPress[data-preview=pressed] .menuAction,
+#menuActions.goldPress[data-preview=live] .menuAction:is(:active,.demoPressed){
+ --buttonImage:var(--goldButton);color:#0f1733;
+}
+#menuActions.goldHover[data-preview=hover] .menuPrimary,
+#menuActions.goldHover[data-preview=live] .menuPrimary:is(:hover,:focus-visible,.demoHover){--hoverShade:brightness(1.08)}
+#menuActions.goldPress{--pressedShade:brightness(.86)}
+#menuActions.scalePress{--pressedScale:.98}
+#menuActions.textPress{--pressedPadding:4px}
+#menuActions[data-preview=pressed] .menuAction,
+#menuActions[data-preview=live] .menuAction:is(:active,.demoPressed){
+ --buttonShade:var(--pressedShade,var(--hoverShade,none));
+ transform:scale(var(--pressedScale,1));padding-top:var(--pressedPadding,0);
+}
+#screenScene .ninjaCheck{border:2px solid #a6ff8c;border-radius:50%;background:#0ba624;color:white;font-family:Arial,sans-serif;box-shadow:0 2px 3px #04250877}
+#screenScene .cardGlow,#screenScene .startGlow{opacity:0}
+#screenScene .ninjaCard:not(.reviewCard):is(:hover,:focus-visible) .cardGlow{opacity:.45}
+#screenScene .ninjaCard[aria-pressed=true] .cardGlow{opacity:1}
+#screenScene .ninjaCard[aria-pressed=false] .ninjaCheck{display:none}
+#screenScene .reviewCard{transition:transform .18s ease-out,filter .22s;isolation:isolate}
+#screenScene .reviewCard>*{pointer-events:none}
+#screenScene .reviewCard :is(.ninjaPortrait,canvas,.cardGlow){transition:filter .18s,opacity .18s}
+#screenScene .reviewCard.lift:is(:hover,:focus-visible,.previewHover){transform:translateY(-4px)}
+#screenScene .reviewCard.rim[aria-pressed=false]:is(:hover,:focus-visible,.previewHover) .cardGlow{opacity:.7}
+#screenScene .reviewCard.bright:is(:hover,:focus-visible,.previewHover) :is(.ninjaPortrait,canvas){filter:brightness(1.09)}
+#screenScene .profilePanel:has(.reviewCard.soften[aria-pressed=true]) .reviewCard[aria-pressed=false]:not(:hover,:focus-visible,.previewHover){filter:brightness(.9)}
+.reviewCard.hoshi{--shine:#69eeff;--accent:#ffe269}
+.reviewCard.miso{--shine:#fff3f8;--accent:#ff83b6}
+.reviewCard.pulse[aria-pressed=true] .cardGlow{animation:ninjaBorder 2.1s ease-in-out infinite alternate}
+@keyframes ninjaBorder{
+ from{opacity:.8;filter:brightness(.98)}
+ to{opacity:1;filter:brightness(1.25) drop-shadow(0 0 4px #ffcd5fb0)}
+}
+#screenScene .reviewCard .ninjaCheck{transform-origin:center}
+.reviewCard.chosen.tick .ninjaCheck{animation:ninjaChooseTick .34s ease-out both}
+@keyframes ninjaChooseTick{
+ 0%{transform:scale(.45);opacity:0}
+ 60%{transform:scale(1.18);opacity:1}
+ 100%{transform:scale(1)}
+}
+.ninjaSparks{overflow:hidden;clip-path:polygon(12% 2%,88% 2%,98% 9%,98% 91%,88% 98%,12% 98%,2% 91%,2% 9%)}
+.reviewCard.sweep:is(:hover,:focus-visible,.previewHover) .ninjaSparks::after{
+ content:'';position:absolute;inset:0;background:linear-gradient(113deg,transparent 36%,#fff8ce42 48%,#fffbe378 50%,transparent 59%);
+ animation:ninjaSweep .58s ease-out both;
+}
+@keyframes ninjaSweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+#screenScene .ninjaSparks i{opacity:0;transform-origin:center}
+.hoshi .ninjaSparks i{
+ clip-path:polygon(50% 0,62% 34%,98% 36%,70% 58%,81% 96%,50% 73%,19% 96%,30% 58%,2% 36%,38% 34%);
+ background:radial-gradient(white 18%,var(--accent) 54%,#ffa423);
+}
+.hoshi .ninjaSparks i:nth-child(even){background:linear-gradient(white 25%,var(--shine))}
+.miso .ninjaSparks i{
+ border-radius:100% 6% 90% 15%;background:linear-gradient(135deg,white 22%,var(--accent) 88%);
+ border:1px solid #fff9ee;box-shadow:0 0 5px #eb539d9e;
+}
+.reviewCard.drift .floating{animation:ninjaDrift 4.4s ease-in-out infinite}
+.reviewCard.drift .floating:nth-child(even){animation-duration:5.2s}
+@keyframes ninjaDrift{
+ 0%{opacity:0;transform:translateY(24px) scale(.4)}
+ 35%{opacity:.94;transform:translate(7px,-3px) rotate(50deg)}
+ 70%{opacity:.68;transform:translate(-4px,-32px) rotate(100deg) scale(.8)}
+ 100%{opacity:0;transform:translateY(-57px) rotate(160deg) scale(.3)}
+}
+.reviewCard.chosen.burst .burstRay{animation:ninjaChooseRay .52s ease-out both}
+.reviewCard.chosen.burst .ninjaSparks::before{
+ content:'';position:absolute;left:calc(50% - 98px);top:44px;width:190px;height:190px;
+ border:3px solid var(--shine);border-radius:50%;box-shadow:0 0 12px var(--accent),inset 0 0 14px var(--shine);
+ animation:ninjaChooseRing .5s ease-out both;
+}
+.miso.chosen.burst .ninjaSparks::before{border-radius:38% 62% 38% 62%}
+@keyframes ninjaChooseRing{
+ from{opacity:0;transform:scale(.26)}
+ 35%{opacity:.95}
+ to{opacity:0;transform:scale(1.1) rotate(45deg)}
+}
+@keyframes ninjaChooseRay{
+ from{opacity:0;transform:translate(calc(var(--dx)*.32),calc(var(--dy)*.32)) scale(.3)}
+ 30%{opacity:1}
+ 65%{opacity:1;transform:translate(calc(var(--dx)*.83),calc(var(--dy)*.83)) rotate(100deg) scale(1.12)}
+ to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(165deg) scale(.6)}
+}
+#screenScene .profilePanel:not([data-form-state]) button:is(:hover,:focus-visible) .startGlow{opacity:.22}
+.profileField{pointer-events:none}
+.profileField::before,.profileField::after{content:'';position:absolute;opacity:0;transition:opacity .16s}
+.profileField::before{
+ inset:0;background:linear-gradient(#fff7b8,#ffc136 54%,#ffdd74);
+ clip-path:polygon(evenodd,16px 0,440px 0,100% 16px,100% 46px,440px 100%,16px 100%,0 46px,0 16px,16px 0,
+  18px 4px,438px 4px,452px 18px,452px 44px,438px 58px,18px 58px,4px 44px,4px 18px,18px 4px);
+}
+.profileField::after{
+ inset:7px 9px 10px;background:linear-gradient(100deg,#fff3b690,#fffdf3ba 55%,#ffe5a585);
+ clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 11px,100% 34px,calc(100% - 11px) 100%,11px 100%,0 34px,0 11px);
+}
+.profilePanel.nameRim:is([data-form-state=focus],:has(input:focus)) .profileField{filter:drop-shadow(0 0 6px #ffbd37)}
+.profilePanel.nameRim:is([data-form-state=focus],:has(input:focus)) .profileField::before,
+.profilePanel.nameLight:is([data-form-state=focus],:has(input:focus)) .profileField::after{opacity:1}
+#screenScene .profilePanel.nameRim input:focus-visible{outline:none}
+#screenScene .profilePanel[data-form-state]:not(.nameRim) input:focus-visible{outline:2px dashed #e6f4ff}
+.profileStart .startGold{opacity:0;pointer-events:none}
+.profilePanel[data-form-state] :is(.profileStart,.profileClose) .screenArt{pointer-events:none}
+#screenScene .profilePanel[data-form-state] button:is(.profileStart,.profileClose){
+ transform:scale(var(--formScale,1));transition:transform .08s ease-out,filter .08s;
+}
+.profilePanel.closeHover[data-form-state=hover] .profileClose,
+.profilePanel.closeHover[data-form-state=live] .profileClose:is(:hover,:focus-visible,.demoHover){filter:brightness(1.14) drop-shadow(0 0 6px #ffb594)}
+.profilePanel.closePress[data-form-state=pressed] .profileClose,
+.profilePanel.closePress[data-form-state=live] .profileClose:is(:active,.demoPressed){--formScale:.94}
+.profilePanel.startHover[data-form-state=hover] .profileStart,
+.profilePanel.startHover[data-form-state=live] .profileStart:is(:hover,:focus-visible,.demoHover){--goldOpacity:1;--startBrightness:1.08}
+.profilePanel.startPress[data-form-state=pressed] .profileStart,
+.profilePanel.startPress[data-form-state=live] .profileStart:is(:active,.demoPressed){--goldOpacity:1;--startBrightness:.86}
+.profilePanel.startScale[data-form-state=pressed] .profileStart,
+.profilePanel.startScale[data-form-state=live] .profileStart:is(:active,.demoPressed){--formScale:.98}
+.profilePanel.startText[data-form-state=pressed] .profileStart,
+.profilePanel.startText[data-form-state=live] .profileStart:is(:active,.demoPressed){--textDrop:2px}
+.profilePanel[data-form-state] .profileStart .startGold{opacity:var(--goldOpacity,0);filter:brightness(var(--startBrightness,1));transition:opacity .12s,filter .08s}
+.profilePanel[data-form-state] .profileStart .screenLabel{transform:translateY(var(--textDrop,0));transition:transform .08s ease-out}
+#screenScene .journeyDesign button{border-radius:16px}
+#screenScene .journeyDesign button:enabled:hover{background:#ffffff17}
+#screenScene .journeyDesign .ink{color:#36160a;line-height:1.4}
+#screenScene .normalLabel{letter-spacing:-1px;white-space:normal}
+#screenScene .journeyGroup.dim{filter:brightness(.7)}
+#screenScene .journeyGroup.dim .choiceGlow{display:none}
+#screenScene .journeyGroup.locked{filter:brightness(.6) grayscale(.65)}
+@media(max-width:1150px){
+ #gameNav{margin:0;padding:0;border:0;order:0}
+ #gameNav span:first-of-type{display:none}
+ #gameNav span:last-child{display:inline}
+}
+@media(max-width:670px),(max-height:520px){
+ #gameViewer{gap:9px}
+ #gameViewer>.line:first-child{flex-wrap:nowrap;gap:5px}
+ #screenSteps{flex:1;gap:3px}
+ #screenSteps a{padding:8px 4px;flex:1;justify-content:center;text-align:center;font-size:12px;line-height:1.3}
+ #screenSteps b{display:none}
+ #screenZoom{padding:8px}
+ #screenDialog{width:98vw;padding:8px}
+ #screenDialog #gameViewer>.line:first-child{position:sticky;top:0;z-index:1;background:var(--bg)}
+ #screenFrame{border-radius:8px}
+ #screenProgress{flex-wrap:wrap}
+}

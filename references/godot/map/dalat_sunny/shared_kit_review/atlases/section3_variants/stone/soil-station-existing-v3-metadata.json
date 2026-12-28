@@ -1,0 +1,33 @@
+{
+  "status": "draft; review in Godot; does not replace approved kit",
+  "tile_px": [
+    80,
+    80
+  ],
+  "world_px": [
+    40,
+    40
+  ],
+  "scale": 0.5,
+  "atlas": "soil-station-existing-v3-atlas-80.png",
+  "columns": 4,
+  "rows": 2,
+  "placement": "place cells in original row and column order",
+  "padded": "padded/soil-station-existing-v3-atlas-80-padded.png",
+  "margins": [
+    2,
+    2
+  ],
+  "separation": [
+    4,
+    4
+  ],
+  "walk_surface_source_y_approx": 20,
+  "sources": [
+    "../terrain/terrain-atlas-80.png",
+    "station-course-atlas-80.png",
+    "soil-to-station-atlas-80.png"
+  ],
+  "method": "Hard-edged irregular mask at central material boundary; left and right end cells use original atlas pixels",
+  "limitations": "Not an autotile; seam between grass and stone is abrupt; jagged vertical cut can cross brick motifs. Join with surrounding material and collision requires review in Godot."
+}

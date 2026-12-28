@@ -1,44 +1,36 @@
 extends RefCounted
 
-const ART := "res://map/dalat_sunny/map_final/forest07/art/"
+const ART := "res://map/dalat_sunny/zone-7/art/"
 # Coordinates are pixels in the approved 6000 x 1440 panorama.
 const ENTRANCE := [
-	[0,987],[203,987],[280,972],[350,927],[424,892],[500,848],[566,816],
-	[592,790],[613,773],[780,773],
+	[0,987],[203,987],[280,972],[350,938],[424,902],[500,858],[566,816],[612,780],
+	[780,780],
 ]
 const RAVINE := [
-	[780,963],[829,979],[863,1010],[910,1046],[933,1046],[945,1014],
-	[945,860],[1062,860],[1062,1010],[1087,1060],[1180,1037],[1450,1045],
-	[1660,1062],[1812,1063],[1928,1049],
+	[780,960],[828,991],[868,1054],[916,1062],[945,993],[945,865],[1062,865],[1062,1006],
+	[1087,1059],[1150,1042],[1340,1042],[1450,1048],[1660,1064],[1860,1064],[1928,1049],
 ]
 const TERRACES := [
-	[1928,944],[2056,936],[2080,906],[2080,863],[2208,853],[2220,832],
-	[2220,771],[2377,771],[2377,843],[2428,834],[2454,790],[2454,698],
-	[2650,698],[2650,970],[2680,970],[2734,975],[2796,997],[2860,1050],[2897,1050],
-	[2897,852],[3072,852],[3108,885],[3185,933],[3265,983],[3325,996],
-	[3405,1042],[3510,1050],[3660,1038],[3890,1015],[3985,1015],[4160,1042],[4354,1045],
+	[1928,947],[2076,947],[2076,863],[2435,863],[2435,744],[2485,732],
+	[2540,696],[2640,696],[2640,786],[2680,894],[2740,942],[2796,980],
+	[2860,1045],[2897,1045],[2897,855],[3075,855],[3108,904],[3185,953],[3265,1000],
+	[3325,1034],[3380,1068],[3660,1068],[3690,1056],[3750,1021],[3840,1014],[4060,1014],
+	[4190,1032],[4354,1010],
 ]
 # The left edge of this solid is the uninterrupted wall-jump face.
 const MOUNTAIN := [
-	[4354,427],[4768,427],[4817,474],[4878,531],[4970,599],[5056,651],
-	[5166,720],[5255,773],[5345,835],[5453,897],[5520,936],[5607,977],
-	[5695,1004],[6000,1008],
+	[4354,427],[4785,427],[4817,461],[4878,516],[4970,589],[5056,646],[5166,712],
+	[5255,765],[5345,826],[5453,896],[5520,937],[5607,980],[5695,1006],[6000,1008],
 ]
 const PLATFORMS := {
-	"fallen_pine": [[1252,1040],[1440,988],[1570,948],[1645,918],[1712,908]],
-	"west_deck": [[1234,648],[1465,648]],
+	"fallen_pine": [[1306,1025],[1440,988],[1570,948],[1645,918],[1712,908]],
+	"west_deck": [[1240,644],[1470,644]],
 	"west_crown": [[1150,410],[1260,412],[1358,438],[1470,426],[1574,432]],
-	"east_deck": [[1624,816],[1855,816]],
+	"east_deck": [[1590,812],[1820,812]],
 	"east_crown": [[1620,614],[1748,600],[1812,627]],
-	"east_bough": [[1840,667],[1952,631],[2050,647],[2172,649],[2240,641]],
-	"ridge_bough": [[2500,683],[2580,662],[2714,682],[2820,678],[2860,666]],
-	"farm_loading_deck": [[5550,771],[5989,771]],
-}
-const FEET := {
-	"z07:box0":[252,978], "z07:box1":[1003,860], "z07:box2":[2740,681], "z07:box3":[5820,771],
-	"z07:entrance_flower":[666,773], "z07:west_ridge_squirrel":[1346,648],
-	"z07:east_bough_squirrel":[2980,852], "z07:clearing_flower":[3915,1015],
-	"z07:forest_honey_bee":[2310,591], "z07:forest_hydrangea_golem":[3940,1015],
+	"east_bough": [[1840,667],[1952,631],[2050,647],[2140,647]],
+	"ridge_bough": [[2500,683],[2580,662],[2714,682],[2770,682]],
+	"farm_loading_deck": [[5540,781],[5890,781]],
 }
 
 static func apply(zones: Dictionary) -> void:
@@ -74,24 +66,50 @@ static func apply(zones: Dictionary) -> void:
 		elif portal["id"] == "main_7":
 			portal["at"] = [6000,1008]
 
-	# Preserve the existing IDs, difficulty filters and rewards on the new terrain.
-	for row: Dictionary in area["objects"] + area["enemies"]:
-		row["feet"] = FEET[row["id"]]
-		if row["id"] == "z07:forest_honey_bee":
-			row["arena"] = [2030,440,2670,771]
-			row["reward"]["feet"] = [2290,771]
-		elif row["id"] == "z07:forest_hydrangea_golem":
-			row["arena"] = [3700,770,4310,1045]
-			row["reward"]["feet"] = [4190,1042]
-	for trap: Dictionary in area["traps"]:
-		if trap["id"] == "rolling_log":
-			trap["spawn_feet"] = [620,773]
-			trap["stop_feet"] = [260,977]
-			trap["warning_world"] = [380,852]
-			trap["trigger_x"] = [326,565]
-			trap["safe_wait_x"] = [60,195]
-		elif trap["id"] == "thorn_vine":
-			trap["hazard_rect"] = [3400,992,180,53]
-			trap["warning_world"] = [3350,943]
-			trap["takeoff_x"] = [3270,3380]
-			trap["landing_x"] = [3600,3750]
+	area["enemies"] = [
+		{"id":"z07:entrance_squirrel","kind":"squirrel","feet":[696,725],"patrol":0},
+		{"id":"z07:ravine_slime","kind":"slime","feet":[1240,1042],"patrol":46},
+		{"id":"z07:west_ridge_squirrel","kind":"squirrel","feet":[1410,644],"patrol":25},
+		{"id":"z07:east_branch_squirrel","kind":"squirrel","feet":[1764,757],"patrol":14,"levels":["hard"]},
+		{"id":"z07:pine_slime","kind":"slime","feet":[1780,1064],"patrol":30,"levels":["medium","hard"]},
+		{"id":"z07:canopy_bee","kind":"bee","feet":[2170,548],"patrol":76,"regular_bee":true},
+		{"id":"z07:ridge_squirrel","kind":"squirrel","feet":[2570,662],"patrol":18},
+		{"id":"z07:east_bough_squirrel","kind":"squirrel","feet":[2940,855],"patrol":10,"levels":["medium","hard"]},
+		{"id":"z07:clearing_slime","kind":"slime","feet":[3950,1014],"patrol":50},
+		{"id":"z07:wall_bee","kind":"bee","feet":[4110,895],"patrol":56,"levels":["hard"],"regular_bee":true},
+		{"id":"z07:summit_squirrel","kind":"squirrel","feet":[4550,427],"patrol":45},
+		{"id":"z07:descent_bee","kind":"bee","feet":[5060,532],"patrol":60,"levels":["medium","hard"],"regular_bee":true},
+		{"id":"z07:exit_bee","kind":"bee","feet":[5760,670],"patrol":55,"regular_bee":true},
+	]
+	area["chests"] = [
+		{"id":"z07:west_chest","style":"universal","feet":[1292,644],"requires_defeats":["z07:west_ridge_squirrel"]},
+		{"id":"z07:ridge_chest","style":"universal","feet":[2714,682],"requires_defeats":["z07:ridge_squirrel"]},
+		{"id":"z07:notch_chest","style":"universal","feet":[3036,855],"requires_defeats":["z07:east_bough_squirrel"],"levels":["medium","hard"]},
+		{"id":"z07:summit_chest","style":"universal","feet":[4700,427],"requires_defeats":["z07:summit_squirrel"]},
+		{"id":"z07:exit_chest","style":"universal","feet":[5830,787],"requires_defeats":["z07:exit_bee"],"levels":["hard"]},
+	]
+	area["objects"] = [
+		{"id":"z07:box0","kind":"box","feet":[696,780]},
+		{"id":"z07:box1","kind":"box","feet":[1003,865]},
+		{"id":"z07:box4","kind":"box","feet":[1195,411],"levels":["medium","hard"]},
+		{"id":"z07:box9","kind":"box","feet":[1251,411],"levels":["medium","hard"]},
+		{"id":"z07:box10","kind":"box","feet":[1223,356],"levels":["hard"],"supports":["z07:box4","z07:box9"]},
+		{"id":"z07:box5","kind":"box","feet":[1736,812],"levels":["hard"]},
+		{"id":"z07:box11","kind":"box","feet":[1792,812],"levels":["hard"]},
+		{"id":"z07:box6","kind":"box","feet":[1974,947]},
+		{"id":"z07:box12","kind":"box","feet":[2030,947]},
+		{"id":"z07:box8","kind":"box","feet":[2076,647]},
+		{"id":"z07:box2","kind":"box","feet":[5695,1006]},
+		{"id":"z07:box3","kind":"box","feet":[5751,1006]},
+		{"id":"z07:box7","kind":"box","feet":[5723,951],"levels":["medium","hard"],"supports":["z07:box2","z07:box3"]},
+	]
+	area["traps"] = [
+		_thorns("thorn_vine","notch_lower_lane",[3380,984,280,84],["easy","medium","hard"],[3260,3340],[3700,3830]),
+		_thorns("thorn_pine","ravine",[1388,975,280,84],["medium","hard"],[1300,1350],[1700,1750]),
+		_thorns("thorn_steps","notch_lower_lane",[2084,779,280,84],["hard"],[1940,2040],[2385,2420]),
+	]
+
+static func _thorns(id: String, surface: String, hazard: Array, levels: Array, takeoff: Array, landing: Array) -> Dictionary:
+	return {"id":id,"type":"ground_thorns","surface":surface,"active_difficulties":levels,
+		"hazard_rect":hazard,"takeoff_x":takeoff,"landing_x":landing,
+		"texture":"res://map/dalat_sunny/zone-4/art/sprites/thorn-vine-24.png"}

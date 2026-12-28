@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/shared_assets_review/pine-components/pine-root-800x560.png" id="1"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/shared_kit_review/structures/pine-trunk-240x640.png" id="2"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/shared_assets_review/pine-components/pine-crown-1600x800.png" id="3"]
+[ext_resource type="Script" path="res://map/dalat_sunny/shared_assets_review/pine-components/pine_visual.gd" id="4"]
+
+[node name="PineVisual" type="Node2D"]
+scale = Vector2(0.5, 0.5)
+texture_filter = 2
+script = ExtResource("4")
+
+[node name="Trunk" type="Sprite2D" parent="."]
+position = Vector2(-120, -1145)
+texture = ExtResource("2")
+centered = false
+
+[node name="Crown" type="Sprite2D" parent="."]
+position = Vector2(-774, -1925)
+texture = ExtResource("3")
+centered = false
+
+[node name="Root" type="Sprite2D" parent="."]
+position = Vector2(-398, -525)
+texture = ExtResource("1")
+centered = false

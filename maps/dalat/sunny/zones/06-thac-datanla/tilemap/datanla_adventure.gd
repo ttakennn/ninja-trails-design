@@ -1,6 +1,6 @@
 extends Node2D
 
-const ART := "res://map/dalat_sunny/map_final/datanla06/art/adventure/"
+const ART := "res://map/dalat_sunny/zone-6/art/adventure/"
 const START := 4680
 const END := 9360
 const TOP := -60
@@ -9,7 +9,12 @@ const BANKS := {
 	"approved_waterfall": ["arrival_bank","waterfall_overhang","forest_bank"],
 	"datanla_extension": ["bridge_approach","mill_approach","guardian_grove"],
 }
-const BANK_SHADER := preload("res://map/dalat_sunny/map_final/datanla06/bank.gdshader")
+# Fade the overlay into the original painted banks. Coordinates are in world pixels.
+const BANK_LIMITS := {
+	"arrival_bank":Vector2(-256,739), "waterfall_overhang":Vector2(2439,10000),
+	"mill_approach":Vector2(6056,6650), "guardian_grove":Vector2(7422,10000),
+}
+const BANK_SHADER := preload("res://map/dalat_sunny/zone-6/shaders/bank.gdshader")
 const DECK := [515,636,768,904,1032,1158]
 const STEPS := [Vector2(2110,501),Vector2(2350,420),Vector2(2590,340)]
 const LEDGES := [
@@ -33,11 +38,14 @@ var _time := 0.0
 # Positions in the extension are measured from the top-left of the 4680 x 824 plate.
 static func apply(zones: Dictionary) -> void:
 	var area: Dictionary = zones["z06"]
+	area["props"] = area["props"].filter(func(row: Dictionary) -> bool: return row["id"] == "approved_waterfall")
+	for moving: Dictionary in area["moving"]:
+		if moving["id"] == "datanla_flying_stone":
+			moving["prop"]["texture"] = "res://map/dalat_sunny/zone-6/art/datanla-cave-flying-stone-watercolor.png"
 	area["size"][0] = END
 	for portal: Dictionary in area["portals"]:
 		if portal["id"] == "main_6":
 			portal["at"] = [END,479]
-			portal["defeated"] = "z06:water_stag"
 	for portal: Dictionary in zones["z07"]["portals"]:
 		if portal["id"] == "back_6":
 			portal["landing"] = [END-100,479]
@@ -53,21 +61,30 @@ static func apply(zones: Dictionary) -> void:
 	area["water"].append([START+346,TOP+734,990,220])
 	area["water"].append([START+2026,TOP+705,652,250])
 
-	# Three, five or seven regular enemies, followed by the guardian.
+	area["enemies"] = [
+		{"id":"z06:arrival_slime","kind":"slime","feet":[388,560],"patrol":85},
+		{"id":"z06:shelf_slime","kind":"slime","feet":[2710,378],"patrol":30},
+		{"id":"z06:forest_edge_flower","kind":"hydrangea","feet":[3124,377],"patrol":85},
+		{"id":"z06:forest_connector_squirrel","kind":"squirrel","feet":[4094,481],"patrol":85,"levels":["medium","hard"]},
+		{"id":"z06:forest_connector_slime","kind":"slime","feet":[4417,479],"patrol":60,"levels":["medium","hard"]},
+		{"id":"z06:grove_slime","kind":"slime","feet":[8400,475],"patrol":68},
+	]
+	area["chests"] = [
+		{"id":"z06_room:chest","style":"universal","feet":[2800,378],"requires_defeats":["z06:shelf_slime","z06:forest_edge_flower"],"levels":["medium","hard"],"secret":true},
+		{"id":"z06:mill_chest","style":"universal","feet":[7556,287],"requires_defeats":["z06:mill_flower"]},
+		{"id":"z06:grove_chest","style":"universal","feet":[8840,475],"requires_defeats":["z06:grove_slime","z06:grove_flower"]},
+		{"id":"z06:grove_bough_chest","style":"universal","feet":[9120,212],"requires_defeats":["z06:grove_bough_scout"],"levels":["hard"]},
+		{"id":"z06:bough_chest","style":"universal","feet":[5990,211],"requires_defeats":["z06:bough_scout","z06:bough_bee"],"levels":["hard"]},
+	]
 	_enemy(area,"bridge_scout","squirrel",244,401,65)
 	_enemy(area,"bridge_bee","bee",875,458,235)
 	_enemy(area,"mill_flower","hydrangea",1874,583,0)
-	_enemy(area,"bough_scout","squirrel",1248,271,130,1)
-	_enemy(area,"mill_bee","bee",2508,215,146,1)
+	_enemy(area,"bough_scout","squirrel",1120,271,70,2)
+	_enemy(area,"bough_bee","bee",1430,195,25,2)
 	_enemy(area,"aqueduct_flower","hydrangea",1730,296,0,2)
-	_enemy(area,"grove_scout","squirrel",3224,406,52,2)
-	_enemy(area,"water_stag","water_stag",4022,535,430)
-	area["enemies"].back()["reward"] = {"style":"golden","rarity":"rare","feet":[START+4022,TOP+535]}
-	var frames := []
-	for i in 8:
-		frames.append("res://map/dalat_sunny/map_final/conservatory05/art/nursery/chest-%02d.png" % i)
-	area["chests"].append({"id":"z06:mill_chest","kind":"golden_chest","rarity":"epic",
-		"feet":[START+2876,TOP+347],"native_frames":frames})
+	_enemy(area,"grove_scout","squirrel",3224,406,52,1)
+	_enemy(area,"grove_flower","hydrangea",3960,535,0,1)
+	_enemy(area,"grove_bough_scout","squirrel",4285,272,40,2)
 
 static func _bank(area: Dictionary, id: String, points: Array) -> void:
 	for p: Array in points:

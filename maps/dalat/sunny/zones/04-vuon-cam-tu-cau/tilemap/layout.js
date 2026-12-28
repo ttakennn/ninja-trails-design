@@ -197,10 +197,43 @@ registry["dalat/sunny/04-vuon-cam-tu-cau"].areas = [
         "label": "Thùng Common"
       },
       {
+        "feet": [1606,560],
+        "hits": 1,
+        "id": "z04:box7",
+        "kind": "box",
+        "levels": ["medium","hard"],
+        "label": "Thùng Common"
+      },
+      {
         "feet": [1694,782],
         "hits": 1,
         "id": "z04:box2",
         "kind": "box",
+        "label": "Thùng Common"
+      },
+      {
+        "feet": [2048,782],
+        "hits": 1,
+        "id": "z04:box4",
+        "kind": "box",
+        "flip": true,
+        "label": "Thùng Common"
+      },
+      {
+        "feet": [2608,536],
+        "hits": 1,
+        "id": "z04:box9",
+        "kind": "box",
+        "levels": ["hard"],
+        "flip": true,
+        "label": "Thùng Common"
+      },
+      {
+        "feet": [2664,536],
+        "hits": 1,
+        "id": "z04:box8",
+        "kind": "box",
+        "levels": ["medium","hard"],
         "label": "Thùng Common"
       },
       {
@@ -211,9 +244,25 @@ registry["dalat/sunny/04-vuon-cam-tu-cau"].areas = [
         "label": "Thùng Common"
       },
       {
-        "feet": [2048,782],
+        "feet": [3796,640],
         "hits": 1,
-        "id": "z04:box4",
+        "id": "z04:box10",
+        "kind": "box",
+        "levels": ["hard"],
+        "label": "Thùng Common"
+      },
+      {
+        "feet": [5490,386],
+        "hits": 1,
+        "id": "z04:box5",
+        "kind": "box",
+        "flip": true,
+        "label": "Thùng Common"
+      },
+      {
+        "feet": [7400,560],
+        "hits": 1,
+        "id": "z04:box6",
         "kind": "box",
         "label": "Thùng Common"
       }
@@ -304,7 +353,7 @@ registry["dalat/sunny/04-vuon-cam-tu-cau"].areas = [
       {
         "id": "garden_court_return",
         "points": [
-          [3230,439],
+          [3145,522],
           [3298,373],
           [3336,352],
           [3565,352]
@@ -332,7 +381,7 @@ registry["dalat/sunny/04-vuon-cam-tu-cau"].areas = [
     "traps": [
       {
         "active_difficulties": ["easy","medium","hard"],
-        "hazard_rect": [3190,454,270,82],
+        "hazard_rect": [3222,454,270,82],
         "id": "thorn_vine",
         "landing_x": [3230,3298],
         "surface": "main_floor",
@@ -340,7 +389,7 @@ registry["dalat/sunny/04-vuon-cam-tu-cau"].areas = [
         "texture": "traps/thorn-vine-24.png",
         "type": "ground_thorns",
         "upper_detour": "garden_court_return",
-        "feet": [3325,536],
+        "feet": [3357,536],
         "damage": 14
       },
       {

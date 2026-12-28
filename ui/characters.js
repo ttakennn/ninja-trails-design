@@ -340,6 +340,14 @@ function drawCrescent(ctx,art,clip,ms,f,draw){
  return air<0?'Bật nhảy':ms<clip.land?'Rơi':'Tiếp đất'
 }
 
+// Helmet displacement from pose 1 in Hoshi's 512 px body cells, as in Godot.
+const hoshiDashSlashOffsets=[
+ [0,0],[0,0],[13,4],[-61,-1],[-61,-1],
+ [-61,-1],[-61,-1],[-61,-1],[-61,-1],[-61,-1],
+ [-61,-1],[-37,1],[6,2],[48,3],[68,4],
+ [88,5],[104,5],[101,3],[-30,-58],[-30,-58]
+]
+
 function drawSkillPose(ctx,art,clip,ms,stage){
  const {sprites,key,hoshi}=clip
  const index=k=>{const a=k===key?clip.ends:sprites[k].ends,i=a.findIndex(t=>ms<t);return i<0?a.length-1:i}
@@ -371,8 +379,9 @@ function drawSkillPose(ctx,art,clip,ms,stage){
   }
  }else if(key==='dash'&&hoshi){
   const n=f<18?Math.floor(f/3):f-12
+  const [dx,dy]=hoshiDashSlashOffsets[f]
   function arc(y,h){
-   ctx.drawImage(art.slash,n%4*256,Math.floor(n/4)*256+y,256,h,-327.0922,-feet-37.8+y*2,654.1844,h*2)
+   ctx.drawImage(art.slash,n%4*512,Math.floor(n/4)*256+y,512,h,dx-512,dy-feet+y*2,1024,h*2)
   }
   arc(0,174);body();arc(174,82)
  }else{

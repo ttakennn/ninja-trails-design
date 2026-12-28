@@ -1,6 +1,6 @@
 extends "res://map/dalat_sunny/sunny_route/route_enemy.gd"
 
-const ART := "res://map/dalat_sunny/map_final/datanla06/art/adventure/"
+const ART := "res://map/dalat_sunny/zone-6/art/adventure/"
 const CELLS := {"bee":92,"squirrel":98,"hydrangea":96}
 
 func _ready() -> void:

@@ -31,6 +31,7 @@ p{line-height:1.65}
 #sidebar [aria-current=page]{background:#203936;color:var(--mint);border-color:#36544f}
 #zones img{width:44px;height:44px;object-fit:cover;object-position:25% 45%;border-radius:8px}
 #zones small{display:block;font-size:10px;letter-spacing:1.25px;margin-bottom:2px}
+#zones .secretStar{color:#ffd24d;font-size:13px;line-height:1;letter-spacing:0}
 .library{margin-top:16px;border-top:1px solid var(--line);padding-top:25px}
 .library a{margin-top:10px;font-size:13px;padding:10px 6px}
 .docs{margin-top:auto;color:var(--muted);font-size:13px;padding:15px 6px 0}
@@ -38,14 +39,16 @@ main{width:100%;max-width:1640px;margin:0 auto;min-width:0;padding:28px clamp(18
 header,.toolbar,.line,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
 header{margin-bottom:17px}
 #zoneHeader:not(.pinned) .toolbar{display:none}
-#zoneHeader.pinned{position:sticky;top:0;z-index:2;background:var(--bg);margin-top:-10px;padding-top:10px}
+#zoneHeader:is(.pinned,.libraryHeader){position:sticky;top:0;z-index:2;background:var(--bg);margin-top:-10px;padding-top:10px}
 @media(max-width:580px),(max-height:500px){
- #zoneHeader.pinned header{gap:6px;margin-bottom:4px}
- #zoneHeader.pinned h1{font-size:20px}
- #zoneHeader.pinned #crumb{margin-bottom:2px}
- #zoneHeader.pinned .toolbar{margin-bottom:8px;min-height:0}
- #zoneHeader.pinned #tabs button{padding:7px 2px}
+ #zoneHeader:is(.pinned,.libraryHeader) header{gap:6px;margin-bottom:4px}
+ #zoneHeader:is(.pinned,.libraryHeader) h1{font-size:20px}
+ #zoneHeader:is(.pinned,.libraryHeader) #crumb{margin-bottom:2px}
+ #zoneHeader:is(.pinned,.libraryHeader) .toolbar{margin-bottom:8px;min-height:0}
+ #zoneHeader:is(.pinned,.libraryHeader) #tabs button{padding:7px 2px}
 }
+#zoneHeader.libraryHeader{padding-bottom:10px;margin-bottom:7px}
+#zoneHeader.libraryHeader header{margin-bottom:0}
 #crumb{color:var(--amber);margin-bottom:6px}
 .seg{border:1px solid var(--line);background:#101c20;display:inline-flex;border-radius:11px;padding:4px;gap:2px;max-width:100%}
 .seg button,#tabs button,#stops button,#filters button,#groups button{font-weight:600;color:var(--muted);font-size:13px;border:0;background:transparent}
@@ -167,7 +170,7 @@ article p{margin-top:5px;font-size:13px}
 .foeCard.slime{--tint:#ffa6b5}
 .foeCard.squirrel{--tint:#ffbe88}
 .foeCard.bee{--tint:#ffdc83}
-.foeCard.guardian,.foeCard.bear{--tint:var(--amber);border-color:#896941}
+.foeCard.guardian,.foeCard.bear,.foeCard.routeBoss{--tint:var(--amber);border-color:#896941}
 .foeIdentity,.foeName,.foeStats,.foeStats span,.foeLoot>div{display:flex;align-items:center}
 .foeIdentity{gap:15px}
 .foeCard .beastPortrait{width:88px;height:88px;filter:drop-shadow(0 4px 5px #0004)}
@@ -221,6 +224,25 @@ dialog img{display:block;max-width:100%;max-height:66vh;margin:16px auto}
 #origin{margin:12px 0}
 #error{background:#4b242a;padding:15px;border-radius:10px}
 footer{border-top:1px solid var(--line);margin-top:23px;font-size:12px;padding:15px 0;overflow-wrap:anywhere}
+.refTools{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:minmax(200px,1fr) minmax(180px,260px) auto;gap:14px;padding:16px;margin-bottom:18px}
+.refTools .line{grid-column:1/-1}
+#refKinds{flex-wrap:wrap}
+#refCards{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}
+#refCards .asset{align-items:stretch;text-align:left;justify-content:start;gap:5px}
+#refCards .asset img,#refCards .asset strong{height:142px;margin:0 0 5px;background:radial-gradient(ellipse at center,#2a4245,#101c20)}
+#refCards .asset span{margin:0;font-weight:600;font-size:13px}
+#refCards small{color:var(--mint)}
+#refCards .refPath{color:var(--muted);font-weight:400;font-size:11px}
+#refMore{display:block;margin:22px auto;color:var(--mint)}
+@media(max-width:700px),(max-height:500px){
+ #refKinds{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}
+}
+@media(max-width:700px){
+ .refTools{grid-template-columns:1fr auto;padding:10px;gap:10px}
+ #refSearch{grid-column:1/-1}
+ #refCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #refCards .asset img,#refCards .asset strong{height:104px}
+}
 @media(max-width:1150px){
  body{display:block}
  #sidebar{position:static;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;height:auto;padding:12px 20px;gap:12px;border:0;border-bottom:1px solid var(--line)}

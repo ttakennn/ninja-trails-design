@@ -1,0 +1,29 @@
+[gd_scene format=4 uid="uid://6nwhheropmod"]
+
+[ext_resource type="PackedScene" path="res://maps/orchard_village/stages/map01_zone1.tscn" id="1_zone1"]
+
+[ext_resource type="PackedScene" path="res://maps/orchard_village/stages/map01_zone2.tscn" id="4_zone2"]
+[ext_resource type="PackedScene" path="res://maps/orchard_village/stages/map01_zone3.tscn" id="5_zone3"]
+[ext_resource type="PackedScene" path="res://maps/orchard_village/stages/map01_zone4.tscn" id="6_zone4"]
+[ext_resource type="PackedScene" path="res://maps/orchard_village/stages/map01_zone5.tscn" id="7_zone5"]
+[ext_resource type="PackedScene" path="res://maps/orchard_village/stages/map01_zone6.tscn" id="8_zone6"]
+
+[node name="VillageLayout" type="Node2D" unique_id=784220833]
+texture_filter = 1
+
+[node name="Zone 1" parent="." unique_id=886184688 instance=ExtResource("1_zone1")]
+
+[node name="Zone 2" parent="." instance=ExtResource("4_zone2")]
+position = Vector2(2180, 0)
+
+[node name="Zone 3" parent="." instance=ExtResource("5_zone3")]
+position = Vector2(4340, 0)
+
+[node name="Zone 4" parent="." instance=ExtResource("6_zone4")]
+position = Vector2(6500, 0)
+
+[node name="Zone 5" parent="." instance=ExtResource("7_zone5")]
+position = Vector2(8660, 0)
+
+[node name="Zone 6" parent="." instance=ExtResource("8_zone6")]
+position = Vector2(10820, 0)

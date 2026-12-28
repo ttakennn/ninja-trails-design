@@ -1,0 +1,261 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/zone-8/art/roadside.png" id="roadside"]
+
+[node name="Roadside" type="Node2D"]
+z_index = -16
+
+[node name="BackLantern" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(44, 475)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(292, 2, 78, 144)
+region_filter_clip_enabled = true
+
+[node name="GateHydrangeas" type="Sprite2D" parent="."]
+position = Vector2(-9, 573)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(117, 2, 171, 145)
+region_filter_clip_enabled = true
+
+[node name="GardenSign" type="Sprite2D" parent="."]
+position = Vector2(502, 540)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(315, 349, 148, 79)
+region_filter_clip_enabled = true
+
+[node name="StrawTargetA" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(737, 467)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(374, 2, 61, 144)
+region_filter_clip_enabled = true
+
+[node name="StrawTargetB" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(839, 477)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(439, 2, 61, 134)
+region_filter_clip_enabled = true
+
+[node name="HangingTarget" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(1164, 470)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(193, 226, 86, 115)
+region_filter_clip_enabled = true
+
+[node name="FlowerBoard" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(1526, 611)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(283, 226, 96, 108)
+region_filter_clip_enabled = true
+
+[node name="MarketBoard" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(2054, 586)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(383, 226, 82, 104)
+region_filter_clip_enabled = true
+
+[node name="TableBasketA" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(1861, 568)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(159, 436, 73, 55)
+region_filter_clip_enabled = true
+
+[node name="TableBasketB" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(1937, 562)
+texture = ExtResource("roadside")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(662, 349, 81, 61)
+region_filter_clip_enabled = true
+
+[node name="GlasshouseHydrangeas" type="Sprite2D" parent="."]
+position = Vector2(2344, 557)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(586, 2, 145, 121)
+region_filter_clip_enabled = true
+
+[node name="TreeCrate" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(3836, 610)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(2, 436, 71, 61)
+region_filter_clip_enabled = true
+
+[node name="StallBottomLeft" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(1376, 661)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(77, 436, 78, 60)
+region_filter_clip_enabled = true
+
+[node name="StallBottomRight" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(1450, 661)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(77, 436, 78, 60)
+region_filter_clip_enabled = true
+
+[node name="StallTopLeft" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(1401, 612)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(236, 436, 61, 54)
+region_filter_clip_enabled = true
+
+[node name="StallTopRight" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(1458, 612)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(236, 436, 61, 54)
+region_filter_clip_enabled = true
+
+[node name="FlowerCrateLeft" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(2479, 631)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(77, 436, 78, 60)
+region_filter_clip_enabled = true
+
+[node name="FlowerCrateRight" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(2551, 631)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(77, 436, 78, 60)
+region_filter_clip_enabled = true
+
+[node name="BridgeCrate" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(2638, 562)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(467, 349, 87, 62)
+region_filter_clip_enabled = true
+
+[node name="WindmillCrateLeft" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(5397, 523)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(2, 436, 71, 61)
+region_filter_clip_enabled = true
+
+[node name="WindmillCrateRight" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(5461, 523)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(2, 436, 71, 61)
+region_filter_clip_enabled = true
+
+[node name="StairLantern" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(144, 587)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(504, 2, 78, 132)
+region_filter_clip_enabled = true
+
+[node name="StallFlowers" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(1734, 471)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(2, 2, 111, 220)
+region_filter_clip_enabled = true
+
+[node name="DeckHarvest" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(3660, 412)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(153, 349, 158, 80)
+region_filter_clip_enabled = true
+
+[node name="TerraceFlowers" type="Sprite2D" parent="."]
+position = Vector2(4529, 285)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(2, 349, 147, 83)
+region_filter_clip_enabled = true
+
+[node name="StonePlanter" type="Sprite2D" parent="."]
+position = Vector2(4652, 249)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(2, 226, 187, 119)
+region_filter_clip_enabled = true
+
+[node name="RimBerries" type="Sprite2D" parent="."]
+position = Vector2(4817, 307)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(662, 349, 81, 61)
+region_filter_clip_enabled = true
+
+[node name="WallFlowers" type="Sprite2D" parent="."]
+position = Vector2(4687, 572)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(469, 226, 226, 95)
+region_filter_clip_enabled = true
+
+[node name="WindmillHarvest" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(5427, 466)
+texture = ExtResource("roadside")
+centered = false
+region_enabled = true
+region_rect = Rect2(558, 349, 100, 62)
+region_filter_clip_enabled = true

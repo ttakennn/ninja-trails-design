@@ -7,6 +7,9 @@
 <link rel="stylesheet" href="ui/atlas.css">
 <link rel="stylesheet" href="ui/characters.css">
 <link rel="stylesheet" href="ui/bestiary.css">
+<link rel="stylesheet" href="ui/gameplay.css">
+<link rel="stylesheet" href="ui/village.css">
+<link rel="stylesheet" href="ui/game-settings.css">
 </head>
 <body>
 <aside id="sidebar">
@@ -18,6 +21,11 @@
   </svg>
   <span>Ninja Trails<small>MAP ATLAS</small></span>
  </a>
+ <nav class="library" id="gameNav" aria-label="Gameplay">
+  <div class="eyebrow">Gameplay</div>
+  <a href="#gameplay"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M8 5h8q4 0 5 6l1 5q0 6-6-1H8q-6 7-6 1l1-5q1-6 5-6Z"/><path d="M6 10h4M8 8v4m7-1h.2m2.6-2h.2"/></svg><span>Màn hình game</span><span>Gameplay</span></a>
+  <a href="#village"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4q10 3 20 0M4 10h16M7 6l-1 15M17 6l1 15M12 6v4"/></svg>Làng Ninja</a>
+ </nav>
  <label class="eyebrow" for="world">Bản đồ</label>
  <select id="world"></select>
  <nav id="zones" aria-label="Các Zone"></nav>
@@ -28,6 +36,7 @@
   <a href="#shared"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.6" fill="none"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Quy tắc & hoạt ảnh</a>
   <a href="#characters"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M4 21v-1a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v1M7 7h10M11 10h2"/></svg>Nhân vật</a>
  </div>
+ <nav class="library" aria-label="Tham khảo"><a href="#references"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h7l2 3h9v12H3zM7 12h10m-10 4h6"/></svg>Tham khảo</a></nav>
  <a class="docs" href="README.md" target="_blank">Hướng dẫn cập nhật ↗</a>
 </aside>
 <main>
@@ -45,6 +54,554 @@
   </div>
  </div>
  <div id="error" role="alert" hidden></div>
+ <section id="villageReview" hidden>
+  <div class="line">
+   <div class="seg" id="villageModes" role="group" aria-label="Chế độ xem làng">
+    <button>Toàn cảnh</button><button>Camera</button><button>Ảnh V2 gốc</button><button>Ghép thử</button><button>So sánh V2</button>
+   </div>
+   <a href="#gameplay/arrival">Xem nhân vật xuất hiện →</a>
+  </div>
+  <div id="villageFrame">
+   <div id="villageWorld"></div>
+   <div id="villageOverlay" hidden><img alt="Ảnh tham chiếu cận cảnh làng V2"></div>
+   <img id="villageConcept" alt="Tranh Làng Ẩn Trúc V2 đã duyệt" hidden>
+   <canvas id="villageDemo" width="1280" height="480" aria-label="Mẫu ghép bậc đá, thác và suối" hidden></canvas>
+  </div>
+  <div class="line" id="villageCompare" hidden>
+   <span>Ảnh gốc</span>
+   <input type="range" min="0" max="100" value="50" aria-label="Tỷ lệ ảnh gốc phủ lên bản ghép">
+   <span>Bản ghép</span>
+  </div>
+  <div class="line" id="villageKit" hidden>
+   <label>Mẫu ghép <select id="villageVariant">
+    <option value="high">Bậc ngắn · Thác cao</option>
+    <option value="low">Bậc dài · Thác thấp</option>
+   </select></label>
+   <button id="villageGrid" aria-pressed="false">Lưới và mã ô</button>
+   <a href="maps/village/terrain/bamboo-kit.png" target="_blank">Mở atlas địa hình ↗</a>
+  </div>
+  <div class="line" id="villagePan" hidden>
+   <span>1280 × 720</span>
+   <input type="range" min="0" step="1" aria-label="Di chuyển camera ngang">
+   <output></output>
+  </div>
+  <div id="villageLayers">
+   <div class="line"><h2>Lớp hiển thị</h2><button id="villageReset">Hiện tất cả</button></div>
+   <div id="villageSwitches"></div>
+   <p>TileSet · Ô 160 × 160 px hiển thị ở 80 × 80 px. Chọn Ghép thử để đổi chiều dài bậc đá và chiều cao thác.</p>
+   <a href="maps/village/terrain/bamboo-kit.png" target="_blank">Mở atlas địa hình ↗</a>
+   <details><summary>Từng ảnh PNG và atlas NPC</summary><div id="villageFiles"></div></details>
+  </div>
+ </section>
+ <section id="gameScreens" hidden>
+  <div id="gameViewer">
+   <div class="line">
+    <nav id="screenSteps" aria-label="Màn hình game">
+     <a href="#gameplay"><b>01</b> Menu chính</a>
+     <a href="#gameplay/profile"><b>02</b> Chọn nhân vật</a>
+     <a href="#gameplay/journey"><b>03</b> Chọn hành trình</a>
+     <a href="#gameplay/settings"><b>04</b> Cài đặt</a>
+     <a href="#gameplay/loading"><b>05</b> Loading</a>
+     <a href="#gameplay/arrival"><b>06</b> Xuất hiện nhân vật</a>
+    </nav>
+    <a id="menuReview" href="#gameplay/review" hidden>▶ Tổng duyệt</a>
+    <div id="reviewBar" hidden>
+     <strong>Tổng duyệt <span>V2 · Huyền ảo · 65%</span></strong>
+     <select id="loadingRoute" aria-label="Luồng vào Làng Ninja" hidden>
+      <option value="new">New Game</option>
+      <option value="continue">Tiếp tục</option>
+     </select>
+     <button id="reviewManual" hidden>Tự thao tác</button>
+     <button id="reviewReplay">↻ Phát lại</button>
+     <a href="#gameplay">Chỉnh hiệu ứng</a>
+    </div>
+    <button id="screenZoom" aria-label="Phóng to" title="Phóng to"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+   </div>
+   <div id="menuLighting" hidden>
+    <div id="lightTools">
+     <button id="lightCompare" aria-pressed="false"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="2"/><path d="M10 2v16M2 10h16"/></svg>So sánh 4 ảnh</button>
+     <label id="lightStrength">Độ dịu <input id="lightAmount" type="range" min="0" max="100" value="65"><output id="lightValue" for="lightAmount">65%</output></label>
+     <button id="lightReset" title="Đưa độ dịu về 65%">Đặt lại</button>
+     <label id="lightOnly"><input id="lightHideUI" type="checkbox">Chỉ xem nền</label>
+    </div>
+    <div id="lightChoices" role="group" aria-label="Ánh sáng Menu chính">
+     <button data-look="original"><span class="lightPhoto"></span>Ảnh gốc</button>
+     <button data-look="soft"><span class="lightPhoto"></span>V1 · Dịu nhẹ</button>
+     <button data-look="magic"><span class="lightPhoto"></span>V2 · Huyền ảo</button>
+     <button data-look="cinema"><span class="lightPhoto"></span>V3 · Điện ảnh</button>
+    </div>
+    <div id="menuEffects" role="group" aria-label="Hiệu ứng môi trường">
+     <strong>Môi trường</strong>
+     <button aria-controls="fxPetals" aria-pressed="true">Cánh hoa</button>
+     <button aria-controls="fxMist" aria-pressed="true">Sương trôi</button>
+     <button aria-controls="fxSun" aria-pressed="true">Ánh nắng</button>
+     <button aria-controls="fxFireflies" aria-pressed="true">Đom đóm</button>
+     <button id="fxAll">Tắt tất cả</button>
+    </div>
+    <div id="menuIdle" role="group" aria-label="Chuyển động nhân vật">
+     <div class="idleTools">
+      <strong>Idle nhân vật</strong>
+      <button id="idleGlance" aria-pressed="true">Nhìn nhau</button>
+      <button id="idleAll">Tắt tất cả</button>
+     </div>
+    </div>
+    <div id="menuBrand" role="group" aria-label="Hiệu ứng logo và slogan">
+     <div class="brandRow" role="group" aria-label="Logo" data-target="menuLogo"><strong>Logo</strong></div>
+     <div class="brandRow" role="group" aria-label="Slogan" data-target="menuSlogan"><strong>Slogan</strong></div>
+     <div class="brandTools">
+      <button id="brandReplay" aria-label="Phát lại logo và slogan">Phát lại</button>
+      <button id="brandAll">Tắt tất cả</button>
+     </div>
+    </div>
+    <div id="menuButtonFx" role="group" aria-label="Hiệu ứng nút chức năng">
+     <strong>Nút chức năng</strong>
+     <button data-effect="goldHover" aria-pressed="true">Hover vàng</button>
+     <button data-effect="goldPress" aria-pressed="true">Nhấn đậm</button>
+     <button data-effect="scalePress" aria-pressed="true">Thu còn 98%</button>
+     <button data-effect="textPress" aria-pressed="true">Hạ chữ</button>
+     <select id="buttonPreview" aria-label="Trạng thái các nút để xem thử">
+      <option value="live">Tự thao tác</option>
+      <option value="hover">Giữ hover</option>
+      <option value="pressed">Giữ pressed</option>
+     </select>
+     <button id="buttonFxAll">Tắt tất cả</button>
+    </div>
+   </div>
+   <div id="profileLighting" hidden>
+    <div id="profileChoices" role="group" aria-label="Ánh sáng Chọn nhân vật">
+     <button data-dim="0">Ảnh gốc <span>Không hiệu ứng</span></button>
+     <button data-dim="0">V1 · Trong trẻo <span></span></button>
+     <button data-dim="15" aria-pressed="true">V2 · Tập trung <span></span></button>
+     <button data-dim="25">V3 · Huyền bí <span></span></button>
+    </div>
+    <div id="profileTools">
+     <button id="profileCompare" aria-pressed="false">So sánh 4 ảnh</button>
+     <label id="profileStrength"><span>Độ tối</span> <input id="profileDim" type="range" min="0" max="100" value="15"><output id="profileValue" for="profileDim">15%</output></label>
+     <button id="profileReset">Đặt lại</button>
+     <label><input id="profileHideUI" type="checkbox">Chỉ xem nền</label>
+    </div>
+    <div id="profileEffects" role="group" aria-label="Hiệu ứng môi trường Chọn nhân vật">
+     <strong>Môi trường</strong>
+     <button data-layer="fxPetals">Cánh hoa</button>
+     <button data-layer="fxMist">Sương trôi</button>
+     <button data-layer="fxSun">Ánh nắng</button>
+     <button data-layer="fxFireflies">Đom đóm</button>
+     <button id="profileAll">Tắt tất cả</button>
+    </div>
+    <div id="profileIntro" role="group" aria-label="Hiệu ứng mở bảng tạo hồ sơ" hidden>
+     <strong>Mở hồ sơ</strong>
+     <button data-intro="dimIn">Nền tối dần</button>
+     <button data-intro="panelIn">Mở bảng</button>
+     <button data-intro="titleIn">Sáng tiêu đề</button>
+     <button data-intro="lineIn">Vệt vàng</button>
+     <button id="introReplay">↻ Phát lại</button>
+     <button data-intro="starPulse">Sao lấp lánh</button>
+     <button data-intro="cardsIn">Hai thẻ Ninja</button>
+     <button data-intro="statsIn">Đặc điểm</button>
+     <button data-intro="startIn">Nút bắt đầu</button>
+     <button id="introAll">Tắt tất cả</button>
+    </div>
+    <div id="profileCards" hidden>
+     <div class="cardTools">
+      <strong>Thẻ Ninja</strong>
+      <div class="seg" role="group" aria-label="Nhóm hiệu ứng thẻ">
+       <button aria-pressed="true">Idle</button>
+       <button aria-pressed="false">Hover</button>
+       <button aria-pressed="false">Selected</button>
+      </div>
+      <select id="cardHover" aria-label="Xem thử hover" hidden>
+       <option>Tự thao tác</option><option>Giữ hover Hoshi</option><option>Giữ hover Miso</option>
+      </select>
+      <button id="cardReplay" hidden>↻ Phát lại</button>
+      <button id="cardAll">Tắt cả nhóm</button>
+     </div>
+     <div class="cardSwitches" role="group" aria-label="Hoshi"><strong>Hoshi</strong></div>
+     <div class="cardSwitches" role="group" aria-label="Miso"><strong>Miso</strong></div>
+    </div>
+    <div id="profileTraits" hidden>
+     <div class="traitTools" role="group" aria-label="Hiệu ứng bảng Đặc điểm">
+      <strong>Đặc điểm</strong>
+      <button data-trait="fillStars">Sáng từng sao</button>
+      <button data-trait="starFlash">Lóe cuối hàng</button>
+      <button id="traitReplay">↻ Phát lại</button>
+      <button id="traitAll">Tắt tất cả</button>
+     </div>
+     <div class="cardSwitches" role="group" aria-label="Hoshi · Star Nova">
+      <strong>Hoshi</strong>
+      <button data-trait="skillSwap">Đổi icon</button>
+      <button data-trait="skillText">Hiện tên</button>
+      <button data-trait="skillGlow">Hào quang</button>
+      <button data-trait="skillOrbit">Sao xoay</button>
+      <button data-trait="skillWave">Sóng sáng</button>
+     </div>
+     <div class="cardSwitches" role="group" aria-label="Miso · Bloom Sanctuary">
+      <strong>Miso</strong>
+      <button data-trait="skillSwap">Đổi icon</button>
+      <button data-trait="skillText">Hiện tên</button>
+      <button data-trait="skillGlow">Hào quang</button>
+      <button data-trait="skillOrbit">Cánh đào</button>
+      <button data-trait="skillWave">Hoa nở</button>
+     </div>
+    </div>
+    <div id="profileForm" hidden>
+     <div class="formTools">
+      <div class="traitTools" role="group" aria-label="Ô Tên Ninja">
+       <strong>Tên Ninja</strong>
+       <button data-form="nameRim">Viền vàng</button>
+       <button data-form="nameLight">Sáng nền</button>
+      </div>
+      <div class="traitTools" role="group" aria-label="Nút đóng">
+       <strong>Nút X</strong>
+       <button data-form="closeHover">Sáng khi hover</button>
+       <button data-form="closePress">Nhún khi nhấn</button>
+      </div>
+      <select id="formPreview" aria-label="Xem thử ô nhập tên và hai nút">
+       <option value="live">Tự thao tác</option>
+       <option value="focus">Giữ focus ô tên</option>
+       <option value="hover">Giữ hover hai nút</option>
+       <option value="pressed">Giữ nhấn hai nút</option>
+      </select>
+      <button id="formAll">Tắt tất cả</button>
+     </div>
+     <div class="traitTools" role="group" aria-label="Nút Bắt đầu hành trình">
+      <strong>Bắt đầu hành trình</strong>
+      <button data-form="startHover">Hover vàng</button>
+      <button data-form="startPress">Nhấn đậm</button>
+      <button data-form="startScale">Thu còn 98%</button>
+      <button data-form="startText">Hạ chữ</button>
+      <button data-form="startFlash">Lóe thẻ</button>
+      <button id="formFlash">▶ Thử lóe thẻ</button>
+     </div>
+    </div>
+   </div>
+   <div id="settingsEffects" hidden>
+    <div class="traitTools" role="group" aria-label="Ánh sáng nền Cài đặt">
+     <strong>Ánh sáng</strong>
+     <button data-layer="profileGrade" aria-pressed="true">V2 · Huyền ảo 65%</button>
+     <button data-layer="profileShade" aria-pressed="true">Tối nền 15%</button>
+    </div>
+    <div class="traitTools" role="group" aria-label="Môi trường nền Cài đặt">
+     <strong>Môi trường</strong>
+     <button data-layer="fxPetals">Cánh hoa</button>
+     <button data-layer="fxMist">Sương trôi</button>
+     <button data-layer="fxSun">Ánh nắng</button>
+     <button data-layer="fxFireflies">Đom đóm</button>
+    </div>
+    <div class="settingsFxTools">
+     <label><input id="settingsHideUI" type="checkbox">Chỉ xem nền</label>
+     <button id="settingsFxAll">Tắt tất cả</button>
+    </div>
+    <div id="settingsIntro" role="group" aria-label="Hiệu ứng xuất hiện bảng Cài đặt">
+     <div class="traitTools" role="group" aria-label="Mở bảng">
+      <strong>Mở bảng</strong>
+      <button data-intro="dimIn">Nền tối dần</button>
+      <button data-intro="panelIn">Bảng gỗ</button>
+      <button data-intro="titleIn">Tiêu đề</button>
+      <button data-intro="titleSweep">Ánh quét</button>
+      <button data-intro="titleStars">Sao tiêu đề</button>
+     </div>
+     <div class="traitTools" role="group" aria-label="Nội dung bảng">
+      <strong>Nội dung</strong>
+      <button data-intro="rowsIn">Thanh âm lượng</button>
+      <button data-intro="lineIn">Vệt vàng</button>
+      <button data-intro="starPulse">Sao giữa</button>
+      <button data-intro="languageIn">Ngôn ngữ</button>
+      <button data-intro="actionsIn">Hai nút</button>
+     </div>
+     <div class="settingsFxTools">
+      <button id="settingsReplay">↻ Phát lại</button>
+      <button id="settingsIntroAll">Tắt cả nhóm</button>
+     </div>
+    </div>
+    <div id="volumeFx" role="group" aria-label="Hiệu ứng thanh âm lượng và biểu tượng">
+     <div class="volumeGroups">
+      <strong>Âm lượng</strong>
+      <div class="seg" role="group" aria-label="Chọn nhóm hiệu ứng âm lượng">
+       <button aria-controls="volumeStart" aria-pressed="true">Mở & chờ</button>
+       <button aria-controls="volumeDrag" aria-pressed="false">Rê & kéo</button>
+       <button aria-controls="volumeRelease" aria-pressed="false">Thả & 100%</button>
+       <button aria-controls="volumeIcons" aria-pressed="false">Icon & tắt âm</button>
+      </div>
+     </div>
+     <div class="traitTools" id="volumeStart">
+      <button data-volume="barIn">Lấp đầy dần</button>
+      <button data-volume="countIn">Đếm %</button>
+      <button data-volume="knobFlash">Sao lóe sáng</button>
+      <button data-volume="knobIdle">Lấp lánh khi chờ</button>
+     </div>
+     <div class="traitTools" id="volumeDrag" hidden>
+      <button data-volume="knobHover">Phóng khi rê</button>
+      <button data-volume="knobHalo">Quầng sáng</button>
+      <button data-volume="knobDrag">Phóng khi kéo</button>
+      <button data-volume="barGlow">Sáng thanh</button>
+      <button data-volume="barTrail">Vệt sáng</button>
+      <button data-volume="barNotes">Hạt theo kênh</button>
+      <button data-volume="levelColor">Đổi màu %</button>
+     </div>
+     <div class="traitTools" id="volumeRelease" hidden>
+      <button data-volume="knobBounce">Nhún khi thả</button>
+      <button data-volume="knobBurst">Tỏa sao</button>
+      <button data-volume="barSweep">Ánh quét ở 100%</button>
+     </div>
+     <div class="traitTools" id="volumeIcons" hidden>
+      <button data-volume="iconMove">Rung khi kéo</button>
+      <button data-volume="iconPop">Nhún khi bấm</button>
+      <button data-volume="muteSlide">Thu / mở thanh</button>
+      <button data-volume="muteGray">Xám khi tắt</button>
+      <button data-volume="masterDim">Mờ hai kênh khi tắt âm tổng</button>
+     </div>
+     <div class="settingsFxTools">
+      <button id="volumeReplay">↻ Phát lại thanh</button>
+      <button id="volumeAll">Tắt mọi hiệu ứng âm lượng</button>
+     </div>
+    </div>
+    <div id="languageFx" role="group" aria-label="Hiệu ứng chọn ngôn ngữ">
+     <div class="traitTools">
+      <strong>Ngôn ngữ</strong>
+      <button data-lang-fx="langLift">Nâng khi rê</button>
+      <button data-lang-fx="langGlow">Sáng khi rê</button>
+      <button data-lang-fx="langPress">Nhấn nút</button>
+      <button data-lang-fx="langRim">Viền sáng khi chờ</button>
+     </div>
+     <div class="traitTools" id="languagePick">
+      <strong>Khi chọn</strong>
+      <button data-lang-fx="langGlobe">Xoay địa cầu</button>
+      <button data-lang-fx="langBounce">Nảy nhẹ</button>
+      <button data-lang-fx="langCheck">Dấu tích bật lên</button>
+      <button data-lang-fx="langSweep">Ánh quét</button>
+      <button data-lang-fx="langText">Chuyển chữ</button>
+     </div>
+     <div class="settingsFxTools">
+      <button id="languageReplay">↻ Phát lại lựa chọn</button>
+      <button id="languageAll">Tắt cả nhóm</button>
+     </div>
+    </div>
+    <div id="settingsActionFx" role="group" aria-label="Hiệu ứng nút chức năng">
+     <div class="traitTools" data-target="settingsReset" role="group" aria-label="Nút Mặc định">
+      <strong>Mặc định</strong>
+      <button data-action-fx="actionRim">Viền xanh sáng</button>
+      <button data-action-fx="actionLift">Nâng khi rê</button>
+      <button data-action-fx="actionShade">Nhấn đậm</button>
+      <button data-action-fx="actionScale">Thu còn 98%</button>
+      <button data-action-fx="actionText">Hạ chữ</button>
+     </div>
+     <div class="traitTools" data-target="settingsSave" role="group" aria-label="Nút Lưu">
+      <strong>Lưu</strong>
+      <button data-action-fx="actionRim">Viền vàng sáng</button>
+      <button data-action-fx="actionLift">Nâng khi rê</button>
+      <button data-action-fx="actionShade">Nhấn đậm</button>
+      <button data-action-fx="actionScale">Thu còn 98%</button>
+      <button data-action-fx="actionText">Hạ chữ</button>
+     </div>
+     <div class="traitTools" data-target="settingsClose" role="group" aria-label="Nút Đóng">
+      <strong>Đóng</strong>
+      <button data-action-fx="actionGlow">Sáng khi rê</button>
+      <button data-action-fx="actionTilt">Nghiêng khi rê</button>
+      <button data-action-fx="actionShade">Nhấn đậm</button>
+      <button data-action-fx="actionScale">Thu còn 94%</button>
+     </div>
+     <div class="settingsFxTools">
+      <select id="settingsActionPreview" aria-label="Chế độ thử ba nút chức năng">
+       <option value="live">Tự thao tác</option>
+       <option value="try">Chỉ thử hiệu ứng</option>
+       <option value="hover">Giữ trạng thái rê</option>
+       <option value="pressed">Giữ trạng thái nhấn</option>
+      </select>
+      <button id="settingsActionAll">Tắt cả ba nhóm</button>
+     </div>
+     <span id="settingsActionHint" hidden>Đang xem thử. Chọn “Tự thao tác” để dùng lại ba nút.</span>
+    </div>
+   </div>
+   <div id="loadingTools" hidden>
+    <strong>V1 · Làng Ninja trong biển mây</strong>
+    <label>Tiến độ mẫu <input id="loadingAmount" type="range" min="0" max="100" value="65"><output id="loadingValue" for="loadingAmount" aria-live="off">65%</output></label>
+    <label><input id="loadingHideUI" type="checkbox">Chỉ xem nền</label>
+    <div id="loadingEffects" role="group" aria-label="Hiệu ứng nền Loading">
+     <div class="traitTools" role="group" aria-label="Ánh sáng và góc nhìn">
+      <strong>Ánh sáng</strong>
+      <button data-loading="dawnHalo">Quầng bình minh</button>
+      <button data-loading="dawnRays">Tia nắng</button>
+      <button data-loading="dawnDust">Bụi sáng</button>
+      <button data-loading="dawnZoom">Zoom nhẹ 3%</button>
+     </div>
+     <div class="traitTools" role="group" aria-label="Môi trường">
+      <strong>Môi trường</strong>
+      <button data-loading="dawnClouds">Mây trôi</button>
+      <button data-loading="fxMist">Sương núi</button>
+      <button data-loading="dawnCanopy">Tán hoa lay</button>
+      <button data-loading="fxPetals">Cánh hoa</button>
+      <button data-loading="dawnFalls">Thác nước</button>
+     </div>
+     <button id="loadingAll">Tắt tất cả</button>
+    </div>
+    <div id="loadingRun" role="group" aria-label="Hiệu ứng thanh tải và thông báo">
+     <div class="traitTools" role="group" aria-label="Thanh tải">
+      <strong>Thanh tải</strong>
+      <button data-run="loadEnter">Hiện dần</button>
+      <button data-run="loadEase">Nhanh chậm</button>
+      <button data-run="loadShine">Ánh quét</button>
+      <button data-run="loadTrail">Hạt sáng</button>
+     </div>
+     <div class="traitTools" role="group" aria-label="Ngôi sao">
+      <strong>Ngôi sao</strong>
+      <button data-run="loadTurn">Xoay nhẹ</button>
+      <button data-run="loadGlow">Quầng sáng</button>
+      <button data-run="loadBounce">Nảy ở 100%</button>
+      <button data-run="loadBurst">Tỏa sao</button>
+     </div>
+     <div class="traitTools" role="group" aria-label="Phần trăm và chữ">
+      <strong>% và chữ</strong>
+      <button data-run="loadCount">Hiện %</button>
+      <button data-run="loadNumber">Nhấn số 100%</button>
+      <button data-run="loadDots">Ba chấm</button>
+      <button data-run="loadReady">Chữ hiện khi xong</button>
+     </div>
+     <div class="loadingPlayback">
+      <select id="loadingDuration" aria-label="Thời gian chạy thanh tải">
+       <option value="random">Ngẫu nhiên 2–3 giây</option>
+       <option value="2000">2 giây</option>
+       <option value="2500">2,5 giây</option>
+       <option value="3000">3 giây</option>
+      </select>
+      <button id="loadingReplay">↻ Phát lại</button>
+      <button id="loadingRunAll">Tắt nhóm thanh tải</button>
+     </div>
+    </div>
+    <div id="loadingIdle" role="group" aria-label="Nhân vật trên cành anh đào">
+     <div class="seg" role="group" aria-label="Chọn nhân vật xem thử">
+      <button data-traveler="0">Hoshi</button>
+      <button data-traveler="1">Miso</button>
+     </div>
+     <div class="traitTools" role="group" aria-label="Chuyển động chờ">
+      <button data-traveler-fx="restBreath">Nhịp thở</button>
+      <button data-traveler-fx="restLook">Nghiêng đầu</button>
+      <button data-traveler-fx="restEars">Vẫy tai</button>
+      <button data-traveler-fx="restScarf">Khăn bay</button>
+      <button data-traveler-fx="restGleam">Lóe phụ kiện</button>
+     </div>
+     <button id="loadingIdleAll">Tắt idle</button>
+    </div>
+    <div id="villageTools" role="group" aria-label="Chuyển cảnh vào Làng Ninja">
+     <div class="traitTools">
+      <strong>Mây</strong>
+      <button data-arrival="cover">Mây phủ</button>
+      <button data-arrival="reveal">Tan mây</button>
+      <button data-arrival="fade">Mờ khi tan</button>
+      <button data-arrival="depth">Lệch lớp</button>
+      <button data-arrival="curl">Mây cuộn</button>
+     </div>
+     <div class="traitTools">
+      <strong>Vào làng</strong>
+      <button data-arrival="light">Ánh bình minh</button>
+      <button data-arrival="sparks">Hạt sáng</button>
+      <button data-arrival="hud">HUD hiện dần</button>
+      <button id="arrivalAll">Tắt cả nhóm</button>
+     </div>
+     <div class="arrivalPlayback">
+      <label><input type="checkbox" id="arrivalAuto">Tự vào làng khi tải xong</label>
+      <button id="arrivalReplay">↻ Thử chuyển cảnh</button>
+      <button id="arrivalBack" hidden>← Về Loading</button>
+     </div>
+    </div>
+   </div>
+   <div id="arrivalTools" hidden>
+    <div id="beamHeroes" role="group" aria-label="Nhân vật và ánh sáng">
+     <button aria-pressed="true"><img src="shared/hoshi/portrait.png" alt="">Hoshi</button>
+     <button aria-pressed="false"><img src="shared/miso/portrait.png" alt="">Miso</button>
+    </div>
+    <div id="beamChoices" role="group" aria-label="Kiểu cột sáng Thiên Quang">
+     <button aria-pressed="false">So sánh 3 bản</button>
+     <button aria-pressed="false">V1 · Nắng sớm</button>
+     <button aria-pressed="true">V2 · Ánh kim</button>
+     <button aria-pressed="false">V3 · Cực quang</button>
+    </div>
+    <div id="beamStage">
+     <label>Môi trường <select id="beamMap" aria-label="Môi trường xuất hiện"><option value="village">Làng Ninja</option><option value="station">Đà Lạt · Zone 01 · Sân ga</option></select></label>
+     <label><input id="beamIntro" type="checkbox" checked>Từ Loading 100%</label>
+     <label><input id="beamShade" type="checkbox" checked>Tối nền 8%</label>
+    </div>
+    <div id="beamTransition" class="traitTools" role="group" aria-label="Mây và hiệu ứng vào Map"></div>
+    <details id="beamEarlier">
+     <summary>Bước 1–4 · Cột sáng, mặt đất, nhân vật và hạt FX</summary>
+    <div id="beamEffects" class="traitTools" role="group" aria-label="Hiệu ứng Thiên Quang">
+     <button data-beam-fx="column" aria-pressed="true">Cột sáng</button>
+     <button data-beam-fx="ring" aria-pressed="true">Vòng sáng mặt đất</button>
+     <button data-beam-fx="spread" aria-pressed="true">Ánh sáng lan tỏa</button>
+     <button data-beam-fx="dust" aria-pressed="true">Bụi sáng</button>
+     <button data-beam-fx="reveal" aria-pressed="true">Hiện dần</button>
+     <button data-beam-fx="idle" aria-pressed="true">Chuyển động Idle</button>
+     <button data-beam-fx="white" aria-pressed="true">Ánh trắng trên người</button>
+     <button data-beam-fx="shadow" aria-pressed="true">Bóng dưới chân</button>
+     <button data-beam-fx="palette" aria-pressed="true">Màu Hoshi</button>
+     <button data-beam-fx="motes" aria-pressed="true">Sao bốn cánh</button>
+     <button data-beam-fx="trails" aria-pressed="true">Vệt sao</button>
+     <button data-beam-fx="twinkle" aria-pressed="true">Sao lấp lánh</button>
+    </div>
+    </details>
+    <div id="beamPlayback">
+     <label for="beamSoftness">Độ dịu <input id="beamSoftness" type="range" min="0" max="100" value="70"><output id="beamValue" for="beamSoftness">70%</output></label>
+     <button id="beamReset" title="Đưa độ dịu về 70%">Đặt lại</button>
+     <label><input type="checkbox" id="beamSlow">Chậm 0,5×</label>
+     <button id="beamPeak" aria-pressed="true">Đỉnh sáng</button>
+     <button id="beamMid" aria-pressed="false">Giữa lúc tan</button>
+     <button id="beamReplay">↻ Phát lại</button>
+    </div>
+   </div>
+   <div id="screenPan"><div id="screenFrame"><div id="screenScene"></div></div></div>
+   <div class="line" id="screenInfo">
+    <p id="screenTip" role="status"></p>
+    <div id="soundPreview" hidden>
+     <button id="tryMusic" aria-pressed="false">▶ Nhạc nền</button>
+     <button id="tryEffect">▶ Hiệu ứng</button>
+    </div>
+    <label id="screenProgress" hidden>Giả lập tiến độ
+     <select id="screenUnlock"><option>Hồ sơ mới</option><option>Đã qua Dễ</option><option>Đã qua Trung bình</option></select>
+    </label>
+   </div>
+  </div>
+  <dialog id="screenDialog" aria-label="Màn hình game phóng to"></dialog>
+  <template id="settingsTemplate">
+   <section class="gameSettings" aria-labelledby="settingsTitle">
+    <h2 id="settingsTitle"><span></span></h2>
+    <button class="settingsClose"></button>
+    <div class="settingsBody">
+     <div class="settingsDivider" aria-hidden="true"><span></span></div>
+     <div class="settingsLanguage" role="group" aria-labelledby="languageTitle">
+      <span id="languageTitle"></span>
+      <button lang="vi">Tiếng Việt</button>
+      <button lang="en">English</button>
+     </div>
+    </div>
+    <div class="settingsActions">
+     <button class="settingsReset"></button>
+     <button class="settingsSave"></button>
+    </div>
+   </section>
+  </template>
+  <template id="volumeTemplate">
+   <div class="volumeRow">
+    <button class="volumeMute"></button>
+    <label></label>
+    <div class="volumeTrack">
+     <span class="volumeFill"><span class="volumeSweep"></span></span>
+     <span class="volumeWake"></span>
+     <span class="volumeThumb"></span>
+     <input type="range" min="0" max="100" step="1">
+    </div>
+    <output aria-live="off"></output>
+   </div>
+  </template>
+ </section>
+ <section id="references" hidden>
+  <div class="refTools panel">
+   <input id="refSearch" type="search" placeholder="Tìm tên tệp, thư mục hoặc Zone…" aria-label="Tìm trong kho tham khảo">
+   <select id="refArea" aria-label="Lọc theo khu vực"></select>
+   <button id="refReset">Xóa bộ lọc</button>
+   <div class="line"><div id="refKinds" class="seg" aria-label="Loại tệp"></div><span id="refCount" role="status"></span></div>
+  </div>
+  <div id="refCards" class="cards"></div>
+  <button id="refMore" hidden>Xem thêm</button>
+ </section>
  <section id="bestiary" hidden></section>
  <div id="workspace" hidden>
   <section id="mapView">
@@ -135,7 +692,7 @@
   <p>Hạ nhóm canh rồi chờ xích phép tan để mở rương thường. Rương Boss chỉ xuất hiện sau khi hạ Boss và có thể mở ngay.</p>
   <div id="chestPreview" class="cards"></div>
   <div class="links">
-   <a href="shared/references/chest-lock-unlock.gif" target="_blank">Xem GIF 7 rương ↗</a>
+   <a href="references/ban-do-game/shared/references/chest-lock-unlock.gif" target="_blank">Xem GIF 7 rương ↗</a>
    <a href="shared/items/chest_lock_192.png" target="_blank">Atlas phong ấn ↗</a>
    <a href="shared/items/chest_unlock_192.png" target="_blank">Atlas phá ấn ↗</a>
   </div>
@@ -167,6 +724,9 @@
 </dialog>
 <script src="catalog.js"></script>
 <script src="maps/dalat/sunny/zones/03-trai-mat/bosses/gau-mat-rung/motion.js"></script>
+<script src="maps/dalat/sunny/zones/05-nha-kinh-phap/bosses/golem-fx.js"></script>
+<script src="maps/dalat/sunny/zones/06-thac-datanla/bosses/camellia-fx.js"></script>
+<script src="maps/dalat/sunny/zones/09-quang-truong-lam-vien/bosses/king-fx.js"></script>
 <script src="ui/chest-fx.js"></script>
 <script src="ui/items.js"></script>
 <script src="ui/sunny.js"></script>
@@ -180,6 +740,16 @@
 <script src="ui/characters.js"></script>
 <script src="maps/dalat/sunny/zones/02-doi-thong/bosses/dia-chan-duoi-soc/motion.js"></script>
 <script src="ui/bestiary.js"></script>
+<script src="ui/references.js"></script>
+<script src="ui/menu-idle.js"></script>
+<script src="ui/profile-idle.js"></script>
+<script src="ui/loading-idle.js"></script>
+<script src="maps/village/layout.js"></script>
+<script src="ui/village.js"></script>
+<script src="ui/loading-village.js"></script>
+<script src="ui/arrival-beam.js"></script>
+<script src="ui/game-settings.js"></script>
+<script src="ui/gameplay.js"></script>
 <script src="ui/atlas.js"></script>
 </body>
 </html>

@@ -1,0 +1,46 @@
+{
+  "status": "new variant awaiting user Godot review",
+  "art_source": "host_image and existing; narrow generated stone chips composited onto existing v3 with alpha",
+  "atlas": "soil-station-existing-v4-atlas-80.png",
+  "preview": "soil-station-existing-v4-context.png",
+  "source_image": "soil-station-existing-v4-source.png",
+  "source_cell_pixels": [
+    80,
+    80
+  ],
+  "grid": [
+    4,
+    2
+  ],
+  "atlas_pixels": [
+    320,
+    160
+  ],
+  "padded": "padded/soil-station-existing-v4-atlas-80-padded.png",
+  "texture_region_size": [
+    80,
+    80
+  ],
+  "margins": [
+    2,
+    2
+  ],
+  "separation": [
+    4,
+    4
+  ],
+  "world_scale": 0.5,
+  "surface_y_source_approx": 20,
+  "placement": "Place all cells in row and column order. The alpha context preview includes one adjacent original soil cell and one adjacent station cell on each side; display as Sprite2D at 0.5 scale.",
+  "method": "Existing v3 endpoints preserved; narrow localized generated rocky transition blended only near join; generated sky excluded by original alpha mask.",
+  "limitations": [
+    "Soil fill can retain a slight horizontal band.",
+    "Narrow transition may still show texture changes.",
+    "Collision is not included; actual Godot view not tested."
+  ],
+  "prompt": "Edit first reference to refine only central soil/station junction, preserving earth and stone colors, material scale and surface height; place small natural stones at the boundary; straight-on watercolor storybook game art. Second reference shows intended stone-chip treatment.",
+  "references": [
+    "soil-station-existing-v3-preview.png",
+    "soil-station-crisp-v2-preview.png"
+  ]
+}

@@ -4,7 +4,7 @@ registry["dalat/sunny/08-vuon-dau"].areas = [
     "checkpoint": [5546,437],
     "chests": [
       {
-        "feet": [1660,236],
+        "feet": [1554,236],
         "id": "z08:terrace_chest",
         "levels": [
           "easy",
@@ -12,14 +12,14 @@ registry["dalat/sunny/08-vuon-dau"].areas = [
           "hard"
         ],
         "requires_defeats": [
-          "z08:terrace_slime"
+          "z08:terrace_flower"
         ],
         "style": "universal",
         "rarity": "common",
         "label": "Rương chung · Ruộng bậc thang"
       },
       {
-        "feet": [3545,-53],
+        "feet": [3545,121],
         "id": "z08:balcony_chest",
         "levels": [
           "medium",
@@ -42,14 +42,14 @@ registry["dalat/sunny/08-vuon-dau"].areas = [
           "hard"
         ],
         "requires_defeats": [
-          "z08:deck_slime"
+          "z08:deck_squirrel"
         ],
         "style": "universal",
         "rarity": "common",
         "label": "Rương chung · Sàn nhà cây"
       },
       {
-        "feet": [4800,208],
+        "feet": [4730,208],
         "id": "z08:roof_chest",
         "levels": [
           "hard"
@@ -61,11 +61,26 @@ registry["dalat/sunny/08-vuon-dau"].areas = [
         "style": "universal",
         "rarity": "common",
         "label": "Rương chung · Mái hầm"
+      },
+      {
+        "feet": [5145,442],
+        "id": "z08:mill_chest",
+        "levels": [
+          "easy",
+          "medium",
+          "hard"
+        ],
+        "requires_defeats": [
+          "z08:approach_slime"
+        ],
+        "style": "universal",
+        "rarity": "common",
+        "label": "Rương chung · Cối xay"
       }
     ],
     "enemies": [
       {
-        "feet": [625,531],
+        "feet": [540,531],
         "id": "z08:entry_slime",
         "kind": "slime",
         "levels": [
@@ -73,61 +88,59 @@ registry["dalat/sunny/08-vuon-dau"].areas = [
           "medium",
           "hard"
         ],
-        "patrol": 111
+        "patrol": 42
       },
       {
-        "feet": [875,506],
+        "feet": [704,531],
         "id": "z08:ditch_slime",
         "kind": "slime",
         "levels": [
-          "easy",
           "medium",
           "hard"
         ],
-        "patrol": 82
+        "patrol": 40
       },
       {
-        "feet": [1550,236],
-        "id": "z08:terrace_slime",
-        "kind": "slime",
+        "feet": [1220,473],
+        "id": "z08:target_squirrel",
+        "kind": "squirrel",
         "levels": [
           "easy",
           "medium",
           "hard"
         ],
-        "patrol": 25
+        "patrol": 34
       },
       {
-        "feet": [3891,515],
-        "id": "z08:orchard_slime",
-        "kind": "slime",
-        "levels": [
-          "easy",
-          "medium",
-          "hard"
-        ],
-        "patrol": 74
-      },
-      {
-        "feet": [3680,335],
-        "id": "z08:deck_slime",
-        "kind": "slime",
-        "levels": [
-          "easy",
-          "medium",
-          "hard"
-        ],
-        "patrol": 36
-      },
-      {
-        "feet": [1850,533],
-        "id": "z08:field_flower",
+        "feet": [1655,236],
+        "id": "z08:terrace_flower",
         "kind": "hydrangea",
         "levels": [
+          "easy",
           "medium",
           "hard"
         ],
-        "patrol": 45
+        "patrol": 0
+      },
+      {
+        "feet": [2140,410],
+        "id": "z08:field_bee",
+        "kind": "bee",
+        "levels": [
+          "easy",
+          "medium",
+          "hard"
+        ],
+        "patrol": 50
+      },
+      {
+        "feet": [2780,333],
+        "id": "z08:waterfall_bee",
+        "kind": "bee",
+        "levels": [
+          "hard"
+        ],
+        "patrol": 48
       },
       {
         "feet": [3313,216],
@@ -137,35 +150,79 @@ registry["dalat/sunny/08-vuon-dau"].areas = [
           "medium",
           "hard"
         ],
-        "patrol": 58
+        "patrol": 55
       },
       {
-        "feet": [4880,208],
-        "id": "z08:lakeside_squirrel",
-        "kind": "squirrel",
-        "levels": [
-          "hard"
-        ],
-        "patrol": 0
-      },
-      {
-        "feet": [3680,-44],
+        "feet": [3660,45],
         "id": "z08:balcony_bee",
         "kind": "bee",
         "levels": [
           "medium",
           "hard"
         ],
-        "patrol": 45
+        "patrol": 40
       },
       {
-        "feet": [4590,207],
-        "id": "z08:roof_flower",
-        "kind": "hydrangea",
+        "feet": [3670,335],
+        "id": "z08:deck_squirrel",
+        "kind": "squirrel",
+        "levels": [
+          "easy",
+          "medium",
+          "hard"
+        ],
+        "patrol": 26
+      },
+      {
+        "feet": [4020,504],
+        "id": "z08:orchard_slime",
+        "kind": "slime",
+        "levels": [
+          "easy",
+          "medium",
+          "hard"
+        ],
+        "patrol": 12
+      },
+      {
+        "feet": [4150,330],
+        "id": "z08:tunnel_squirrel",
+        "kind": "squirrel",
         "levels": [
           "hard"
         ],
+        "patrol": 55
+      },
+      {
+        "feet": [4600,207],
+        "id": "z08:roof_flower",
+        "kind": "hydrangea",
+        "levels": [
+          "easy",
+          "medium",
+          "hard"
+        ],
         "patrol": 0
+      },
+      {
+        "feet": [4850,208],
+        "id": "z08:lakeside_squirrel",
+        "kind": "squirrel",
+        "levels": [
+          "hard"
+        ],
+        "patrol": 10
+      },
+      {
+        "feet": [5055,442],
+        "id": "z08:approach_slime",
+        "kind": "slime",
+        "levels": [
+          "easy",
+          "medium",
+          "hard"
+        ],
+        "patrol": 28
       }
     ],
     "id": "z08",
@@ -190,40 +247,140 @@ registry["dalat/sunny/08-vuon-dau"].areas = [
     ],
     "objects": [
       {
-        "feet": [498,531],
+        "feet": [927,505],
         "hits": 1,
         "id": "z08:box0",
+        "kind": "box",
+        "label": "Thùng Common",
+        "pinOffset": -34
+      },
+      {
+        "feet": [983,505],
+        "hits": 1,
+        "id": "z08:box4",
+        "kind": "box",
+        "label": "Thùng Common",
+        "pinOffset": 34
+      },
+      {
+        "feet": [955,450],
+        "hits": 1,
+        "id": "z08:box7",
+        "kind": "box",
+        "label": "Thùng Common",
+        "levels": [
+          "medium",
+          "hard"
+        ],
+        "supports": [
+          "z08:box0",
+          "z08:box4"
+        ]
+      },
+      {
+        "feet": [1395,357],
+        "hits": 1,
+        "id": "z08:box5",
         "kind": "box",
         "label": "Thùng Common"
       },
       {
-        "feet": [2510,531],
+        "feet": [2765,473],
         "hits": 1,
         "id": "z08:box1",
         "kind": "box",
         "label": "Thùng Common"
       },
       {
-        "feet": [3590,515],
+        "feet": [3790,517],
         "hits": 1,
         "id": "z08:box2",
         "kind": "box",
-        "label": "Thùng Common"
+        "label": "Thùng Common",
+        "pinOffset": -34
       },
       {
-        "feet": [5096,442],
+        "feet": [3846,517],
+        "hits": 1,
+        "id": "z08:box8",
+        "kind": "box",
+        "label": "Thùng Common",
+        "levels": [
+          "medium",
+          "hard"
+        ],
+        "pinOffset": 34
+      },
+      {
+        "feet": [3818,462],
+        "hits": 1,
+        "id": "z08:box10",
+        "kind": "box",
+        "label": "Thùng Common",
+        "levels": [
+          "hard"
+        ],
+        "supports": [
+          "z08:box2",
+          "z08:box8"
+        ]
+      },
+      {
+        "feet": [4744,522],
+        "hits": 1,
+        "id": "z08:box11",
+        "kind": "box",
+        "label": "Thùng Common",
+        "levels": [
+          "hard"
+        ],
+        "pinOffset": -6
+      },
+      {
+        "feet": [4800,522],
+        "hits": 1,
+        "id": "z08:box12",
+        "kind": "box",
+        "label": "Thùng Common",
+        "levels": [
+          "hard"
+        ],
+        "pinOffset": 6
+      },
+      {
+        "feet": [5260,466],
         "hits": 1,
         "id": "z08:box3",
         "kind": "box",
-        "label": "Thùng Common"
+        "label": "Thùng Common",
+        "pinOffset": -34
+      },
+      {
+        "feet": [5316,466],
+        "hits": 1,
+        "id": "z08:box6",
+        "kind": "box",
+        "label": "Thùng Common",
+        "pinOffset": 34
+      },
+      {
+        "feet": [5288,411],
+        "hits": 1,
+        "id": "z08:box9",
+        "kind": "box",
+        "label": "Thùng Common",
+        "levels": [
+          "medium",
+          "hard"
+        ],
+        "supports": [
+          "z08:box3",
+          "z08:box6"
+        ]
       },
       {
         "feet": [4199,555],
-        "fragments": [
-          3,
-          5,
-          6
-        ],
+        "requires_key": "hydrangea-key",
         "hits": 1,
         "id": "z08:door",
         "kind": "wall",
@@ -232,10 +389,10 @@ registry["dalat/sunny/08-vuon-dau"].areas = [
         ],
         "locked_visual_levels": [],
         "rect": [
-          4147,
-          435,
-          105,
-          121
+          4135,
+          427,
+          134,
+          137
         ],
         "textures": [
           "gates/cellar-intact.png",
@@ -362,8 +519,8 @@ registry["dalat/sunny/08-vuon-dau"].areas = [
         "draw_terrain": false,
         "id": "treehouse_balcony",
         "points": [
-          [3460,-53],
-          [3636,-53]
+          [3455,121],
+          [3690,121]
         ],
         "type": "one_way"
       },
@@ -435,52 +592,40 @@ registry["dalat/sunny/08-vuon-dau"].areas = [
     "traps": [
       {
         "active_difficulties": [
+          "easy",
+          "medium",
           "hard"
         ],
-        "after_collapse": "debris_marker_main_route_passable",
-        "baked_intact": true,
-        "collapsed": "traps/glass-trap-collapsed.png",
-        "escape_landing_x": [2565,2637],
-        "id": "glass_collapse",
-        "impact_rect": [
-          2356,
-          433,
-          205,
-          102
+        "hazard_rect": [
+          1840,
+          451,
+          280,
+          84
         ],
-        "intact": "traps/glass-trap-intact.png",
-        "levels": [
-          "hard"
-        ],
-        "rect": [
-          2340,
-          346,
-          272,
-          189
-        ],
-        "safe_wait_x": [2186,2275],
-        "states": [
-          "intact",
-          "warning",
-          "collapsed"
-        ],
+        "id": "thorn_field",
+        "landing_x": [2160,2250],
         "surface": "arrival_field",
-        "trigger_x": [2293,2528],
-        "warning": "traps/glass-warning.png",
-        "warning_rect": [
-          2342,
-          308,
-          76,
-          74
+        "takeoff_x": [1774,1800],
+        "texture": "traps/thorn-vine-24.png",
+        "feet": [1980,535]
+      },
+      {
+        "active_difficulties": [
+          "medium",
+          "hard"
         ],
-        "warning_world": [2365,299],
-        "feet": [2458,535],
-        "hit_rect": [
-          2356,
-          433,
-          205,
-          102
-        ]
+        "hazard_rect": [
+          3385,
+          430,
+          280,
+          84
+        ],
+        "id": "thorn_root",
+        "landing_x": [3705,3736],
+        "surface": "earth_passage",
+        "takeoff_x": [3260,3345],
+        "texture": "traps/thorn-vine-24.png",
+        "feet": [3525,514]
       }
     ],
     "water": [
@@ -502,41 +647,46 @@ registry["dalat/sunny/08-vuon-dau"].areas = [
   {
     "chests": [
       {
-        "feet": [925,510],
-        "feet_room": [1290,510],
-        "secret": true,
-        "when": "defeat_golden_strawberry_king",
-        "id": "z08_room:golden_king:reward",
-        "requires_defeats": [
-          "z08_room:golden_king"
-        ],
-        "levels": [
-          "easy",
-          "medium",
-          "hard"
-        ],
-        "routeReward": true,
+        "id": "z08_room:gold_1",
+        "feet": [560,510],
         "style": "golden",
         "rarity": "rare",
-        "label": "Rương Vàng · Hiếm"
-      }
-    ],
-    "enemies": [
-      {
-        "feet": [925,510],
-        "id": "z08_room:golden_king",
-        "kind": "golden_king",
+        "coin_range": [150,200],
         "levels": [
-          "easy",
-          "medium",
           "hard"
         ],
-        "patrol": 85,
-        "boss": true,
-        "profile": "golden_king",
-        "texture": "bosses/golden-slime-review-pose-28.png"
+        "requires_defeats": [],
+        "routeReward": true,
+        "label": "Rương Vàng · Trái"
+      },
+      {
+        "id": "z08_room:gold_2",
+        "feet": [895,510],
+        "style": "golden",
+        "rarity": "rare",
+        "coin_range": [150,200],
+        "levels": [
+          "hard"
+        ],
+        "requires_defeats": [],
+        "routeReward": true,
+        "label": "Rương Vàng · Giữa"
+      },
+      {
+        "id": "z08_room:gold_3",
+        "feet": [1230,510],
+        "style": "golden",
+        "rarity": "rare",
+        "coin_range": [150,200],
+        "levels": [
+          "hard"
+        ],
+        "requires_defeats": [],
+        "routeReward": true,
+        "label": "Rương Vàng · Phải"
       }
     ],
+    "enemies": [],
     "id": "z08_room",
     "moving": [],
     "objects": [],
@@ -559,22 +709,6 @@ registry["dalat/sunny/08-vuon-dau"].areas = [
           [1450,510]
         ],
         "type": "solid"
-      },
-      {
-        "id": "rest_0",
-        "points": [
-          [502,407],
-          [654,407]
-        ],
-        "type": "one_way"
-      },
-      {
-        "id": "rest_1",
-        "points": [
-          [1120,405],
-          [1262,405]
-        ],
-        "type": "one_way"
       },
       {
         "type": "solid",

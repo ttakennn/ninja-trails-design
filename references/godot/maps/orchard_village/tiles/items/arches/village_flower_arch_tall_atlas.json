@@ -1,0 +1,23 @@
+{
+  "image": "village_flower_arch_tall_atlas.png",
+  "atlas_size": [512, 352],
+  "regions": {
+    "arch_original": [8, 8, 135, 124],
+    "arch_tall_32": [184, 8, 135, 156],
+    "arch_tall_64": [360, 8, 135, 188],
+    "top_85": [8, 216, 135, 85],
+    "shaft_repeat_16": [184, 216, 135, 16],
+    "bottom_39": [360, 216, 135, 39],
+    "left_shaft_detail": [184, 252, 27, 41],
+    "right_shaft_detail": [224, 252, 25, 41],
+    "left_base": [270, 252, 34, 18],
+    "right_base": [320, 252, 34, 18],
+    "crown_65": [360, 270, 135, 65]
+  },
+  "assembly": {
+    "order": ["top_85", "shaft_repeat_16", "bottom_39"],
+    "extra_height_per_repeat": 16,
+    "arch_tall_32_repeats": 2,
+    "arch_tall_64_repeats": 4
+  }
+}

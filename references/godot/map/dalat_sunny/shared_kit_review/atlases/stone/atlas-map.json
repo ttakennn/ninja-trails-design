@@ -1,0 +1,832 @@
+{
+  "tile_px": [
+    80,
+    80
+  ],
+  "world_units": [
+    40,
+    40
+  ],
+  "art_scale": 0.5,
+  "source": "host_image image_gen",
+  "artifacts": {
+    "dry-basalt-fill-80.png": {
+      "role": "dry cliff fill",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "wet-moss-basalt-fill-80.png": {
+      "role": "wet/moss cliff fill",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "station-masonry-fill-80.png": {
+      "role": "station wall fill",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "station-course-atlas-80.png": {
+      "role": "station terrain strip",
+      "columns": 4,
+      "rows": 2,
+      "walk_surface_source_y": 20,
+      "top_row": "top course, ordered columns 0-3",
+      "bottom_row": "matching masonry, ordered columns 0-3"
+    },
+    "dry-cliff-course-atlas-80.png": {
+      "role": "dry cliff surface",
+      "columns": 4,
+      "rows": 2,
+      "walk_surface_source_y": 20,
+      "top_row": "top edge, ordered columns 0-3",
+      "bottom_row": "matching cliff, ordered columns 0-3"
+    },
+    "wet-cliff-course-atlas-80.png": {
+      "role": "wet cliff surface",
+      "columns": 4,
+      "rows": 2,
+      "walk_surface_source_y": 20,
+      "top_row": "top edge, ordered columns 0-3",
+      "bottom_row": "matching cliff, ordered columns 0-3"
+    },
+    "dry-exposed-edges-atlas-80.png": {
+      "role": "dry cliff exposed left/right caps and upper side",
+      "columns": 6,
+      "rows": 2,
+      "walk_surface_source_y": 20,
+      "columns_meaning": [
+        "left_cap",
+        "middle1",
+        "middle2",
+        "middle3",
+        "middle4",
+        "right_cap"
+      ],
+      "rows_meaning": [
+        "top",
+        "upper_body"
+      ]
+    },
+    "soil-to-dry-atlas-80.png": {
+      "role": "soil-to-dry transition",
+      "columns": 4,
+      "rows": 2,
+      "walk_surface_source_y": 20,
+      "placement": "ordered columns 0-3"
+    },
+    "dry-to-soil-atlas-80.png": {
+      "role": "dry-to-soil transition",
+      "columns": 4,
+      "rows": 2,
+      "walk_surface_source_y": 20,
+      "placement": "ordered columns 0-3"
+    },
+    "dry-complete-edges-atlas-80.png": {
+      "role": "dry exposed platform with top sides and bottom",
+      "columns": 6,
+      "rows": 5,
+      "walk_surface_source_y": 20,
+      "columns_meaning": [
+        "left",
+        "middle1",
+        "middle2",
+        "middle3",
+        "middle4",
+        "right"
+      ],
+      "usage": "fixed row order, top to bottom"
+    },
+    "wet-complete-edges-atlas-80.png": {
+      "role": "wet exposed platform with top sides and bottom",
+      "columns": 6,
+      "rows": 5,
+      "walk_surface_source_y": 20,
+      "columns_meaning": [
+        "left",
+        "middle1",
+        "middle2",
+        "middle3",
+        "middle4",
+        "right"
+      ],
+      "usage": "fixed row order, top to bottom"
+    },
+    "station-complete-edges-atlas-80.png": {
+      "role": "station exposed platform with top sides and bottom",
+      "columns": 6,
+      "rows": 4,
+      "walk_surface_source_y": 20,
+      "columns_meaning": [
+        "left",
+        "middle1",
+        "middle2",
+        "middle3",
+        "middle4",
+        "right"
+      ],
+      "usage": "fixed row order, top to bottom"
+    },
+    "soil-to-wet-atlas-80.png": {
+      "role": "soil to wet transition",
+      "columns": 4,
+      "rows": 2,
+      "walk_surface_source_y": 20,
+      "placement": "ordered columns 0-3",
+      "provenance": "crossfade from existing source atlases"
+    },
+    "wet-to-soil-atlas-80.png": {
+      "role": "wet to soil transition",
+      "columns": 4,
+      "rows": 2,
+      "walk_surface_source_y": 20,
+      "placement": "ordered columns 0-3",
+      "provenance": "crossfade from existing source atlases"
+    },
+    "soil-to-station-atlas-80.png": {
+      "role": "soil to station transition",
+      "columns": 4,
+      "rows": 2,
+      "walk_surface_source_y": 20,
+      "placement": "ordered columns 0-3",
+      "provenance": "crossfade from existing source atlases"
+    },
+    "station-to-soil-atlas-80.png": {
+      "role": "station to soil transition",
+      "columns": 4,
+      "rows": 2,
+      "walk_surface_source_y": 20,
+      "placement": "ordered columns 0-3",
+      "provenance": "crossfade from existing source atlases"
+    },
+    "dry-to-wet-atlas-80.png": {
+      "role": "dry to wet transition",
+      "columns": 4,
+      "rows": 2,
+      "walk_surface_source_y": 20,
+      "placement": "ordered columns 0-3",
+      "provenance": "crossfade from existing source atlases"
+    },
+    "wet-to-dry-atlas-80.png": {
+      "role": "wet to dry transition",
+      "columns": 4,
+      "rows": 2,
+      "walk_surface_source_y": 20,
+      "placement": "ordered columns 0-3",
+      "provenance": "crossfade from existing source atlases"
+    },
+    "dry-deep-side-repeat-atlas-80.png": {
+      "role": "dry repeating exposed sides for arbitrary depth",
+      "columns": 2,
+      "rows": 1,
+      "columns_meaning": [
+        "left_side",
+        "right_side"
+      ],
+      "placement": "beneath matching top-left or top-right tile of complete-edges atlas; repeated vertically"
+    },
+    "wet-deep-side-repeat-atlas-80.png": {
+      "role": "wet repeating exposed sides for arbitrary depth",
+      "columns": 2,
+      "rows": 1,
+      "columns_meaning": [
+        "left_side",
+        "right_side"
+      ],
+      "placement": "beneath matching top-left or top-right tile of complete-edges atlas; repeated vertically"
+    },
+    "station-deep-side-repeat-atlas-80.png": {
+      "role": "station repeating exposed sides for arbitrary depth",
+      "columns": 2,
+      "rows": 1,
+      "columns_meaning": [
+        "left_side",
+        "right_side"
+      ],
+      "placement": "beneath matching top-left or top-right tile of complete-edges atlas; repeated vertically"
+    },
+    "dry-inner-corners-atlas-80.png": {
+      "role": "dry concave corners",
+      "columns": 2,
+      "rows": 1,
+      "walk_surface_source_y": 20,
+      "columns_meaning": [
+        "wall_on_left",
+        "wall_on_right_mirrored"
+      ],
+      "limitations": "joins with other atlases need manual fit"
+    },
+    "wet-inner-corners-atlas-80.png": {
+      "role": "wet concave corners",
+      "columns": 2,
+      "rows": 1,
+      "walk_surface_source_y": 20,
+      "columns_meaning": [
+        "wall_on_left",
+        "wall_on_right_mirrored"
+      ],
+      "limitations": "joins with other atlases need manual fit"
+    },
+    "station-inner-corners-atlas-80.png": {
+      "role": "station concave corners",
+      "columns": 2,
+      "rows": 1,
+      "walk_surface_source_y": 20,
+      "columns_meaning": [
+        "wall_on_left",
+        "wall_on_right_mirrored"
+      ],
+      "limitations": "joins with other atlases need manual fit"
+    },
+    "station-arch-1600x640.png": {
+      "role": "isolated stone railway arch",
+      "source_px": [
+        1600,
+        640
+      ],
+      "world_size_at_0_5": [
+        800,
+        320
+      ],
+      "walk_surface_source_y": 20,
+      "collision": "not supplied, author top deck and piers separately, leave arch open"
+    }
+  },
+  "limitations": [
+    "walking surface baseline provisional",
+    "collision requires explicit authoring",
+    "gameplay and seams have not been checked in Godot",
+    "exposed-platform kits have a fixed authored height; all possible joins are not supplied",
+    "transitions are crossfaded drafts, with visible blending; animated water and other materials need separate transitions"
+  ],
+  "padded_atlases": {
+    "dry-basalt-fill-80.png": {
+      "path": "padded/dry-basalt-fill-80-padded.png",
+      "columns": 1,
+      "rows": 1,
+      "texture_region_size": [
+        80,
+        80
+      ],
+      "margins": [
+        2,
+        2
+      ],
+      "separation": [
+        4,
+        4
+      ],
+      "atlas_step": [
+        84,
+        84
+      ],
+      "walk_surface_source_y": null
+    },
+    "wet-moss-basalt-fill-80.png": {
+      "path": "padded/wet-moss-basalt-fill-80-padded.png",
+      "columns": 1,
+      "rows": 1,
+      "texture_region_size": [
+        80,
+        80
+      ],
+      "margins": [
+        2,
+        2
+      ],
+      "separation": [
+        4,
+        4
+      ],
+      "atlas_step": [
+        84,
+        84
+      ],
+      "walk_surface_source_y": null
+    },
+    "station-masonry-fill-80.png": {
+      "path": "padded/station-masonry-fill-80-padded.png",
+      "columns": 1,
+      "rows": 1,
+      "texture_region_size": [
+        80,
+        80
+      ],
+      "margins": [
+        2,
+        2
+      ],
+      "separation": [
+        4,
+        4
+      ],
+      "atlas_step": [
+        84,
+        84
+      ],
+      "walk_surface_source_y": null
+    },
+    "station-course-atlas-80.png": {
+      "path": "padded/station-course-atlas-80-padded.png",
+      "columns": 4,
+      "rows": 2,
+      "texture_region_size": [
+        80,
+        80
+      ],
+      "margins": [
+        2,
+        2
+      ],
+      "separation": [
+        4,
+        4
+      ],
+      "atlas_step": [
+        84,
+        84
+      ],
+      "walk_surface_source_y": 20
+    },
+    "dry-cliff-course-atlas-80.png": {
+      "path": "padded/dry-cliff-course-atlas-80-padded.png",
+      "columns": 4,
+      "rows": 2,
+      "texture_region_size": [
+        80,
+        80
+      ],
+      "margins": [
+        2,
+        2
+      ],
+      "separation": [
+        4,
+        4
+      ],
+      "atlas_step": [
+        84,
+        84
+      ],
+      "walk_surface_source_y": 20
+    },
+    "wet-cliff-course-atlas-80.png": {
+      "path": "padded/wet-cliff-course-atlas-80-padded.png",
+      "columns": 4,
+      "rows": 2,
+      "texture_region_size": [
+        80,
+        80
+      ],
+      "margins": [
+        2,
+        2
+      ],
+      "separation": [
+        4,
+        4
+      ],
+      "atlas_step": [
+        84,
+        84
+      ],
+      "walk_surface_source_y": 20
+    },
+    "dry-exposed-edges-atlas-80.png": {
+      "path": "padded/dry-exposed-edges-atlas-80-padded.png",
+      "columns": 6,
+      "rows": 2,
+      "texture_region_size": [
+        80,
+        80
+      ],
+      "margins": [
+        2,
+        2
+      ],
+      "separation": [
+        4,
+        4
+      ],
+      "atlas_step": [
+        84,
+        84
+      ],
+      "walk_surface_source_y": 20
+    },
+    "soil-to-dry-atlas-80.png": {
+      "path": "padded/soil-to-dry-atlas-80-padded.png",
+      "columns": 4,
+      "rows": 2,
+      "texture_region_size": [
+        80,
+        80
+      ],
+      "margins": [
+        2,
+        2
+      ],
+      "separation": [
+        4,
+        4
+      ],
+      "atlas_step": [
+        84,
+        84
+      ],
+      "walk_surface_source_y": 20
+    },
+    "dry-to-soil-atlas-80.png": {
+      "path": "padded/dry-to-soil-atlas-80-padded.png",
+      "columns": 4,
+      "rows": 2,
+      "texture_region_size": [
+        80,
+        80
+      ],
+      "margins": [
+        2,
+        2
+      ],
+      "separation": [
+        4,
+        4
+      ],
+      "atlas_step": [
+        84,
+        84
+      ],
+      "walk_surface_source_y": 20
+    },
+    "dry-complete-edges-atlas-80.png": {
+      "path": "padded/dry-complete-edges-atlas-80-padded.png",
+      "columns": 6,
+      "rows": 5,
+      "texture_region_size": [
+        80,
+        80
+      ],
+      "margins": [
+        2,
+        2
+      ],
+      "separation": [
+        4,
+        4
+      ],
+      "atlas_step": [
+        84,
+        84
+      ],
+      "walk_surface_source_y": 20
+    },
+    "wet-complete-edges-atlas-80.png": {
+      "path": "padded/wet-complete-edges-atlas-80-padded.png",
+      "columns": 6,
+      "rows": 5,
+      "texture_region_size": [
+        80,
+        80
+      ],
+      "margins": [
+        2,
+        2
+      ],
+      "separation": [
+        4,
+        4
+      ],
+      "atlas_step": [
+        84,
+        84
+      ],
+      "walk_surface_source_y": 20
+    },
+    "station-complete-edges-atlas-80.png": {
+      "path": "padded/station-complete-edges-atlas-80-padded.png",
+      "columns": 6,
+      "rows": 4,
+      "texture_region_size": [
+        80,
+        80
+      ],
+      "margins": [
+        2,
+        2
+      ],
+      "separation": [
+        4,
+        4
+      ],
+      "atlas_step": [
+        84,
+        84
+      ],
+      "walk_surface_source_y": 20
+    },
+    "soil-to-wet-atlas-80.png": {
+      "path": "padded/soil-to-wet-atlas-80-padded.png",
+      "columns": 4,
+      "rows": 2,
+      "texture_region_size": [
+        80,
+        80
+      ],
+      "margins": [
+        2,
+        2
+      ],
+      "separation": [
+        4,
+        4
+      ],
+      "atlas_step": [
+        84,
+        84
+      ],
+      "walk_surface_source_y": 20
+    },
+    "wet-to-soil-atlas-80.png": {
+      "path": "padded/wet-to-soil-atlas-80-padded.png",
+      "columns": 4,
+      "rows": 2,
+      "texture_region_size": [
+        80,
+        80
+      ],
+      "margins": [
+        2,
+        2
+      ],
+      "separation": [
+        4,
+        4
+      ],
+      "atlas_step": [
+        84,
+        84
+      ],
+      "walk_surface_source_y": 20
+    },
+    "soil-to-station-atlas-80.png": {
+      "path": "padded/soil-to-station-atlas-80-padded.png",
+      "columns": 4,
+      "rows": 2,
+      "texture_region_size": [
+        80,
+        80
+      ],
+      "margins": [
+        2,
+        2
+      ],
+      "separation": [
+        4,
+        4
+      ],
+      "atlas_step": [
+        84,
+        84
+      ],
+      "walk_surface_source_y": 20
+    },
+    "station-to-soil-atlas-80.png": {
+      "path": "padded/station-to-soil-atlas-80-padded.png",
+      "columns": 4,
+      "rows": 2,
+      "texture_region_size": [
+        80,
+        80
+      ],
+      "margins": [
+        2,
+        2
+      ],
+      "separation": [
+        4,
+        4
+      ],
+      "atlas_step": [
+        84,
+        84
+      ],
+      "walk_surface_source_y": 20
+    },
+    "dry-to-wet-atlas-80.png": {
+      "path": "padded/dry-to-wet-atlas-80-padded.png",
+      "columns": 4,
+      "rows": 2,
+      "texture_region_size": [
+        80,
+        80
+      ],
+      "margins": [
+        2,
+        2
+      ],
+      "separation": [
+        4,
+        4
+      ],
+      "atlas_step": [
+        84,
+        84
+      ],
+      "walk_surface_source_y": 20
+    },
+    "wet-to-dry-atlas-80.png": {
+      "path": "padded/wet-to-dry-atlas-80-padded.png",
+      "columns": 4,
+      "rows": 2,
+      "texture_region_size": [
+        80,
+        80
+      ],
+      "margins": [
+        2,
+        2
+      ],
+      "separation": [
+        4,
+        4
+      ],
+      "atlas_step": [
+        84,
+        84
+      ],
+      "walk_surface_source_y": 20
+    },
+    "dry-deep-side-repeat-atlas-80.png": {
+      "path": "padded/dry-deep-side-repeat-atlas-80-padded.png",
+      "columns": 2,
+      "rows": 1,
+      "texture_region_size": [
+        80,
+        80
+      ],
+      "margins": [
+        2,
+        2
+      ],
+      "separation": [
+        4,
+        4
+      ],
+      "atlas_step": [
+        84,
+        84
+      ],
+      "walk_surface_source_y": null
+    },
+    "wet-deep-side-repeat-atlas-80.png": {
+      "path": "padded/wet-deep-side-repeat-atlas-80-padded.png",
+      "columns": 2,
+      "rows": 1,
+      "texture_region_size": [
+        80,
+        80
+      ],
+      "margins": [
+        2,
+        2
+      ],
+      "separation": [
+        4,
+        4
+      ],
+      "atlas_step": [
+        84,
+        84
+      ],
+      "walk_surface_source_y": null
+    },
+    "station-deep-side-repeat-atlas-80.png": {
+      "path": "padded/station-deep-side-repeat-atlas-80-padded.png",
+      "columns": 2,
+      "rows": 1,
+      "texture_region_size": [
+        80,
+        80
+      ],
+      "margins": [
+        2,
+        2
+      ],
+      "separation": [
+        4,
+        4
+      ],
+      "atlas_step": [
+        84,
+        84
+      ],
+      "walk_surface_source_y": null
+    },
+    "dry-inner-corners-atlas-80.png": {
+      "path": "padded/dry-inner-corners-atlas-80-padded.png",
+      "columns": 2,
+      "rows": 1,
+      "texture_region_size": [
+        80,
+        80
+      ],
+      "margins": [
+        2,
+        2
+      ],
+      "separation": [
+        4,
+        4
+      ],
+      "atlas_step": [
+        84,
+        84
+      ],
+      "walk_surface_source_y": 20
+    },
+    "wet-inner-corners-atlas-80.png": {
+      "path": "padded/wet-inner-corners-atlas-80-padded.png",
+      "columns": 2,
+      "rows": 1,
+      "texture_region_size": [
+        80,
+        80
+      ],
+      "margins": [
+        2,
+        2
+      ],
+      "separation": [
+        4,
+        4
+      ],
+      "atlas_step": [
+        84,
+        84
+      ],
+      "walk_surface_source_y": 20
+    },
+    "station-inner-corners-atlas-80.png": {
+      "path": "padded/station-inner-corners-atlas-80-padded.png",
+      "columns": 2,
+      "rows": 1,
+      "texture_region_size": [
+        80,
+        80
+      ],
+      "margins": [
+        2,
+        2
+      ],
+      "separation": [
+        4,
+        4
+      ],
+      "atlas_step": [
+        84,
+        84
+      ],
+      "walk_surface_source_y": 20
+    }
+  },
+  "additional_artifacts": {
+    "plaza-grey-course-atlas-80.png": {"padded": "padded/plaza-grey-course-atlas-80-padded.png", "columns": 5, "rows": 2, "walk_surface_source_y": 20, "usage": "ordered columns 0-4, top edge and matched masonry fill, repeat as a group"},
+    "plaza-grey-edges-atlas-80.png": {"padded": "padded/plaza-grey-edges-atlas-80-padded.png", "columns": 7, "rows": 2, "walk_surface_source_y": 20, "usage": "ordered left cap, five middle cells and mirrored right cap; top edge and matched masonry fill"},
+    "dry-deep-side-variants-atlas-80.png": {"padded": "padded/dry-deep-side-variants-atlas-80-padded.png", "columns": 2, "rows": 3, "usage": "left/right sides in columns; three vertical variants in rows"},
+    "wet-deep-side-variants-atlas-80.png": {"padded": "padded/wet-deep-side-variants-atlas-80-padded.png", "columns": 2, "rows": 3, "usage": "left/right sides in columns; three vertical variants in rows"},
+    "station-deep-side-variants-atlas-80.png": {"padded": "padded/station-deep-side-variants-atlas-80-padded.png", "columns": 2, "rows": 3, "usage": "left/right sides in columns; three vertical variants in rows"},
+    "wet-inner-corners-blended-atlas-80.png": {"padded": "padded/wet-inner-corners-blended-atlas-80-padded.png", "columns": 2, "rows": 1, "usage": "corners blended toward the top row of wet-cliff-course-atlas-80.png"}
+  },
+  "padded_usage": {
+    "format": "RGBA PNG",
+    "region_size_px": [
+      80,
+      80
+    ],
+    "margins_px": [
+      2,
+      2
+    ],
+    "separation_px": [
+      4,
+      4
+    ],
+    "per_tile_padding_px": 2,
+    "padding_method": "edge extrusion",
+    "indexing": "same column and row coordinates as the original unpadded atlas",
+    "tile_content_origin_px": "(2 + 84 * column, 2 + 84 * row)",
+    "world_scale": 0.5,
+    "scope": "All 80 px tile atlases, excluding the standalone station arch."
+  }
+}

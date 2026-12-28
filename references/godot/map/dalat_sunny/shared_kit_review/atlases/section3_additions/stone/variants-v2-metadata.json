@@ -1,0 +1,37 @@
+{
+  "status": "draft; review in Godot; do not replace approved kit",
+  "tile_px": [
+    80,
+    80
+  ],
+  "world_px": [
+    40,
+    40
+  ],
+  "scale": 0.5,
+  "padded_margins": [
+    2,
+    2
+  ],
+  "padded_separation": [
+    4,
+    4
+  ],
+  "artifacts": {
+    "soil-station-crisp-v2-atlas-80.png": {
+      "columns": 4,
+      "rows": 2,
+      "placement": "place cells in original order",
+      "walk_surface_source_y_approx": 20,
+      "source": "source-soil-station-crisp-v2-magenta.png",
+      "limitations": "Generated materials differ from existing soil and station atlases; endpoints not matched; keyed magenta may leave fringe; collision not included."
+    },
+    "dry-cliff-long-stamp-v2-atlas-80.png": {
+      "columns": 6,
+      "rows": 8,
+      "placement": "place cells in original order as one continuous 6x8 block",
+      "source": "source-dry-basalt.png crop (340,150,820,790)",
+      "limitations": "Continuous image only: perimeter not made tileable, no exposed edges, no collision; repeat may show border seams."
+    }
+  }
+}

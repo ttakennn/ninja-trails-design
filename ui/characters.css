@@ -12,7 +12,7 @@
 #heroTabs a[aria-current=page]{color:var(--accent);border-color:currentColor}
 #heroTabs a:hover{color:white}
 #skillLayout{display:grid;grid-template-columns:clamp(250px,24%,310px) minmax(0,1fr);gap:18px;align-items:start}
-#skillIndex{position:sticky;top:14px;display:flex;flex-direction:column;max-height:calc(100vh - 28px);min-width:0}
+#skillIndex{position:sticky;top:calc(var(--headerHeight,0px) + 14px);display:flex;flex-direction:column;max-height:calc(100vh - var(--headerHeight,0px) - 28px);min-width:0}
 #heroReference{display:flex;align-items:center;gap:14px;background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 17%,#142125),#142125);border-bottom:1px solid var(--line);padding:8px 15px;color:var(--accent)}
 #heroReference img{width:74px;height:82px;object-fit:contain}
 #heroReference strong{display:block;font-size:20px}
@@ -68,7 +68,7 @@
 .padJump:before{content:"";position:absolute;inset:50% auto auto 50%;translate:-50% -50%;width:max(100%,44px);aspect-ratio:1;border-radius:50%}
 .padJump:active,.padJump:focus-visible{opacity:1}
 .refLayout{display:grid;grid-template-columns:minmax(230px,32%) minmax(0,1fr);gap:20px;align-items:start}
-.refMaster{position:sticky;top:16px;background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 65%),#152126}
+.refMaster{position:sticky;top:calc(var(--headerHeight,0px) + 16px);background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 65%),#152126}
 .refMaster button{display:block;width:100%;background:transparent;border:0;padding:20px}
 .refMaster img{width:100%;height:clamp(240px,34vw,460px);object-fit:contain}
 .refMaster>div{padding:18px 20px;border-top:1px solid #ffffff12}

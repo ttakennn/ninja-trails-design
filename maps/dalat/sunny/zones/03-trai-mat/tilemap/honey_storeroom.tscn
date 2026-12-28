@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="Texture2D" path="res://map/dalat_sunny/map_final/apiary01/art/honey-cave-v2/interior.png" id="backdrop"]
+[ext_resource type="Texture2D" path="res://map/dalat_sunny/zone-3/art/honey-cave-v2/interior.png" id="backdrop"]
 
 [node name="HoneyStoreroom" type="Node2D"]
 texture_filter = 2

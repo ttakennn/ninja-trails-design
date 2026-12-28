@@ -1,6 +1,6 @@
 extends RefCounted
 
-const ART := "res://map/dalat_sunny/map_final/apiary01/art/"
+const ART := "res://map/dalat_sunny/zone-3/art/"
 const FARM := ART + "farm-easy/"
 const HONEY_CAVE := ART + "honey-cave-v2/"
 const PINES := "res://map/dalat_sunny/shared/scenery/"
@@ -38,7 +38,7 @@ static func apply(zones: Dictionary) -> void:
 	for deck: Dictionary in apiary["moving"]:
 		if deck["id"] in ["crossing_deck_west", "crossing_deck_east"]:
 			var feet: Array = deck["nominal_feet"]
-			deck["prop"]["texture"] = "res://map/dalat_sunny/map_final/canopy03/art/crossing-log.png"
+			deck["prop"]["texture"] = "res://map/dalat_sunny/zone-3/art/canopy/crossing-log.png"
 			deck["prop"]["rect"] = [feet[0]-76,feet[1]-38,152,100]
 	apiary["props"] = _scenery()
 	_add_decks(apiary)

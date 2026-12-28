@@ -1,0 +1,36 @@
+{
+  "source": "connector-source-magenta.png",
+  "generated_source": "C:/Users/anhthaitrong/.codex/generated_images/01a23fdd-e62f-7dc2-89fc-f28109f98634/exec-3ae86b3b-f436-4af6-bda1-929bc7098336.png",
+  "source_crop_xyxy": [
+    850,
+    0,
+    1637,
+    900
+  ],
+  "source_tile_px": 80,
+  "world_scale": 0.5,
+  "images": [
+    {
+      "file": "pine-junction-left-560x640.png",
+      "size_px": [
+        560,
+        640
+      ],
+      "trunk_axis_px_approx": 409,
+      "branch_edge": "left",
+      "branch_surface_y_px_approx": 277
+    },
+    {
+      "file": "pine-junction-right-560x640.png",
+      "size_px": [
+        560,
+        640
+      ],
+      "trunk_axis_px_approx": 151,
+      "branch_edge": "right",
+      "branch_surface_y_px_approx": 277,
+      "derived_by": "horizontal mirror"
+    }
+  ],
+  "status": "draft, seams and collision not verified in Godot"
+}

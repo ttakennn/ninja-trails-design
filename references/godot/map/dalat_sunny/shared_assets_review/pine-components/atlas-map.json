@@ -1,0 +1,36 @@
+{
+  "art_source": "host_image",
+  "scale": 0.5,
+  "pieces": [
+	{
+	  "file": "pine-root-800x560.png",
+	  "canvas_px": [
+		800,
+		560
+	  ],
+	  "anchor_approx": [
+		398,
+		525
+	  ],
+	  "role": "base; align center of trunk at top"
+	},
+	{
+	  "file": "pine-crown-1600x800.png",
+	  "canvas_px": [
+		1600,
+		800
+	  ],
+	  "anchor_approx": [
+		774,
+		800
+	  ],
+	  "role": "crown; align center of trunk at bottom"
+	}
+  ],
+  "matched_to": "../../shared-kit-v1/structures/pine-trunk-repeat-240x640.png",
+  "limitations": [
+	"trunk diameter approximate, bark lines and overlap still need review",
+	"no collision",
+    "root and crown not yet reviewed in Godot"
+  ]
+}
