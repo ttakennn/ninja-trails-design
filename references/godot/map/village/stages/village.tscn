@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://map/village/stages/village.gd" id="1_map"]
+[ext_resource type="PackedScene" path="res://map/village/stages/village_layout.tscn" id="2_layout"]
+[ext_resource type="PackedScene" path="res://map/village/npc/npcs.tscn" id="3_npcs"]
+[ext_resource type="Texture2D" path="res://map/village/backgrounds/sky-mountains.png" id="4_sky"]
+[ext_resource type="Texture2D" path="res://map/village/backgrounds/distant-forest.png" id="5_forest"]
+[ext_resource type="Shader" path="res://map/village/stages/scenery_tone.gdshader" id="6_tone"]
+[ext_resource type="PackedScene" path="res://ui/guide_journey.tscn" id="7_journey"]
+[ext_resource type="FontFile" path="res://assets/fonts/DepartureMonoViet-Regular.otf" id="8_guide_font"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sky"]
+shader = ExtResource("6_tone")
+shader_parameter/saturation = 0.76
+shader_parameter/haze = Color(0.54, 0.73, 0.92, 0.17)
+shader_parameter/highlight_haze = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_forest"]
+shader = ExtResource("6_tone")
+shader_parameter/saturation = 0.76
+shader_parameter/haze = Color(0.54, 0.73, 0.92, 0.17)
+
+[sub_resource type="Gradient" id="Gradient_shadow"]
+colors = PackedColorArray(0.04, 0.06, 0.15, 0.64, 0.04, 0.06, 0.15, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_shadow"]
+gradient = SubResource("Gradient_shadow")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="NinjaVillage" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_map")
+
+[node name="Sky" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_sky")
+texture_filter = 2
+z_index = -30
+offset_right = 3072.0
+offset_bottom = 1088.0
+mouse_filter = 2
+texture = ExtResource("4_sky")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="DistantForest" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_forest")
+z_index = -28
+position = Vector2(-80, 80)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("5_forest")
+centered = false
+
+[node name="VillageLayout" parent="." instance=ExtResource("2_layout")]
+
+[node name="NPCs" parent="." instance=ExtResource("3_npcs")]
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(2848, 779)
+
+[node name="PlayerShadow" type="Sprite2D" parent="."]
+visible = false
+z_index = -1
+scale = Vector2(0.86, 0.2)
+texture_filter = 2
+texture = SubResource("GradientTexture2D_shadow")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(288, 510)
+process_callback = 0
+limit_left = 0
+limit_top = 0
+limit_right = 3072
+limit_bottom = 904
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+
+[node name="GuideUI" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="Interact" type="Button" parent="GuideUI"]
+visible = false
+custom_minimum_size = Vector2(150, 44)
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("8_guide_font")
+theme_override_font_sizes/font_size = 22
+text = "Nói chuyện"
+
+[node name="GuideJourney" parent="GuideUI" instance=ExtResource("7_journey")]

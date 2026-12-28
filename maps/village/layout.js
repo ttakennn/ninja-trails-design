@@ -1,35 +1,47 @@
 // Tọa độ thế giới. Lớp ảnh [nhóm, tệp, x, y, rộng, cao], NPC [tệp, chân X, chân Y, cỡ ô, chân trong ô].
-// Dải tile [x, y, số hàng, ID các ô hàng đầu]. Hàng dưới dùng cùng cột trong atlas.
+// Lớp ảnh có thể cắt bớt [trên, phải, dưới, trái] px sau khi đặt kích thước.
+// Dải tile [x, y, số hàng, ID các ô hàng đầu, chiều cao mỗi hàng (mặc định 80 px), độ tối vách đá].
 const villageV2={
  "world": [3120,1134],
  "viewport": [1280,720],
  "camera": [1840,266],
- "spawn": [2781,861],
+ "spawn": [2589,861],
  "layers": [
   ["Forest","backgrounds/forest",-90,0,3210,1134],
-  ["Rigging","props/bridge",433.5,118.5,669,187.5],
-  ["Rigging","props/lanterns",20,192,438,107],
-  ["Rigging","props/lanterns",1009.5,141,366,141],
-  ["Rigging","props/lanterns",2541,141,522,166.5],
-  ["Details","props/fence",2304,630,90,71],
-  ["Details","props/fence",2493,774,137,89],
-  ["Buildings","buildings/residence",99,283,512,431],
-  ["Buildings","buildings/dojo",573,262,464,451],
+  ["Rigging","props/lanterns",39,118,425,92],
+  ["Rigging","props/lanterns",954,108,316,68],
+  ["Rigging","props/lanterns",2382,111,530,115],
+  ["Rigging","props/bridge",384,70,629,181],
+  ["Details","buildings/adventure",2141,283,500,430,[350,458,0,0]],
+  ["Details","buildings/adventure",2319,422,558,444,[362,474,0,0]],
+  ["Details","buildings/adventure",2465,422,558,444,[362,0,0,474]],
+  ["Buildings","buildings/residence",43,286,512,431],
+  ["Buildings","buildings/dojo",517,266,464,451],
   ["Buildings","buildings/shop",1006,566,446,300],
   ["Buildings","buildings/tailor",1420,566,453,300],
-  ["Buildings","buildings/hall-of-fame",1783,64,543,510],
-  ["Buildings","buildings/co-op",2365,116,289,587],
-  ["Buildings","buildings/adventure",2584,424,558,444],
+  ["Buildings","buildings/hall-of-fame",1638,80,494,464],
+  ["Buildings","buildings/co-op",2173,126,289,587],
+  ["Buildings","buildings/adventure",2392,422,558,444],
   ["Foreground","foreground/left",0,0,735,151.5],
   ["Foreground","foreground/right",2400,0,720,132]
  ],
+ // Từng chân đế trên PNG gốc [mép trái, mép phải, khoảng cách tới đáy ảnh, kiểu tiếp đất].
+ "footings": {
+  "buildings/residence": [[13,35,4,"post"],[66,87,4,"post"],[143,164,4,"post"],[165,247,7,"wood"],[248,269,4,"post"],[326,346,4,"post"],[375,396,4,"post"]],
+  "buildings/dojo": [[27,90,4,"stone"],[90,228,5,"stone"],[228,241,4,"leg"],[265,277,4,"leg"],[297,307,3,"leg"],[336,348,4,"leg"]],
+  "buildings/shop": [[16,47,5,"pot"],[61,126,6,"wood"],[128,228,10,"wood"],[230,297,7,"wood"],[307,338,5,"pot"]],
+  "buildings/tailor": [[17,50,5,"pot"],[52,69,8,"leg"],[71,110,11,"wood"],[112,125,7,"leg"],[127,230,11,"wood"],[232,245,7,"leg"],[247,303,11,"wood"],[308,321,8,"leg"],[323,355,5,"pot"]],
+  "buildings/hall-of-fame": [[12,109,4,"stone"],[109,398,5,"stone"],[398,491,4,"stone"]],
+  "buildings/co-op": [[7,25,4,"post"],[39,56,4,"post"],[69,86,4,"post"],[87,192,6,"stone"],[193,207,4,"leg"],[210,251,7,"wood"],[253,267,4,"leg"]],
+  "buildings/adventure": [[6,25,4,"post"],[42,61,4,"post"],[78,96,4,"post"],[98,176,5,"stone"],[373,452,5,"stone"],[454,473,4,"post"],[490,509,4,"post"],[526,545,4,"post"]]
+ },
  "npcs": [
-  ["guide",2872.5,861,85.333,75.333],
-  ["ninja-master",777,708,90.022,77.011],
-  ["legend-keeper",2209,570,116.199,90.326],
+  ["guide",2680.5,861,85.333,75.333],
+  ["ninja-master",721,712,90.022,77.011],
+  ["legend-keeper",2025,547,116.199,90.326],
   ["merchant",1243.5,861,125.069,95.756],
   ["ninja-tailor",1597,861,125.754,91.368],
-  ["ninja-liaison",2491.5,697,107.789,85.474]
+  ["ninja-liaison",2299.5,709,107.789,85.474]
  ],
  "tiles": {
   "file": "terrain/bamboo-kit",
@@ -42,17 +54,19 @@ const villageV2={
    ],
    "Terraces": [
     [0,692,2,[3,4,6,7,8,5,1,2,9,10,3,4,11]],
-    [1757,552,4,[144,145,146,147,148,149,150,151]],
-    [2162,689,2,[0,3,4,9,10,11]],
-    [1790,764,1,[248,249]],
-    [1901,775,1,[246,247]],
-    [2143,644,1,[248,249]],
-    [1748,426,2,[226,227]],
-    [2277,433,2,[226,227]],
+    [1556,394,2,[226,227]],
+    [2064,413,2,[226,227]],
+    [2043,481,1,[246,247]],
+    [1565,518,4,[144,145,146,147,148,149,150,151],90,0.38],
+    [1598,764,1,[248,249]],
+    [1709,775,1,[246,247]],
+    [1822,668,1,[246,247]],
+    [1800,718,2,[0,5,11],68],
+    [1951,644,1,[248,249]],
+    [1970,689,2,[0,6,7,8,9,10,11]],
     [1100,425,2,[226,227]],
     [1190,488,1,[248,249]],
-    [142,770,1,[246,247]],
-    [2247,510,1,[246,247]]
+    [142,770,1,[246,247]]
    ],
    "Path": [
     [0,839,2,[27,28,29,30,34,35,27,28,31,32,33,34,35,24,25,26,31,32,33,27,28,29,30,34,35,24,25,26,27,28,31,32,33,29,30,34,35,27,28]]
@@ -76,7 +90,7 @@ const villageV2={
     [2723,1076,1,[196,197]]
    ],
    "Culvert": [
-    [693,859,3,[216,217,218,219,220,221]]
+    [680,863,3,[216,217,218,219,220,221],68]
    ]
   }
  }

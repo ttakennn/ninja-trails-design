@@ -1,0 +1,633 @@
+{
+  "art_source": "existing",
+  "source_root": "D:/Game/Godot/ninja-trails-assets/FINAL/v1/maps/village",
+  "logical_viewport": [
+    1280,
+    720
+  ],
+  "world_size": [
+    3072,
+    1088
+  ],
+  "tile_size": [
+    64,
+    64
+  ],
+  "player_visible_body_height": 64,
+  "spawn_feet": [
+    2848,
+    779
+  ],
+  "landmark_cells": [
+    {
+      "id": "residence",
+      "cell": [
+        4,
+        11
+      ]
+    },
+    {
+      "id": "dojo",
+      "cell": [
+        12,
+        11
+      ]
+    },
+    {
+      "id": "shop",
+      "cell": [
+        19,
+        12
+      ]
+    },
+    {
+      "id": "tailor",
+      "cell": [
+        25,
+        12
+      ]
+    },
+    {
+      "cell": [
+        32,
+        11
+      ],
+      "offset_y": -32,
+      "id": "hall-of-fame"
+    },
+    {
+      "id": "co-op",
+      "cell": [
+        39,
+        11
+      ]
+    },
+    {
+      "id": "adventure",
+      "cell": [
+        45,
+        12
+      ]
+    }
+  ],
+  "surface_ranges": [
+    {
+      "row": 11,
+      "columns": [
+        0,
+        15
+      ]
+    },
+    {
+      "row": 12,
+      "columns": [
+        16,
+        27
+      ]
+    },
+    {
+      "offset_y": -32,
+      "columns": [
+        28,
+        36
+      ],
+      "row": 11
+    },
+    {
+      "row": 11,
+      "columns": [
+        37,
+        42
+      ]
+    },
+    {
+      "row": 12,
+      "columns": [
+        43,
+        47
+      ]
+    }
+  ],
+  "grass_surface_inset": 11,
+  "controller": {
+    "jump_velocity": -850,
+    "run_speed": 300,
+    "gravity": 2500,
+    "jumps": 2
+  },
+  "props": {
+    "residence": {
+      "crop": [
+        240,
+        0,
+        1060,
+        848
+      ],
+      "size": [
+        448,
+        358
+      ],
+      "anchor": "bottom",
+      "source": "buildings/residence.png",
+      "id": 0
+    },
+    "dojo": {
+      "crop": [
+        190,
+        10,
+        1160,
+        980
+      ],
+      "size": [
+        448,
+        378
+      ],
+      "anchor": "bottom",
+      "source": "buildings/dojo.png",
+      "id": 1
+    },
+    "shop": {
+      "crop": [
+        64,
+        0,
+        1184,
+        1136
+      ],
+      "size": [
+        344,
+        330
+      ],
+      "anchor": "bottom",
+      "source": "buildings/shop.png",
+      "id": 2
+    },
+    "tailor": {
+      "crop": [
+        64,
+        0,
+        1184,
+        1152
+      ],
+      "size": [
+        344,
+        335
+      ],
+      "anchor": "bottom",
+      "source": "buildings/tailor.png",
+      "id": 3
+    },
+    "hall-of-fame": {
+      "crop": [
+        32,
+        0,
+        1248,
+        1152
+      ],
+      "size": [
+        512,
+        473
+      ],
+      "anchor": "bottom",
+      "source": "buildings/hall-of-fame.png",
+      "id": 4
+    },
+    "co-op": {
+      "crop": [
+        136,
+        0,
+        752,
+        1460
+      ],
+      "size": [
+        224,
+        435
+      ],
+      "anchor": "bottom",
+      "source": "buildings/co-op.png",
+      "id": 5
+    },
+    "adventure": {
+      "crop": [
+        200,
+        0,
+        1140,
+        1008
+      ],
+      "size": [
+        350,
+        309
+      ],
+      "anchor": "bottom",
+      "source": "buildings/adventure.png",
+      "id": 6
+    },
+    "flowering-tree": {
+      "crop": [],
+      "size": [
+        960,
+        640
+      ],
+      "anchor": "bottom",
+      "source": "environment/props/flowering-tree.png",
+      "id": 7
+    },
+    "central-island": {
+      "crop": [
+        354,
+        0,
+        1010,
+        860
+      ],
+      "size": [
+        560,
+        477
+      ],
+      "anchor": "bottom",
+      "source": "environment/backgrounds/floating-islands.png",
+      "id": 8
+    },
+    "left-island": {
+      "crop": [
+        116,
+        100,
+        300,
+        390
+      ],
+      "size": [
+        136,
+        177
+      ],
+      "anchor": "bottom",
+      "source": "environment/backgrounds/floating-islands.png",
+      "id": 9
+    },
+    "right-island": {
+      "crop": [
+        1400,
+        160,
+        260,
+        330
+      ],
+      "size": [
+        128,
+        162
+      ],
+      "anchor": "bottom",
+      "source": "environment/backgrounds/floating-islands.png",
+      "id": 10
+    },
+    "stone-arch": {
+      "crop": [],
+      "size": [
+        320,
+        124
+      ],
+      "anchor": "bottom",
+      "source": "tileset/village-watercolor-v2/stone-arch.png",
+      "id": 11
+    },
+    "waterfall": {
+      "crop": [],
+      "size": [
+        144,
+        76
+      ],
+      "anchor": "bottom",
+      "source": "tileset/village-watercolor-v2/waterfall.png",
+      "id": 12
+    },
+    "water-foam": {
+      "crop": [],
+      "size": [
+        176,
+        48
+      ],
+      "anchor": "bottom",
+      "source": "tileset/village-watercolor-v2/water-foam.png",
+      "id": 13
+    },
+    "hydrangea": {
+      "crop": [],
+      "size": [
+        128,
+        62
+      ],
+      "anchor": "bottom",
+      "source": "tileset/village-watercolor-v2/hydrangea.png",
+      "id": 14
+    },
+    "pink-flowers": {
+      "crop": [],
+      "size": [
+        96,
+        46
+      ],
+      "anchor": "bottom",
+      "source": "tileset/village-watercolor-v2/pink-flowers.png",
+      "id": 15
+    },
+    "yellow-flowers": {
+      "crop": [],
+      "size": [
+        96,
+        46
+      ],
+      "anchor": "bottom",
+      "source": "tileset/village-watercolor-v2/yellow-flowers.png",
+      "id": 16
+    },
+    "small-flowers": {
+      "crop": [],
+      "size": [
+        48,
+        24
+      ],
+      "anchor": "bottom",
+      "source": "tileset/village-watercolor-v2/small-flowers.png",
+      "id": 17
+    },
+    "purple-vines": {
+      "crop": [
+        820,
+        260,
+        250,
+        280
+      ],
+      "size": [
+        48,
+        54
+      ],
+      "anchor": "top",
+      "source": "environment/props/flowers-plants-sheet.png",
+      "id": 18
+    },
+    "white-vines": {
+      "crop": [
+        1080,
+        260,
+        240,
+        290
+      ],
+      "size": [
+        48,
+        58
+      ],
+      "anchor": "top",
+      "source": "environment/props/flowers-plants-sheet.png",
+      "id": 19
+    },
+    "pink-vines": {
+      "crop": [
+        1330,
+        260,
+        240,
+        290
+      ],
+      "size": [
+        48,
+        58
+      ],
+      "anchor": "top",
+      "source": "environment/props/flowers-plants-sheet.png",
+      "id": 20
+    },
+    "rocks": {
+      "crop": [
+        700,
+        550,
+        270,
+        160
+      ],
+      "size": [
+        72,
+        43
+      ],
+      "anchor": "bottom",
+      "source": "environment/props/flowers-plants-sheet.png",
+      "id": 21
+    },
+    "lamp-blue": {
+      "crop": [
+        12,
+        0,
+        340,
+        560
+      ],
+      "size": [
+        80,
+        132
+      ],
+      "anchor": "bottom",
+      "source": "environment/props/village-objects-sheet.png",
+      "id": 22
+    },
+    "lamp-red": {
+      "crop": [
+        362,
+        0,
+        340,
+        560
+      ],
+      "size": [
+        80,
+        132
+      ],
+      "anchor": "bottom",
+      "source": "environment/props/village-objects-sheet.png",
+      "id": 23
+    },
+    "pinwheel-pink": {
+      "crop": [
+        1350,
+        85,
+        210,
+        475
+      ],
+      "size": [
+        64,
+        145
+      ],
+      "anchor": "bottom",
+      "source": "environment/props/village-objects-sheet.png",
+      "id": 24
+    },
+    "pinwheel-blue": {
+      "crop": [
+        1560,
+        85,
+        205,
+        475
+      ],
+      "size": [
+        64,
+        148
+      ],
+      "anchor": "bottom",
+      "source": "environment/props/village-objects-sheet.png",
+      "id": 25
+    },
+    "notice-board": {
+      "crop": [
+        680,
+        260,
+        350,
+        305
+      ],
+      "size": [
+        112,
+        98
+      ],
+      "anchor": "bottom",
+      "source": "environment/props/village-objects-sheet.png",
+      "id": 26
+    },
+    "crate": {
+      "crop": [
+        80,
+        610,
+        240,
+        240
+      ],
+      "size": [
+        56,
+        56
+      ],
+      "anchor": "bottom",
+      "source": "environment/props/village-objects-sheet.png",
+      "id": 27
+    },
+    "barrel": {
+      "crop": [
+        650,
+        615,
+        220,
+        240
+      ],
+      "size": [
+        56,
+        61
+      ],
+      "anchor": "bottom",
+      "source": "environment/props/village-objects-sheet.png",
+      "id": 28
+    },
+    "training-target": {
+      "crop": [
+        1170,
+        570,
+        240,
+        300
+      ],
+      "size": [
+        64,
+        80
+      ],
+      "anchor": "bottom",
+      "source": "environment/props/village-objects-sheet.png",
+      "id": 29
+    }
+  },
+  "npcs": [
+    {
+      "scale": 0.6666666666666666,
+      "foot": [
+        2912,
+        779
+      ],
+      "idle": "guide-idle",
+      "id": "guide",
+      "offset": -49.0,
+      "talk": "guide-talk",
+      "height": 64
+    },
+    {
+      "scale": 0.7032967032967034,
+      "foot": [
+        688,
+        715
+      ],
+      "idle": "master-master_idle",
+      "id": "ninja-master",
+      "offset": -45.5,
+      "talk": "master-master_talk",
+      "height": 64
+    },
+    {
+      "scale": 0.9078014184397163,
+      "foot": [
+        2240,
+        683
+      ],
+      "idle": "legend-keeper-idle",
+      "id": "legend-keeper",
+      "offset": -35.5,
+      "talk": "legend-keeper-talk",
+      "height": 64
+    },
+    {
+      "scale": 0.9770992366412213,
+      "foot": [
+        1248,
+        779
+      ],
+      "idle": "merchant-merchant_idle",
+      "id": "merchant",
+      "offset": -34.0,
+      "talk": "merchant-merchant_talk",
+      "height": 64
+    },
+    {
+      "scale": 0.9824561403508771,
+      "foot": [
+        1632,
+        779
+      ],
+      "idle": "tailor-tailor_idle",
+      "id": "ninja-tailor",
+      "offset": -29.0,
+      "talk": "tailor-tailor_talk",
+      "height": 56
+    },
+    {
+      "scale": 0.8421052631578947,
+      "foot": [
+        2528,
+        715
+      ],
+      "idle": "liaison-liaison_idle",
+      "id": "ninja-liaison",
+      "offset": -37.5,
+      "talk": "liaison-liaison_talk",
+      "height": 64
+    }
+  ],
+  "animation": {
+    "talk_fps": 12,
+    "grid": [
+      5,
+      5
+    ],
+    "frame_size": [
+      128,
+      128
+    ],
+    "frames": 25,
+    "idle_fps": 10
+  },
+  "validation": "Not run; user instructed no automatic validation commands.",
+  "ground_art": {
+    "viewport_ground_fraction": 0.215,
+    "source": "tileset/village-watercolor-v2/village-garden-64.png",
+    "surface_inset": 27,
+    "layer_offset_y": -16,
+    "art_source": "host_image",
+    "atlas_size": [
+      1600,
+      256
+    ],
+    "tile_size": [
+      64,
+      64
+    ]
+  }
+}

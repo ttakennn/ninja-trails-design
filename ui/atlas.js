@@ -72,9 +72,8 @@ async function navigate(){
  }
  if(village){
   sidebar($('world').value)
-  $('crumb').textContent='Ninja Trails  /  Làng Ninja'
-  $('title').textContent='Làng Ẩn Trúc · V2'
-  $('source').textContent=villageV2.world.join(' × ')+' · maps/village/layout.js'
+  $('crumb').textContent='Ninja Trails  /  Thư viện'
+  $('title').textContent='Làng Ninja'
   showVillageReview()
  }else if(screens){
   sidebar($('world').value)

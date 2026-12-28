@@ -35,7 +35,7 @@ function villageScenery(scene,place,station=false){
   }
   return actors(200,560)
  }
- images.push(...drawVillageV2(village,true))
+ images.push(...drawVillage(village,villageV2,true))
 
  function sprite(file,x,y,size,feet){
   const box=place(village,'div',x-size/2,y-feet,size,size,'arrivalCrop')

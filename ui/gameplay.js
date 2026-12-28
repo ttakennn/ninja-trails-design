@@ -1128,9 +1128,8 @@ const showGameScreen=(()=>{
     tip.textContent='Chưa thể bắt đầu. Hãy chọn Vũ Khúc Nắng Vàng · Ban Ngày.'
     return
    }
-   const ninja=hero?'Miso':'Hoshi'
-   const name=playerName.trim()
-   tip.textContent='Đã chọn '+(name?name+' · ':'')+ninja+' · Đà Lạt · Ban Ngày · '+difficulties[difficulty]+'. Bản duyệt kết thúc tại đây. Trong game, hành trình bắt đầu ở Ga Đà Lạt.'
+   $('beamMap').value='station'
+   location.hash='gameplay/arrival/review'
   })
   action(design,'Đóng',1564,41,86,84,()=>location.hash='gameplay/profile')
  }
@@ -1200,20 +1199,32 @@ const showGameScreen=(()=>{
   timer=setTimeout(step,fromProfile?1550:850)
  }
 
- function loadingBackdrop(ending){
+ function loadingBackdrop(ending,station){
   const view=place(ending||scene,'div',0,0,1280,720,'villageView')
-  const background=art(view,'loading/ninja-village-dawn',0,0,1280,720)
+  if(station)view.classList.add('stationView')
+  const background=art(view,station?'loading/dalat-station-morning':'loading/hidden-bamboo-morning',0,0,1280,720)
   background.setAttribute('role','img')
-  background.setAttribute('aria-label',gameSettings.english?'Ninja Village above the clouds at sunrise':'Làng Ninja trong biển mây lúc bình minh')
+  background.setAttribute('aria-label',station
+   ?(gameSettings.english?'Morning train at Da Lat Station':'Chuyến tàu sớm ở Ga Đà Lạt')
+   :(gameSettings.english?'Morning light over Hidden Bamboo Village and its stream':'Nắng sớm trên Làng Ẩn Trúc và dòng suối dưới cầu đỏ'))
   // Keep the painted details and the light source in the same design coordinates.
   view.style.setProperty('--dawnArt',getComputedStyle(background).backgroundImage)
   place(view,'div',0,0,730,210,'dawnCanopy')
   place(view,'div',-70,183,685,274,'fxMist')
-  place(view,'div',0,0,1280,720,'dawnFalls')
-  place(view,'div',0,0,1280,720,'dawnClouds')
-  place(view,'div',640,-43,640,420,'dawnHalo')
-  place(view,'div',420,-373,1080,1080,'dawnRays')
-  const actor=place(view,'canvas',132,237,228,251)
+  if(station){
+   place(view,'div',1040,314,58,58,'stationLamp')
+   for(let i=0;i<9;i++){
+    const puff=place(view,'div',1074,304,22,22,'stationSteam')
+    puff.style.animationDelay=-i/3+'s'
+   }
+  }else{
+   place(view,'div',0,0,1280,720,'dawnFalls')
+   place(view,'div',310,563,875,157,'dawnStream')
+  }
+  const [sunX,sunY]=station?[1155,55]:[967,105]
+  place(view,'div',sunX-320,sunY-210,640,420,'dawnHalo')
+  place(view,'div',sunX-540,sunY-540,1080,1080,'dawnRays')
+  const actor=place(view,'canvas',station?85:132,station?235:216,228,251)
   const dust=place(view,'div',0,0,1280,720,'dawnDust')
   for(let i=0;i<24;i++){
    const size=10+i%4*4
@@ -1221,7 +1232,7 @@ const showGameScreen=(()=>{
    mote.style.animationDuration=4+i%6*.64+'s'
    mote.style.animationDelay=-i*1.37+'s'
   }
-  fallingPetals(view,630)
+  fallingPetals(view,station?240:630)
   if(ending){
    view.classList.add('dawnZoom')
    return loadingIdle(actor,hero,motionAllowed,true,true)
@@ -1252,7 +1263,7 @@ const showGameScreen=(()=>{
  }
 
  function loading(ending=null,station=false){
-  const idle=loadingBackdrop(ending)
+  const idle=loadingBackdrop(ending,station)
   const ui=place(ending||scene,'div',0,0,1280,720,'villageLoading')
   const title=label(ui,'',0,548,1280,54,30,'loadingTitle')
   const message=document.createElement('span')
@@ -1267,7 +1278,7 @@ const showGameScreen=(()=>{
   const route=location.hash
   const amount=$('loadingAmount'),hide=$('loadingHideUI')
   const duration=$('loadingDuration'),display=$('loadingValue')
-  const target=station?(gameSettings.english?'Da Lat Station':'Ga Đà Lạt'):(gameSettings.english?'Ninja Village':'Làng Ninja')
+  const target=station?(gameSettings.english?'Da Lat Station':'Ga Đà Lạt'):(gameSettings.english?'Hidden Bamboo Village':'Làng Ẩn Trúc')
   const traveling=(gameSettings.english?'Traveling to ':'Đang đến ')+target
   const ready=gameSettings.english?'Ready!':'Sẵn sàng!'
   let frame,lastTrail=0
@@ -1438,7 +1449,7 @@ const showGameScreen=(()=>{
   $('screenProgress').hidden=index!==2
   $('menuReview').hidden=index===2||reviewing
   $('menuReview').hash=steps[index].hash+'/review'
-  $('reviewBar').querySelector('span').textContent=arrivalReview?'Thiên Quang · V2 · 70%':loadingReview?'Loading · Làng Ninja':settingsReview?'Cài đặt · V2 · Tối 15%':profileReview?'Chọn nhân vật · V2 · Tối 15%':'V2 · Huyền ảo · 65%'
+  $('reviewBar').querySelector('span').textContent=arrivalReview?'Thiên Quang · V2 · 70%':loadingReview?'Loading · Làng Ẩn Trúc':settingsReview?'Cài đặt · V2 · Tối 15%':profileReview?'Chọn nhân vật · V2 · Tối 15%':'V2 · Huyền ảo · 65%'
   $('reviewBar').querySelector('a').hash=steps[index].hash
   $('reviewReplay').onclick=()=>showGameScreen(location.hash.slice(1))
   $('reviewManual').onclick=null
@@ -1459,7 +1470,7 @@ const showGameScreen=(()=>{
   if(dialog.open&&(reviewing||index>=3))dialog.scrollTop=0
   unlock.onchange=null
   folder=paths[index]
-  $('source').textContent=index===5?'Thiên Quang · Bước 6 · Loading và xuất hiện trong Map · Bản duyệt 1280 × 720':index===4?'Loading · Làng Ninja trong biển mây · Bản duyệt 1280 × 720':index===3?'Cài đặt · Ninja Trails UI Kit · Bản duyệt 1280 × 720':'Godot · ui/'+folder+'.tscn · ui/'+folder+'.gd · Bản duyệt 1280 × 720'
+  $('source').textContent=index===5?'Thiên Quang · Bước 6 · Loading và xuất hiện trong Map · Bản duyệt 1280 × 720':index===4?'Loading · V2 · Làng Ẩn Trúc · Bản duyệt 1280 × 720':index===3?'Cài đặt · Ninja Trails UI Kit · Bản duyệt 1280 × 720':'Godot · ui/'+folder+'.tscn · ui/'+folder+'.gd · Bản duyệt 1280 × 720'
   $('screenPan').scrollLeft=0
   scene.replaceChildren()
   scene.lang=gameSettings.english?'en':'vi'

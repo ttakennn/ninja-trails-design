@@ -1,0 +1,66 @@
+[gd_scene format=3]
+[ext_resource type="SpriteFrames" path="res://map/village/npc/guide/frames.tres" id="guide"]
+[ext_resource type="SpriteFrames" path="res://map/village/npc/ninja-master/frames.tres" id="ninja-master"]
+[ext_resource type="SpriteFrames" path="res://map/village/npc/legend-keeper/frames.tres" id="legend-keeper"]
+[ext_resource type="SpriteFrames" path="res://map/village/npc/merchant/frames.tres" id="merchant"]
+[ext_resource type="SpriteFrames" path="res://map/village/npc/ninja-tailor/frames.tres" id="ninja-tailor"]
+[ext_resource type="SpriteFrames" path="res://map/village/npc/ninja-liaison/frames.tres" id="ninja-liaison"]
+
+[node name="NPCs" type="Node2D"]
+z_index = -1
+texture_filter = 1
+
+[node name="guide" type="AnimatedSprite2D" parent="." groups=["npc"]]
+position = Vector2(2912, 779)
+scale = Vector2(0.666667, 0.666667)
+offset = Vector2(0, -49)
+sprite_frames = ExtResource("guide")
+animation = &"idle"
+autoplay = "idle"
+metadata/npc_id = "guide"
+
+[node name="ninja-master" type="AnimatedSprite2D" parent="." groups=["npc"]]
+position = Vector2(688, 715)
+scale = Vector2(0.703297, 0.703297)
+offset = Vector2(0, -45.5)
+sprite_frames = ExtResource("ninja-master")
+animation = &"idle"
+autoplay = "idle"
+metadata/npc_id = "ninja-master"
+
+[node name="legend-keeper" type="AnimatedSprite2D" parent="." groups=["npc"]]
+position = Vector2(2240, 683)
+scale = Vector2(0.907801, 0.907801)
+offset = Vector2(0, -35.5)
+sprite_frames = ExtResource("legend-keeper")
+animation = &"idle"
+autoplay = "idle"
+metadata/npc_id = "legend-keeper"
+
+[node name="merchant" type="AnimatedSprite2D" parent="." groups=["npc"]]
+position = Vector2(1248, 779)
+scale = Vector2(0.977099, 0.977099)
+offset = Vector2(0, -34)
+sprite_frames = ExtResource("merchant")
+animation = &"idle"
+autoplay = "idle"
+metadata/npc_id = "merchant"
+
+[node name="ninja-tailor" type="AnimatedSprite2D" parent="." groups=["npc"]]
+position = Vector2(1632, 779)
+scale = Vector2(0.982456, 0.982456)
+offset = Vector2(0, -29)
+sprite_frames = ExtResource("ninja-tailor")
+animation = &"idle"
+autoplay = "idle"
+metadata/npc_id = "ninja-tailor"
+
+[node name="ninja-liaison" type="AnimatedSprite2D" parent="." groups=["npc"]]
+position = Vector2(2528, 715)
+scale = Vector2(0.842105, 0.842105)
+offset = Vector2(0, -37.5)
+sprite_frames = ExtResource("ninja-liaison")
+animation = &"idle"
+autoplay = "idle"
+metadata/npc_id = "ninja-liaison"
+

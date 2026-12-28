@@ -189,33 +189,51 @@
  69%{opacity:.86}
  100%{transform:translate(45px,-100px);opacity:0}
 }
-/* Soft masks keep the moving cloud banks away from the rooftops and bridge. */
-.dawnCanopy,.dawnClouds::before,.dawnClouds::after{background:var(--dawnArt) no-repeat;background-size:1280px 720px}
+.stationLamp{
+ background:radial-gradient(closest-side,#fffacfbd,#ffc23d55,transparent);
+ mix-blend-mode:screen;animation:menuSunlight 1.2s ease-in-out infinite alternate;
+}
+#screenScene .stationSteam{
+ background:radial-gradient(closest-side,#fff7ec,transparent);
+ transform-origin:center;animation:stationSteam 3s linear infinite;
+}
+@keyframes stationSteam{
+ from{transform:translate(0,0);opacity:.4}
+ 40%{transform:translate(26px,-36px) scale(2.4);opacity:.25}
+ to{transform:translate(157px,-90px) scale(4.6);opacity:0}
+}
+.villageView:not(.stationView) .fxPetals i::before{
+ inset:24% -15%;border-radius:100% 0 100% 0;
+ background:linear-gradient(163deg,#bedf5b 10%,#90b937 48%,#496f26 52%,#285532);
+}
+.villageView:not(.stationView) .fxPetals i:nth-child(3n)::before{filter:hue-rotate(-21deg) brightness(1.2)}
 .dawnCanopy{
+ background:var(--dawnArt) no-repeat;background-size:1280px 720px;
  mask-image:radial-gradient(ellipse 69% 80% at 42% 0%,#000 44%,transparent 91%);
  animation:dawnBreeze 4.2s ease-in-out -1s infinite alternate;
 }
 @keyframes dawnBreeze{0%{transform:translate(-2px,-1px)}60%{transform:translate(2px,3px)}100%{transform:translate(5px,1px)}}
-.dawnClouds::before,.dawnClouds::after{content:'';position:absolute}
-.dawnClouds::before{
- left:65px;top:265px;width:355px;height:210px;background-position:-65px -265px;
- mask-image:radial-gradient(ellipse 43% 35% at 40% 54%,#000 22%,transparent);
- animation:dawnCloud 9s ease-in-out -4s infinite alternate;
+.dawnStream{
+ mix-blend-mode:screen;
+ mask-image:radial-gradient(ellipse 53% 60% at 50% 46%,#000 34%,transparent);
+ background:
+  radial-gradient(ellipse 25px 1.6px at 34% 20%,#ffe8a29c,transparent) 0 0/163px 31px,
+  radial-gradient(ellipse 17px 1px at 73% 62%,#ceffffa6,transparent) 0 0/109px 23px;
+ animation:dawnRipples 4s linear infinite;
 }
-.dawnClouds::after{
- left:0;top:475px;width:1280px;height:245px;background-position:0 -475px;
- mask-image:radial-gradient(ellipse 28% 46% at 50% 52%,#000 25%,transparent),radial-gradient(ellipse 18% 40% at 82% 61%,#000 28%,transparent);
- animation:dawnCloud 6s ease-in-out -3s infinite alternate-reverse;
+@keyframes dawnRipples{
+ 0%,100%{opacity:.45}
+ 50%{opacity:.9}
+ to{background-position:163px 0,-109px 0}
 }
-@keyframes dawnCloud{from{transform:translate(-34px,4px)}to{transform:translate(36px,-6px)}}
 .dawnFalls::before,.dawnFalls::after{
- content:'';position:absolute;left:1134px;top:309px;width:65px;height:94px;transform:skewX(-16deg);transform-origin:top;
+ content:'';position:absolute;left:1070px;top:137px;width:49px;height:100px;transform:skewX(-11deg);transform-origin:top;
  background:linear-gradient(90deg,transparent 4%,#fff9 7%,transparent 12% 25%,#caffffbb 32%,transparent 35% 47%,#fff9 51%,transparent 59% 84%,#fff9 89%,transparent 93%);
  mask-image:radial-gradient(ellipse 45% 50%,white 10%,transparent),radial-gradient(ellipse 45% 50%,white 10%,transparent);
  mask-size:65% 52px,76% 74px;mask-repeat:repeat-y;mix-blend-mode:screen;
  animation:dawnWater 1.1s linear infinite;
 }
-.dawnFalls::after{left:1034px;top:432px;width:95px;height:110px;animation-duration:1.35s}
+.dawnFalls::after{left:910px;top:489px;width:60px;height:40px;transform:skewX(-21deg);animation-duration:.95s}
 @keyframes dawnWater{from{mask-position:0 0,100% 0}to{mask-position:0 52px,100% 74px}}
 .villageLoading{
  background:linear-gradient(transparent 70%,#24306122 79%,#18265868 100%);

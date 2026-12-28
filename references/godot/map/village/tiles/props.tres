@@ -1,0 +1,276 @@
+[gd_resource type="TileSet" format=3 uid="uid://bsj1xdt2gcqxk"]
+
+[ext_resource type="Texture2D" uid="uid://dm2eibuky4xwd" path="res://map/village/props/residence.png" id="p0"]
+[ext_resource type="Texture2D" uid="uid://qtgisffmni6y" path="res://map/village/props/dojo.png" id="p1"]
+[ext_resource type="Texture2D" uid="uid://d1fyf5ecvnu86" path="res://map/village/props/shop.png" id="p2"]
+[ext_resource type="Texture2D" uid="uid://d220ld1c62j0c" path="res://map/village/props/tailor.png" id="p3"]
+[ext_resource type="Texture2D" uid="uid://5lat6o6my32w" path="res://map/village/props/hall-of-fame.png" id="p4"]
+[ext_resource type="Texture2D" uid="uid://ccydqab5ip32u" path="res://map/village/props/co-op.png" id="p5"]
+[ext_resource type="Texture2D" uid="uid://dvqngjsa5bxiv" path="res://map/village/props/adventure.png" id="p6"]
+[ext_resource type="Texture2D" uid="uid://vwk7s17cyi3o" path="res://map/village/props/flowering-tree.png" id="p7"]
+[ext_resource type="Texture2D" uid="uid://bgryykhijyhrn" path="res://map/village/props/central-island.png" id="p8"]
+[ext_resource type="Texture2D" uid="uid://dbwyb4wt30at5" path="res://map/village/props/left-island.png" id="p9"]
+[ext_resource type="Texture2D" uid="uid://c5y5p7gm1t1qm" path="res://map/village/props/right-island.png" id="p10"]
+[ext_resource type="Texture2D" uid="uid://dh61rpnmv8atd" path="res://map/village/props/stone-arch.png" id="p11"]
+[ext_resource type="Texture2D" uid="uid://dajgpgf2q1nou" path="res://map/village/props/waterfall.png" id="p12"]
+[ext_resource type="Texture2D" uid="uid://bl8y6r2yl2jkt" path="res://map/village/props/water-foam.png" id="p13"]
+[ext_resource type="Texture2D" uid="uid://cruvl2vistyv0" path="res://map/village/props/hydrangea.png" id="p14"]
+[ext_resource type="Texture2D" uid="uid://oe8ux2xv52rw" path="res://map/village/props/pink-flowers.png" id="p15"]
+[ext_resource type="Texture2D" uid="uid://ihtobyhbrbms" path="res://map/village/props/yellow-flowers.png" id="p16"]
+[ext_resource type="Texture2D" uid="uid://dsh3hts7yh86l" path="res://map/village/props/small-flowers.png" id="p17"]
+[ext_resource type="Texture2D" uid="uid://cbqnpwafaeyrn" path="res://map/village/props/purple-vines.png" id="p18"]
+[ext_resource type="Texture2D" uid="uid://ngb6xk8a58it" path="res://map/village/props/white-vines.png" id="p19"]
+[ext_resource type="Texture2D" uid="uid://banbrawqy43c1" path="res://map/village/props/pink-vines.png" id="p20"]
+[ext_resource type="Texture2D" uid="uid://bip0wjcp0dkhl" path="res://map/village/props/rocks.png" id="p21"]
+[ext_resource type="Texture2D" uid="uid://dwncd0hahlp01" path="res://map/village/props/lamp-blue.png" id="p22"]
+[ext_resource type="Texture2D" uid="uid://j28brhh3qsjo" path="res://map/village/props/lamp-red.png" id="p23"]
+[ext_resource type="Texture2D" uid="uid://mmo7d2cajshn" path="res://map/village/props/pinwheel-pink.png" id="p24"]
+[ext_resource type="Texture2D" uid="uid://bnhkxn88b64yc" path="res://map/village/props/pinwheel-blue.png" id="p25"]
+[ext_resource type="Texture2D" uid="uid://c854hlhsc6uxk" path="res://map/village/props/notice-board.png" id="p26"]
+[ext_resource type="Texture2D" uid="uid://k8irc1pyafb" path="res://map/village/props/crate.png" id="p27"]
+[ext_resource type="Texture2D" uid="uid://c6yawslfabk35" path="res://map/village/props/barrel.png" id="p28"]
+[ext_resource type="Texture2D" uid="uid://66ds3orvrobm" path="res://map/village/props/training-target.png" id="p29"]
+
+[sub_resource type="TileSetAtlasSource" id="Prop_0"]
+resource_name = "residence"
+texture = ExtResource("p0")
+texture_region_size = Vector2i(448, 358)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 203)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_1"]
+resource_name = "dojo"
+texture = ExtResource("p1")
+texture_region_size = Vector2i(448, 378)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 212)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_10"]
+resource_name = "right-island"
+texture = ExtResource("p10")
+texture_region_size = Vector2i(128, 162)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 113)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_11"]
+resource_name = "stone-arch"
+texture = ExtResource("p11")
+texture_region_size = Vector2i(320, 124)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 94)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_12"]
+resource_name = "waterfall"
+texture = ExtResource("p12")
+texture_region_size = Vector2i(144, 76)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 70)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_13"]
+resource_name = "water-foam"
+texture = ExtResource("p13")
+texture_region_size = Vector2i(176, 48)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 56)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_14"]
+resource_name = "hydrangea"
+texture = ExtResource("p14")
+texture_region_size = Vector2i(128, 62)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 63)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_15"]
+resource_name = "pink-flowers"
+texture = ExtResource("p15")
+texture_region_size = Vector2i(96, 46)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 55)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_16"]
+resource_name = "yellow-flowers"
+texture = ExtResource("p16")
+texture_region_size = Vector2i(96, 46)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 55)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_17"]
+resource_name = "small-flowers"
+texture = ExtResource("p17")
+texture_region_size = Vector2i(48, 24)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 44)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_18"]
+resource_name = "purple-vines"
+texture = ExtResource("p18")
+texture_region_size = Vector2i(48, 54)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 5)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_19"]
+resource_name = "white-vines"
+texture = ExtResource("p19")
+texture_region_size = Vector2i(48, 58)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 3)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_2"]
+resource_name = "shop"
+texture = ExtResource("p2")
+texture_region_size = Vector2i(344, 330)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 191)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_20"]
+resource_name = "pink-vines"
+texture = ExtResource("p20")
+texture_region_size = Vector2i(48, 58)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 3)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_21"]
+resource_name = "rocks"
+texture = ExtResource("p21")
+texture_region_size = Vector2i(72, 43)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 53)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_22"]
+resource_name = "lamp-blue"
+texture = ExtResource("p22")
+texture_region_size = Vector2i(80, 132)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 98)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_23"]
+resource_name = "lamp-red"
+texture = ExtResource("p23")
+texture_region_size = Vector2i(80, 132)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 98)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_24"]
+resource_name = "pinwheel-pink"
+texture = ExtResource("p24")
+texture_region_size = Vector2i(64, 145)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 104)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_25"]
+resource_name = "pinwheel-blue"
+texture = ExtResource("p25")
+texture_region_size = Vector2i(64, 148)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 106)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_26"]
+resource_name = "notice-board"
+texture = ExtResource("p26")
+texture_region_size = Vector2i(112, 98)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 81)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_27"]
+resource_name = "crate"
+texture = ExtResource("p27")
+texture_region_size = Vector2i(56, 56)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 60)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_28"]
+resource_name = "barrel"
+texture = ExtResource("p28")
+texture_region_size = Vector2i(56, 61)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 62)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_29"]
+resource_name = "training-target"
+texture = ExtResource("p29")
+texture_region_size = Vector2i(64, 80)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 72)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_3"]
+resource_name = "tailor"
+texture = ExtResource("p3")
+texture_region_size = Vector2i(344, 335)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 191)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_4"]
+resource_name = "hall-of-fame"
+texture = ExtResource("p4")
+texture_region_size = Vector2i(512, 473)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 262)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_5"]
+resource_name = "co-op"
+texture = ExtResource("p5")
+texture_region_size = Vector2i(224, 435)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 240)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_6"]
+resource_name = "adventure"
+texture = ExtResource("p6")
+texture_region_size = Vector2i(350, 309)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 182)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_7"]
+resource_name = "flowering-tree"
+texture = ExtResource("p7")
+texture_region_size = Vector2i(960, 640)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 352)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_8"]
+resource_name = "central-island"
+texture = ExtResource("p8")
+texture_region_size = Vector2i(560, 477)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 270)
+
+[sub_resource type="TileSetAtlasSource" id="Prop_9"]
+resource_name = "left-island"
+texture = ExtResource("p9")
+texture_region_size = Vector2i(136, 177)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(32, 120)
+
+[resource]
+resource_name = "Ninja Village Props"
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("Prop_0")
+sources/1 = SubResource("Prop_1")
+sources/2 = SubResource("Prop_2")
+sources/3 = SubResource("Prop_3")
+sources/4 = SubResource("Prop_4")
+sources/5 = SubResource("Prop_5")
+sources/6 = SubResource("Prop_6")
+sources/7 = SubResource("Prop_7")
+sources/8 = SubResource("Prop_8")
+sources/9 = SubResource("Prop_9")
+sources/10 = SubResource("Prop_10")
+sources/11 = SubResource("Prop_11")
+sources/12 = SubResource("Prop_12")
+sources/13 = SubResource("Prop_13")
+sources/14 = SubResource("Prop_14")
+sources/15 = SubResource("Prop_15")
+sources/16 = SubResource("Prop_16")
+sources/17 = SubResource("Prop_17")
+sources/18 = SubResource("Prop_18")
+sources/19 = SubResource("Prop_19")
+sources/20 = SubResource("Prop_20")
+sources/21 = SubResource("Prop_21")
+sources/22 = SubResource("Prop_22")
+sources/23 = SubResource("Prop_23")
+sources/24 = SubResource("Prop_24")
+sources/25 = SubResource("Prop_25")
+sources/26 = SubResource("Prop_26")
+sources/27 = SubResource("Prop_27")
+sources/28 = SubResource("Prop_28")
+sources/29 = SubResource("Prop_29")

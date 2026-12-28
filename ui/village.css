@@ -1,17 +1,65 @@
-#villageReview{display:grid;gap:16px}
+#villageReview{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+#villageVersions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#villageVersions button{display:flex;align-items:center;gap:14px;text-align:left;padding:10px;border-radius:14px;color:var(--bright)}
+#villageVersions button[aria-pressed=true]{border-color:var(--mint);background:#193331}
+#villageVersions button::after{content:"";width:14px;height:14px;flex:none;margin:0 6px 0 auto;border:1px solid #63777a;border-radius:50%}
+#villageVersions button[aria-pressed=true]::after{background:var(--mint);border-color:var(--mint);box-shadow:inset 0 0 0 3px #193331}
+#villageVersions strong{display:block;font-size:16px}
+#villageVersions small{display:block;font-size:12px;margin-top:3px;color:var(--amber)}
+#villageVersions [data-version=v1] small{color:var(--mint)}
+.villagePreview{display:grid;place-items:end center;flex:none;width:98px;height:64px;overflow:hidden;border-radius:8px;background:center top/cover url(../shared/gameplay/loading/village/sky-mountains.png)}
+[data-version=v2]>.villagePreview{background-image:url(../maps/village/backgrounds/forest.png)}
+.villagePreview img{height:60px}
+#villageSize{margin-right:auto;font-size:13px;font-variant-numeric:tabular-nums}
+@media(max-width:850px){
+ #villageVersions button{gap:9px}
+ .villagePreview{width:60px;height:52px}
+ .villagePreview img{height:48px}
+}
+@media(max-width:600px){
+ #villageVersions{gap:8px}
+ #villageVersions button{position:relative;align-items:stretch;flex-direction:column;padding:7px;gap:6px}
+ #villageVersions button::after{position:absolute;right:6px;top:12px;background:var(--bg);margin:0 6px}
+ .villagePreview{width:100%}
+ #villageVersions strong{font-size:14px}
+ #villageVersions small{font-size:11px}
+}
 #villageFrame{position:relative;overflow:hidden;background:#223639;border-radius:12px;isolation:isolate}
-#villageWorld{position:absolute;top:0;left:0;transform-origin:top left}
-#villageOverlay{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
-#villageOverlay img{display:block;width:100%}
-#villageOverlay::after{content:"";position:absolute;top:0;bottom:0;left:var(--split);width:2px;transform:translateX(-2px);background:white}
-#villageModes{flex-wrap:wrap}
-#villageConcept,#villageDemo{display:block;width:100%}
-#villageDemo{background:linear-gradient(#14272c,#2d4748)}
+#villageWorld,#villageMini{position:absolute;top:0;left:0;transform-origin:top left}
+#villageOverview,#villageFrame[tabindex]{touch-action:none;user-select:none}
+#villageOverview{cursor:crosshair}
+#villageFocus{position:absolute;pointer-events:none;box-shadow:0 0 0 5000px #05191f4d,inset 0 0 0 1px #44301966;border:3px solid #ffdf92;border-radius:6px}
+#villageMini,#villageFrame[tabindex] #villageWorld{pointer-events:none}
+#villageFrame[tabindex]{cursor:grab}
+#villageFrame[tabindex]:active{cursor:grabbing}
+#villageFrame:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+#villageReview[data-version=v1] :is(#villageWorld,#villageMini){background:#8abaeb}
+#villageReview[data-version=v1] :is([data-layer=Sky],[data-layer=Forest]){filter:saturate(.76);opacity:.83}
+#villageReview[data-version=v1] [data-layer=Islands]{
+ transform:translateX(var(--islandOffset,0px));filter:saturate(.54);opacity:.42;
+ mask-image:linear-gradient(to bottom,#000 55%,#0004)
+}
+#villageReview[data-version=v1] :is([data-layer=Buildings],[data-layer=Details],[data-layer=Flowers],[data-layer=Canopy]){filter:saturate(.8) brightness(.8)}
+#villageReview[data-version=v1] :is([data-layer=Path],[data-layer=Terraces],[data-layer=Foreground]){filter:saturate(.78) brightness(.86)}
+#villageReview[data-version=v1] [data-layer=NPC]{filter:none;image-rendering:pixelated}
+#villageReview[data-version=v1] [data-layer=NPC]::before{display:none}
 .villagePiece{position:absolute;max-width:none;image-rendering:auto}
-.villagePiece .arrivalSprite{display:block;max-width:none;image-rendering:auto}
+.villageGroundShadow{mix-blend-mode:multiply;pointer-events:none}
+img.villagePiece:is([data-layer=Buildings],[data-layer=Details]){
+ filter:contrast(1.035) drop-shadow(3px 4px 3px #22182d52)
+}
+img.villagePiece[data-layer=Rigging]{
+ filter:contrast(1.035) drop-shadow(-1px -1px 1px #fff1b84d) drop-shadow(3px 4px 3px #22182d52)
+}
+.villagePiece[data-layer=NPC]::before{
+ content:"";position:absolute;left:18%;width:68%;height:16px;top:calc(var(--feet) - 7px);
+ background:radial-gradient(ellipse 34% 28% at 47% 45%,#1b1127b8,transparent),radial-gradient(ellipse closest-side,#25193194,transparent)
+}
+.villagePiece .arrivalSprite{position:relative;display:block;max-width:none;image-rendering:auto}
+.villagePiece[data-layer=NPC]{filter:contrast(1.04) drop-shadow(-1px -1px .7px #fff1b861) drop-shadow(2px 3px 1.5px #24182e66)}
 .villagePiece[data-layer=Foreground]{z-index:1}
-#villagePan input,#villageCompare input{flex:1;accent-color:var(--mint);padding:0}
-#villagePan output{min-width:115px;text-align:right;font-variant-numeric:tabular-nums;color:var(--mint)}
+#villagePan input{flex:1;accent-color:var(--mint);padding:0;min-width:100px}
+#villagePan output{text-align:right;font-variant-numeric:tabular-nums;color:var(--mint)}
 #villageLayers{display:grid;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
 #villageLayers button{font-size:13px;padding:7px 11px}
 #villageSwitches,#villageFiles{display:flex;gap:7px;flex-wrap:wrap}

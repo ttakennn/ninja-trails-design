@@ -55,42 +55,68 @@
  </div>
  <div id="error" role="alert" hidden></div>
  <section id="villageReview" hidden>
+  <div id="villageVersions" role="group" aria-label="Phiên bản Làng Ninja">
+   <button data-version="v1" aria-pressed="false">
+    <span class="villagePreview"><img src="shared/gameplay/loading/village/hall-of-fame.png" loading="lazy" alt=""></span>
+    <span><strong>V1 · Làng Ninja</strong><small>Bản lưu để đối chiếu</small></span>
+   </button>
+   <button data-version="v2" aria-pressed="true">
+    <span class="villagePreview"><img src="maps/village/buildings/hall-of-fame.png" loading="lazy" alt=""></span>
+    <span><strong>V2 · Làng Ẩn Trúc</strong><small>✓ Đã chốt trong Godot</small></span>
+   </button>
+  </div>
   <div class="line">
    <div class="seg" id="villageModes" role="group" aria-label="Chế độ xem làng">
-    <button>Toàn cảnh</button><button>Camera</button><button>Ảnh V2 gốc</button><button>Ghép thử</button><button>So sánh V2</button>
+    <button>Toàn cảnh</button><button>Camera</button>
    </div>
-   <a href="#gameplay/arrival">Xem nhân vật xuất hiện →</a>
+   <span id="villageSize"></span>
+   <a id="villageArrivalLink" href="#gameplay/arrival" hidden>Xem nhân vật xuất hiện →</a>
+  </div>
+  <p id="villageMorning" hidden>Nắng sớm xuyên qua rặng trúc. Đèn lồng đung đưa trong gió nhẹ, chim én lượn qua mái ngói và cá koi bơi dưới dòng suối ở chân làng.</p>
+  <div class="overview" id="villageOverview" hidden>
+   <div id="villageMini"></div>
+   <div id="villageFocus"></div>
   </div>
   <div id="villageFrame">
    <div id="villageWorld"></div>
-   <div id="villageOverlay" hidden><img alt="Ảnh tham chiếu cận cảnh làng V2"></div>
-   <img id="villageConcept" alt="Tranh Làng Ẩn Trúc V2 đã duyệt" hidden>
-   <canvas id="villageDemo" width="1280" height="480" aria-label="Mẫu ghép bậc đá, thác và suối" hidden></canvas>
-  </div>
-  <div class="line" id="villageCompare" hidden>
-   <span>Ảnh gốc</span>
-   <input type="range" min="0" max="100" value="50" aria-label="Tỷ lệ ảnh gốc phủ lên bản ghép">
-   <span>Bản ghép</span>
-  </div>
-  <div class="line" id="villageKit" hidden>
-   <label>Mẫu ghép <select id="villageVariant">
-    <option value="high">Bậc ngắn · Thác cao</option>
-    <option value="low">Bậc dài · Thác thấp</option>
-   </select></label>
-   <button id="villageGrid" aria-pressed="false">Lưới và mã ô</button>
-   <a href="maps/village/terrain/bamboo-kit.png" target="_blank">Mở atlas địa hình ↗</a>
   </div>
   <div class="line" id="villagePan" hidden>
-   <span>1280 × 720</span>
+   <span>1280 × 720 · Kéo hoặc dùng ← ↑ ↓ →</span>
    <input type="range" min="0" step="1" aria-label="Di chuyển camera ngang">
    <output></output>
   </div>
   <div id="villageLayers">
    <div class="line"><h2>Lớp hiển thị</h2><button id="villageReset">Hiện tất cả</button></div>
    <div id="villageSwitches"></div>
-   <p>TileSet · Ô 160 × 160 px hiển thị ở 80 × 80 px. Chọn Ghép thử để đổi chiều dài bậc đá và chiều cao thác.</p>
-   <a href="maps/village/terrain/bamboo-kit.png" target="_blank">Mở atlas địa hình ↗</a>
+   <a id="villageAtlas" target="_blank">Mở atlas địa hình ↗</a>
    <details><summary>Từng ảnh PNG và atlas NPC</summary><div id="villageFiles"></div></details>
+   <details id="villageNpcNotes" hidden>
+    <summary>Kế hoạch V2 · Hành vi NPC và tương tác môi trường (chưa triển khai)</summary>
+    <h3>Hành vi của sáu NPC</h3>
+    <ul>
+     <li><strong>Sư phụ Dojo</strong> khoanh tay, vuốt râu và thỉnh thoảng biểu diễn võ thuật.</li>
+     <li><strong>Chủ Shop</strong> lau bình thuốc và vẫy tay mời khách.</li>
+     <li><strong>Thợ may</strong> khâu áo và kiểm tra cuộn vải.</li>
+     <li><strong>Cú giữ sách ở Hall of Fame</strong> đọc sách, lật trang và chớp mắt.</li>
+     <li><strong>Ninja Co-op</strong> quan sát xung quanh và kiểm tra nhiệm vụ.</li>
+     <li><strong>Hướng dẫn viên Adventure</strong> xem bản đồ và chỉ về phía cổng ma thuật.</li>
+    </ul>
+    <p>Khi người chơi đến gần, mỗi NPC sẽ quay về phía người chơi và chào theo cách riêng. Khi người chơi rời đi, NPC sẽ tiếp tục công việc.</p>
+    <h3>Giai đoạn 6A · Di chuyển và sinh vật</h3>
+    <ul>
+     <li>Bước chân làm bụi đất bay nhẹ. Khi tiếp đất, bụi tỏa sang hai bên và lá gần đó bật lên.</li>
+     <li>Khi nhân vật lướt nhanh, lá trúc cuốn theo hướng di chuyển.</li>
+     <li>Bướm né người đến gần rồi quay về đậu. Nếu nhân vật đứng yên lâu, bướm có thể đậu lên đầu.</li>
+     <li>Khi nhân vật chạy sát bờ, cá bơi tránh và để lại gợn nước.</li>
+    </ul>
+    <h3>Giai đoạn 6B · Ánh sáng và kỹ năng</h3>
+    <ul>
+     <li>Ánh nắng và bóng lá thay đổi sắc độ trên nhân vật khi đi dưới tán trúc.</li>
+     <li>Khi nhân vật đến gần cổng Adventure, vòng ấn quay nhanh hơn và ánh sáng hắt lên người.</li>
+     <li>Khi tung chiêu, lá và bụi sáng tản theo hướng ra đòn.</li>
+    </ul>
+    <p>Các phản ứng này sẽ dựa trên vị trí và hành động của Hoshi hoặc Miso. Thao tác kéo camera chỉ thay đổi góc nhìn.</p>
+   </details>
   </div>
  </section>
  <section id="gameScreens" hidden>
@@ -413,7 +439,7 @@
     </div>
    </div>
    <div id="loadingTools" hidden>
-    <strong>V1 · Làng Ninja trong biển mây</strong>
+    <strong>V2 · Nắng sớm ở Làng Ẩn Trúc</strong>
     <label>Tiến độ mẫu <input id="loadingAmount" type="range" min="0" max="100" value="65"><output id="loadingValue" for="loadingAmount" aria-live="off">65%</output></label>
     <label><input id="loadingHideUI" type="checkbox">Chỉ xem nền</label>
     <div id="loadingEffects" role="group" aria-label="Hiệu ứng nền Loading">
@@ -426,10 +452,10 @@
      </div>
      <div class="traitTools" role="group" aria-label="Môi trường">
       <strong>Môi trường</strong>
-      <button data-loading="dawnClouds">Mây trôi</button>
+      <button data-loading="dawnStream">Gợn nước</button>
       <button data-loading="fxMist">Sương núi</button>
-      <button data-loading="dawnCanopy">Tán hoa lay</button>
-      <button data-loading="fxPetals">Cánh hoa</button>
+      <button data-loading="dawnCanopy">Tán trúc lay</button>
+      <button data-loading="fxPetals">Lá trúc rơi</button>
       <button data-loading="dawnFalls">Thác nước</button>
      </div>
      <button id="loadingAll">Tắt tất cả</button>
@@ -467,7 +493,7 @@
       <button id="loadingRunAll">Tắt nhóm thanh tải</button>
      </div>
     </div>
-    <div id="loadingIdle" role="group" aria-label="Nhân vật trên cành anh đào">
+    <div id="loadingIdle" role="group" aria-label="Nhân vật trên mỏm đá">
      <div class="seg" role="group" aria-label="Chọn nhân vật xem thử">
       <button data-traveler="0">Hoshi</button>
       <button data-traveler="1">Miso</button>
@@ -744,7 +770,9 @@
 <script src="ui/menu-idle.js"></script>
 <script src="ui/profile-idle.js"></script>
 <script src="ui/loading-idle.js"></script>
+<script src="maps/village/v1/layout.js"></script>
 <script src="maps/village/layout.js"></script>
+<script src="ui/village-fx.js"></script>
 <script src="ui/village.js"></script>
 <script src="ui/loading-village.js"></script>
 <script src="ui/arrival-beam.js"></script>
